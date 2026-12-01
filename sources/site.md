@@ -89,8 +89,7 @@ I supervised Srajal on the ChatPharo project, which aimed to integrate LLMs into
 ## Public Talks
 
 ### 2026:
-- ESUG 2026: ChatPharo: an AI Assistant inside Pharo [📄]() [🎥]()
-- ESUG 2026: Pharo-LLM: Building a sovereign LLM ecosystem in Pharo [📄](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [🎥]()
+- ESUG 2026: Pharo-LLM: Building a sovereign LLM ecosystem in Pharo [📄](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [🎥](https://www.youtube.com/watch?v=dOczQMf562A&list=PLXP7AQaDI7EY&index=8)
 - French Brain Awareness Week: AI and the brain: two ways of learning, what does that change for our daily lives? [🔗](https://www.semaineducerveau.fr/manifestation/ateliers-conferences-et-expositions-a-linstitut-pasteur-de-lille-espace-1894/)
 
 ### 2025:

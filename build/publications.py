@@ -134,7 +134,12 @@ def _link_target(value: str) -> str:
     return value
 
 
-def _format_publication(entry: dict[str, str], language: str = "en", extras: bool = True) -> str:
+def _format_publication(
+    entry: dict[str, str],
+    language: str = "en",
+    extras: bool = True,
+    rank_marker: bool = False,
+) -> str:
     authors = _format_authors(entry.get("author", ""))
     year = entry.get("year", "")
     title = entry.get("title", "")
@@ -160,6 +165,9 @@ def _format_publication(entry: dict[str, str], language: str = "en", extras: boo
             if entry.get(name):
                 label = labels.get(language, labels["en"])
                 segments.append(f"[{label}]({_link_target(entry[name])}).")
+    if rank_marker:
+        # An empty span the website's rank filter reads (`data-rank`); it shows nothing.
+        segments.append(f'[]{{.publication-rank data-rank="{_publication_rank(entry)}"}}')
     return f"- {' '.join(segments).strip()}"
 
 
@@ -241,18 +249,28 @@ def _rank_headings(language: str) -> dict[str, str]:
     }
 
 
-def _group_entries_by_venue(entries: list[dict[str, str]], language: str = "en") -> dict[str, list[str]]:
+def _group_entries_by_venue(
+    entries: list[dict[str, str]],
+    language: str = "en",
+    rank_marker: bool = False,
+) -> dict[str, list[str]]:
     grouped_entries = {
         "journal": [],
         "conference": [],
         "other": [],
     }
     for entry in entries:
-        grouped_entries[_publication_group(entry)].append(_format_publication(entry, language))
+        grouped_entries[_publication_group(entry)].append(
+            _format_publication(entry, language, rank_marker=rank_marker)
+        )
     return grouped_entries
 
 
-def _group_entries_by_rank(entries: list[dict[str, str]], language: str = "en") -> dict[str, list[str]]:
+def _group_entries_by_rank(
+    entries: list[dict[str, str]],
+    language: str = "en",
+    rank_marker: bool = False,
+) -> dict[str, list[str]]:
     grouped_entries = {
         "a": [],
         "b": [],
@@ -264,7 +282,9 @@ def _group_entries_by_rank(entries: list[dict[str, str]], language: str = "en") 
         "unranked": [],
     }
     for entry in entries:
-        grouped_entries[_publication_rank(entry)].append(_format_publication(entry, language))
+        grouped_entries[_publication_rank(entry)].append(
+            _format_publication(entry, language, rank_marker=rank_marker)
+        )
     return grouped_entries
 
 
@@ -273,17 +293,18 @@ def generate_publications_markdown(
     language: str = "en",
     grouping: str = "venue",
     include_selected: bool = False,
+    rank_marker: bool = False,
 ) -> str:
     entries = _parse_bib_entries(bib_path.read_text(encoding="utf-8"))
     if not entries:
         return "- No publications available."
 
     if grouping == "rank":
-        grouped_entries = _group_entries_by_rank(entries, language)
+        grouped_entries = _group_entries_by_rank(entries, language, rank_marker)
         headings = _rank_headings(language)
         group_order = ("a", "b", "c", "q1", "q2", "q3", "q4", "unranked")
     elif grouping == "venue":
-        grouped_entries = _group_entries_by_venue(entries, language)
+        grouped_entries = _group_entries_by_venue(entries, language, rank_marker)
         headings = _publication_headings(language)
         group_order = ("journal", "conference", "other")
     else:
@@ -292,7 +313,7 @@ def generate_publications_markdown(
     sections = []
     if include_selected:
         selected_lines = [
-            _format_publication(entry, language)
+            _format_publication(entry, language, rank_marker=rank_marker)
             for entry in entries
             if _is_selected_publication(entry)
         ]
@@ -331,6 +352,7 @@ def inject_publications(
     language: str = "en",
     grouping: str = "venue",
     include_selected: bool = False,
+    rank_marker: bool = False,
 ) -> str:
     entries = _parse_bib_entries(bib_path.read_text(encoding="utf-8"))
     entries_by_key = {entry["key"]: entry for entry in entries if entry.get("key")}
@@ -355,5 +377,6 @@ def inject_publications(
         language,
         grouping,
         include_selected=include_selected,
+        rank_marker=rank_marker,
     )
     return markdown_text.replace(PUBLICATIONS_TOKEN, publication_lines)

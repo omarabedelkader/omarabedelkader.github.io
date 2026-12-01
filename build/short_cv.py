@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections import Counter
 from decimal import Decimal
+import json
 from pathlib import Path
 import re
 import unicodedata
@@ -21,6 +22,8 @@ from teaching import teaching_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 BIB = ROOT / "resources" / "publications.bib"
+# People who can vouch for the work, listed at the end of the short CV only.
+REFERENCES = ROOT / "resources" / "references.json"
 
 H2_RE = re.compile(r"^##\s+(.+?)\s*$")
 H3_RE = re.compile(r"^###\s+(.+?)\s*$")
@@ -50,6 +53,7 @@ LABELS = {
         "talks": "Talks",
         "volunteering": "Volunteering",
         "languages": "Languages",
+        "references": "References",
     },
     "fr": {
         "key-figures": "Chiffres clés",
@@ -63,6 +67,7 @@ LABELS = {
         "talks": "Présentations",
         "volunteering": "Bénévolat",
         "languages": "Langues",
+        "references": "Références",
     },
 }
 
@@ -73,7 +78,40 @@ RANK_LABELS = {
            "q3": "Revue Q3", "q4": "Revue Q4", "unranked": "Autre"},
 }
 RANK_ORDER = ("a", "b", "c", "q1", "q2", "q3", "q4", "unranked")
+
+# Research interests added after those of the full CV, on the short CV only.
+EXTRA_INTERESTS = {
+    "en": ["Code Generation", "Code Completion", "Reinforcement Learning",
+           "Natural Language Processing", "Deep Learning"],
+    "fr": ["Génération de code", "Complétion de code", "Apprentissage par renforcement",
+           "Traitement automatique des langues", "Apprentissage profond"],
+}
+
+HEADER_BLOCK_RE = re.compile(r"```\{=latex\}\n\\cvheader\{(?P<name>[^{}]+)\}.*?\n```", re.DOTALL)
+CONTACT_LINE_RE = re.compile(r"^.*(?:mailto:|\\cvwebsiteicon).*$", re.MULTILINE)
 OWN_NAME = "AbedelKader, O."
+
+
+def short_header(preamble: str) -> str:
+    """The full CV's header cut down to the name, the email and the website."""
+    match = HEADER_BLOCK_RE.search(preamble)
+    if not match:
+        return preamble
+    contacts = [line.strip().removesuffix("}").removesuffix("\\\\").strip()
+                for line in CONTACT_LINE_RE.findall(match.group(0))]
+    block = (
+        "```{=latex}\n\\cvheader{" + match["name"] + "}{}{"
+        + "\\\\\n".join(contacts) + "}\n```"
+    )
+    return preamble[:match.start()] + block + preamble[match.end():]
+
+
+def more_interests(heading: str, language: str) -> str:
+    label, _, interests = heading.partition(":")
+    items = [item.strip() for item in interests.split("·") if item.strip()]
+    items += [item for item in EXTRA_INTERESTS[language] if item not in items]
+    # `label` keeps its own spacing: French writes a space before the colon.
+    return f"{label}: " + " · ".join(items)
 
 
 def section_slug(title: str) -> str:
@@ -196,6 +234,26 @@ def award_rows(body: list[str], english_body: list[str]) -> list[str]:
     return []
 
 
+def reference_rows(language: str) -> list[str]:
+    """One row per referee: name, position, how they know the work, email.
+
+    The date column stays empty so the text lines up with the rest of the page.
+    """
+    if not REFERENCES.exists():
+        return []
+    rows = []
+    for person in json.loads(REFERENCES.read_text(encoding="utf-8")):
+        parts = [f"**{person['name']}**, {person['position'][language]}"]
+        relation = person.get("relation", {}).get(language)
+        if relation:
+            parts.append(relation)
+        email = person.get("email", "").strip()
+        if email:
+            parts.append(f"[{email}](mailto:{email})")
+        rows.append(row("", " — ".join(parts) + "."))
+    return rows
+
+
 def publication_rows(language: str) -> list[str]:
     entries = _parse_bib_entries(BIB.read_text(encoding="utf-8"))
     entries.sort(key=lambda entry: (RANK_ORDER.index(_publication_rank(entry)), -int(entry.get("year") or 0)))
@@ -293,23 +351,25 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
 
     blocks = [
         ("education", entry_rows(local.get("education", []), with_detail=False)),
-        ("experience", entry_rows(local.get("professional-experience", []), with_detail=True)),
+        # Years, role and place only: what was done is in the full CV.
+        ("experience", entry_rows(local.get("professional-experience", []), with_detail=False)),
         ("awards", award_rows(local.get("about-me", []), english.get("about-me", []))),
         ("publications", publication_rows(language)),
         ("services", dated_groups("services")),
-        # No Teaching section here: the hours are in the key figures and the courses
-        # under the lecturer positions of the experience section.
+        # No Teaching section here: the hours are in the key figures and the
+        # lecturer positions in the experience section.
         ("students", dated_groups("students", lambda item: TRAILING_DATES_RE.sub("", item))),
         ("talks", [row(title, joined(items[:TALKS_PER_YEAR])) for title, items in groups(local.get("public-talks", []))]),
         ("volunteering", merged_roles(groups(local.get("volunteering", [])))),
+        ("references", reference_rows(language)),
     ]
 
     labels = LABELS[language]
-    parts = ["\n".join(preamble).rstrip()]
+    parts = [short_header("\n".join(preamble).rstrip())]
     # Compact headings with a full-width rule, for this page only.
     parts.append("```{=latex}\n\\cvcompactlayout\n```")
     if interests:
-        parts.append(f"## {interests}")
+        parts.append(f"## {more_interests(interests, language)}")
     # Languages close the key figures block: one line instead of a whole section.
     languages = bullets(local.get("languages", []))
     figures = key_figures(english, language)

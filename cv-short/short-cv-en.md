@@ -4,21 +4,15 @@ date: ""
 ---
 
 ```{=latex}
-\cvheader{Omar AbedelKader}{PhD in Computer Science\\
-EVREF - Inria / Progress - LaBRI \\
-University of Lille / University of Bordeaux\\
-\icon{\faMapMarker*}~Lille, France}{\icon{\faCalendar*}~Updated: \today\\
-\icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
-\href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-\icon{\faGithub}~\href{https://github.com/omarabedelkader}{github.com/omarabedelkader}\\
-\icon{\faOrcid}~\href{https://orcid.org/0009-0005-1339-5683}{ORCID 0009-0005-1339-5683}}
+\cvheader{Omar AbedelKader}{}{\icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
+\href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}}
 ```
 
 ```{=latex}
 \cvcompactlayout
 ```
 
-## Interests: Artificial Intelligence · Software Engineering · LLMs · AI4SE
+## Interests: Artificial Intelligence · Software Engineering · LLMs · AI4SE · Code Generation · Code Completion · Reinforcement Learning · Natural Language Processing · Deep Learning
 
 ## Key figures
 
@@ -27,7 +21,7 @@ University of Lille / University of Bordeaux\\
 ```
 
 4 publications (1 CORE A, 2 CORE C, 1 Q2 journal) · 1 best paper award · 107 h of teaching · 2 students supervised · 4 program committees · 3 organizing committees.  
-**Languages:** French: Native · English: B2
+**Languages:** I speak multiple languages, including French and English
 
 ## Education
 
@@ -38,11 +32,11 @@ University of Lille / University of Bordeaux\\
 ## Professional Experience
 
 - [2024–2027]{.cvdate} **PhD Student**, Centre Inria de l’Université de Lille
-- [2026]{.cvdate} **Intern**, Polytechnique Montréal — Research in AI for Software Engineering (AI4SE) within the SWAT Lab, headed by Prof. Foutse Khomh.
-- [2026–2027]{.cvdate} **Sessional Lecturer**, Polytech Lille — Labs in Internet and Advanced Databases (L3).
-- [2025–2027]{.cvdate} **Sessional Lecturer**, IUT de Lille — Lectures, tutorials, labs and projects in Application Maintenance, Introduction to Development and Implementing a Client Requirement (L1–L3).
-- [2023–2024]{.cvdate} **AI Engineer**, Institut national de l'environnement industriel et des risques (INERIS) — Work-study Master's thesis at the Scientific Information and Monitoring Centre (CIVS), supervised by Isabelle Pradaud, Van-Hung Rayane and Miguel Couceiro.
-- [2023]{.cvdate} **Intern**, Laboratoire d'Informatique de Paris Nord (LIPN) — Research in Natural Language Processing on story generation, supervised by Jorge Garcia Flores and Joseph Le Roux.
+- [2026]{.cvdate} **Intern**, Polytechnique Montréal
+- [2026–2027]{.cvdate} **Sessional Lecturer**, Polytech Lille
+- [2025–2027]{.cvdate} **Sessional Lecturer**, IUT de Lille
+- [2023–2024]{.cvdate} **AI Engineer**, Institut national de l'environnement industriel et des risques (INERIS)
+- [2023]{.cvdate} **Intern**, Laboratoire d'Informatique de Paris Nord (LIPN)
 
 ## Awards
 
@@ -70,7 +64,7 @@ University of Lille / University of Bordeaux\\
 
 ## Talks
 
-- [2026]{.cvdate} ESUG 2026: ChatPharo: an AI Assistant inside Pharo, Plovdiv, Bulgaria; ESUG 2026: Pharo-LLM: Building a sovereign LLM ecosystem in Pharo, Plovdiv, Bulgaria [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf).
+- [2026]{.cvdate} ESUG 2026: Pharo-LLM: Building a sovereign LLM ecosystem in Pharo, Plovdiv, Bulgaria [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=dOczQMf562A&list=PLXP7AQaDI7EY&index=8); French Brain Awareness Week: AI and the brain: two ways of learning, what does that change for our daily lives? Lille, France [\icon{\faLink}](https://www.semaineducerveau.fr/manifestation/ateliers-conferences-et-expositions-a-linstitut-pasteur-de-lille-espace-1894/).
 - [2025]{.cvdate} ESUG 2025: ChatPharo: An Open Architecture for Understanding How to Talk Live to LLMs, Gdańsk, Poland [\icon{\faFilePdf}](https://archive.esug.org/ESUG2025/day4/407-abed-chatpharo.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=_ur_RJORez0); GT GL: ChatPharo: Talking Live to LLMs from Pharo, Lille, France.
 
 ## Volunteering
@@ -78,3 +72,10 @@ University of Lille / University of Bordeaux\\
 - [2024–2027]{.cvdate} President of Synapse-Neurotech-ULille [\icon{\faLink}](https://theneurotech.eu).
 - [2024]{.cvdate} Student Volunteer at ESUG’24 [\icon{\faLink}](https://esug.org/2024-Conference/call2024.html).
 - [2023]{.cvdate} Volunteer First Aider with the French Red Cross.
+
+## References
+
+- []{.cvdate} **Foutse Khomh**, Professor, Polytechnique Montréal — internship supervisor — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).
+- []{.cvdate} **Stéphane Ducasse**, Research Director, Inria Lille — PhD supervisor — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).
+- []{.cvdate} **Romain Robbes**, CNRS Research Director, LaBRI, Bordeaux — PhD co-supervisor.
+- []{.cvdate} **Van-Hung Rayane**, INERIS — work-study supervisor.

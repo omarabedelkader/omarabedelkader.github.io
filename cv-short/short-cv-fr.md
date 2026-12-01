@@ -4,21 +4,15 @@ date: ""
 ---
 
 ```{=latex}
-\cvheader{Omar AbedelKader}{Doctorat en informatique\\
-EVREF - Inria / Progress - LaBRI \\
-Université de Lille / Université de Bordeaux\\
-\icon{\faMapMarker*}~Lille, France}{\icon{\faCalendar*}~Dernière mise à jour : \today\\
-\icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
-\href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-\icon{\faGithub}~\href{https://github.com/omarabedelkader}{github.com/omarabedelkader}\\
-\icon{\faOrcid}~\href{https://orcid.org/0009-0005-1339-5683}{ORCID 0009-0005-1339-5683}}
+\cvheader{Omar AbedelKader}{}{\icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
+\href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}}
 ```
 
 ```{=latex}
 \cvcompactlayout
 ```
 
-## Centres d'intérêt : Intelligence artificielle · Génie logiciel · LLM · AI4SE
+## Centres d'intérêt : Intelligence artificielle · Génie logiciel · LLM · AI4SE · Génération de code · Complétion de code · Apprentissage par renforcement · Traitement automatique des langues · Apprentissage profond
 
 ## Chiffres clés
 
@@ -27,7 +21,7 @@ Université de Lille / Université de Bordeaux\\
 ```
 
 4 publications (1 CORE A, 2 CORE C, 1 revue Q2) · 1 prix du meilleur article · 107 h d’enseignement · 2 étudiants encadrés · 4 comités de programme · 3 comités d’organisation.  
-**Langues :** Français : Langue maternelle · Anglais : B2
+**Langues :** Je parle plusieurs langues, dont le français et l’anglais.
 
 ## Formation
 
@@ -38,11 +32,11 @@ Université de Lille / Université de Bordeaux\\
 ## Expériences professionnelles
 
 - [2024–2027]{.cvdate} **Doctorant**, Centre Inria de l’Université de Lille
-- [2026]{.cvdate} **Stagiaire**, Polytechnique Montréal — Recherche en IA pour le génie logiciel (AI4SE) au sein du laboratoire SWAT, dirigé par le Pr Foutse Khomh.
-- [2026–2027]{.cvdate} **Enseignant vacataire**, Polytech Lille — TP d’Internet et de Bases de données avancées (L3).
-- [2025–2027]{.cvdate} **Enseignant vacataire**, IUT de Lille — CM, TD, TP et projets : Maintenance applicative, Initiation au développement, Implémentation d’un besoin client (L1–L3).
-- [2023–2024]{.cvdate} **Ingénieur IA**, Institut national de l'environnement industriel et des risques (INERIS) — Mémoire de master en alternance au Centre d'information et de veille scientifique (CIVS), sous la direction d'Isabelle Pradaud, Van-Hung Rayane et Miguel Couceiro.
-- [2023]{.cvdate} **Stagiaire**, Laboratoire d'Informatique de Paris Nord (LIPN) — Recherche en TAL sur la génération d'histoires, sous la direction de Jorge Garcia Flores et Joseph Le Roux.
+- [2026]{.cvdate} **Stagiaire**, Polytechnique Montréal
+- [2026–2027]{.cvdate} **Enseignant vacataire**, Polytech Lille
+- [2025–2027]{.cvdate} **Enseignant vacataire**, IUT de Lille
+- [2023–2024]{.cvdate} **Ingénieur IA**, Institut national de l'environnement industriel et des risques (INERIS)
+- [2023]{.cvdate} **Stagiaire**, Laboratoire d'Informatique de Paris Nord (LIPN)
 
 ## Distinctions
 
@@ -70,7 +64,7 @@ Université de Lille / Université de Bordeaux\\
 
 ## Présentations
 
-- [2026]{.cvdate} ESUG 2026 : ChatPharo : un assistant IA au sein de Pharo, Plovdiv, Bulgarie; ESUG 2026 : Pharo-LLM : construire un écosystème LLM souverain en Pharo, Plovdiv, Bulgarie [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf).
+- [2026]{.cvdate} ESUG 2026 : Pharo-LLM : Construire un écosystème LLM souverain à Pharo, Plovdiv, Bulgarie [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=dOczQMf562A&list=PLXP7AQaDI7EY&index=8); Semaine du Cerveau : L’IA et le cerveau : deux façons d’apprendre, qu’est-ce que cela change dans notre quotidien ? Lille, France [\icon{\faLink}](https://www.semaineducerveau.fr/manifestation/ateliers-conferences-et-expositions-a-linstitut-pasteur-de-lille-espace-1894/).
 - [2025]{.cvdate} ESUG 2025 : ChatPharo : une architecture ouverte pour comprendre comment dialoguer en direct avec les LLM, Gdańsk, Pologne [\icon{\faFilePdf}](https://archive.esug.org/ESUG2025/day4/407-abed-chatpharo.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=_ur_RJORez0); GT GL : ChatPharo : parler en direct aux LLM depuis Pharo, Lille, France.
 
 ## Bénévolat
@@ -78,3 +72,10 @@ Université de Lille / Université de Bordeaux\\
 - [2024–2027]{.cvdate} Président de Synapse-Neurotech-ULille [\icon{\faLink}](https://theneurotech.eu).
 - [2024]{.cvdate} Étudiant volontaire à ESUG’24 [\icon{\faLink}](https://esug.org/2024-Conference/call2024.html).
 - [2023]{.cvdate} Secouriste bénévole auprès de la Croix-Rouge française.
+
+## Références
+
+- []{.cvdate} **Foutse Khomh**, Professeur, Polytechnique Montréal — encadrant de stage — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).
+- []{.cvdate} **Stéphane Ducasse**, Directeur de recherche, Inria Lille — directeur de thèse — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).
+- []{.cvdate} **Romain Robbes**, Directeur de recherche CNRS, LaBRI, Bordeaux — co-directeur de thèse.
+- []{.cvdate} **Van-Hung Rayane**, INERIS — tuteur d’alternance.

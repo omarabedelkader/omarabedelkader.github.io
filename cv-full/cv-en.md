@@ -19,10 +19,9 @@ University of Lille / University of Bordeaux\\
 ## About Me
 
 ### Biography:
-- I am an AI researcher with extensive experience in artificial intelligence and software engineering.
+- I am a researcher with extensive experience in artificial intelligence and software engineering.
 - I am currently pursuing a Ph.D. in Computer Science at the University of Lille [\icon{\faLink}](https://www.univ-lille.fr).
 - I am currently involved in several open-source, research, AI, and community initiatives, where I contribute as a founder, maintainer, project leader, president, and active member. 
-- You can see the full list of my current responsibilities **[here](#current)**.
 
 
 ### Awards:
@@ -126,8 +125,7 @@ I supervised Srajal on the ChatPharo project, which aimed to integrate LLMs into
 ## Public Talks
 
 ### 2026:
-- ESUG 2026: ChatPharo: an AI Assistant inside Pharo, Plovdiv, Bulgaria [\icon{\faFilePdf}]() [\icon{\faVideo}]()
-- ESUG 2026: Pharo-LLM: Building a sovereign LLM ecosystem in Pharo, Plovdiv, Bulgaria [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [\icon{\faVideo}]()
+- ESUG 2026: Pharo-LLM: Building a sovereign LLM ecosystem in Pharo, Plovdiv, Bulgaria [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=dOczQMf562A&list=PLXP7AQaDI7EY&index=8)
 - French Brain Awareness Week: AI and the brain: two ways of learning, what does that change for our daily lives? Lille, France [\icon{\faLink}](https://www.semaineducerveau.fr/manifestation/ateliers-conferences-et-expositions-a-linstitut-pasteur-de-lille-espace-1894/)
 
 ### 2025:
@@ -210,8 +208,7 @@ I supervised Srajal on the ChatPharo project, which aimed to integrate LLMs into
 
 
 ## Languages
-
-- **French:** Native
-- **English:** B2
+ 
+- I speak multiple languages, including French and English
 
 ---

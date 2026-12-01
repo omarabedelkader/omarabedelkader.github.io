@@ -444,11 +444,140 @@
     );
   }
 
-  function addPublicationFilter(panel, selectedKeys, isFrench) {
-    if (selectedKeys.size === 0) return;
+  const PUBLICATION_RANK_ORDER = ["a", "b", "c", "q1", "q2", "q3", "q4", "unranked"];
 
+  function publicationRankLabel(rank, isFrench) {
+    if (rank === "unranked") return isFrench ? "Non classées" : "Unranked";
+    return rank.toUpperCase();
+  }
+
+  // Settings button (gear) opening a small panel of rank chips: CORE A/B/C for
+  // conferences, Q1–Q4 for journals. Every rank starts shown; `onChange` gets the
+  // set of ranks left on.
+  function createPublicationRankSettings(ranks, isFrench, onChange) {
+    const enabled = new Set(ranks);
+    const wrap = createEl("span", { class: "publication-rank-settings" });
+    const button = createEl("button", {
+      class: "publication-bulk-button publication-rank-button",
+      type: "button",
+      "aria-haspopup": "true",
+      "aria-expanded": "false",
+      "aria-label": isFrench ? "Filtrer par rang" : "Filter by rank",
+      title: isFrench ? "Filtrer par rang" : "Filter by rank"
+    });
+    button.append(createEl("span", { class: "publication-rank-icon", "aria-hidden": "true" }));
+    const dot = createEl("span", { class: "publication-rank-dot", "aria-hidden": "true" });
+    button.append(dot);
+
+    const menu = createEl("div", {
+      class: "publication-rank-menu",
+      role: "group",
+      "aria-label": isFrench ? "Rangs affichés" : "Ranks shown"
+    });
+    menu.hidden = true;
+
+    const chipGroups = [
+      { title: isFrench ? "Conférences (CORE)" : "Conferences (CORE)", ranks: ["a", "b", "c"] },
+      { title: isFrench ? "Revues" : "Journals", ranks: ["q1", "q2", "q3", "q4"] },
+      { title: isFrench ? "Autres" : "Other", ranks: ["unranked"] }
+    ];
+    const chips = [];
+    chipGroups.forEach(({ title, ranks: groupRanks }) => {
+      const present = groupRanks.filter((rank) => ranks.includes(rank));
+      if (present.length === 0) return;
+      const row = createEl("div", { class: "publication-rank-row" });
+      row.append(createEl("span", { class: "publication-rank-row-title", textContent: title }));
+      const chipList = createEl("div", { class: "publication-rank-chips" });
+      present.forEach((rank) => {
+        const chip = createEl("button", {
+          class: "publication-rank-chip",
+          type: "button",
+          "aria-pressed": "true",
+          textContent: publicationRankLabel(rank, isFrench)
+        });
+        chip.dataset.rank = rank;
+        chip.addEventListener("click", () => {
+          if (enabled.has(rank)) enabled.delete(rank);
+          else enabled.add(rank);
+          refresh();
+        });
+        chips.push(chip);
+        chipList.append(chip);
+      });
+      row.append(chipList);
+      menu.append(row);
+    });
+
+    const reset = createEl("button", {
+      class: "publication-rank-reset",
+      type: "button",
+      textContent: isFrench ? "Tout afficher" : "Show all"
+    });
+    reset.addEventListener("click", () => {
+      ranks.forEach((rank) => enabled.add(rank));
+      refresh();
+    });
+    menu.append(reset);
+    wrap.append(button);
+    // The panel lives on <body>: the sticky tab bar clips what overflows it on phones.
+    document.body.append(menu);
+
+    function refresh() {
+      chips.forEach((chip) => {
+        chip.setAttribute("aria-pressed", enabled.has(chip.dataset.rank) ? "true" : "false");
+      });
+      const filtering = enabled.size < ranks.length;
+      button.classList.toggle("is-active", filtering);
+      reset.disabled = !filtering;
+      onChange(new Set(enabled));
+    }
+
+    const place = () => {
+      const rect = button.getBoundingClientRect();
+      const margin = 8;
+      menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+      const width = menu.offsetWidth;
+      const left = Math.min(
+        Math.max(margin, rect.right - width),
+        window.innerWidth - width - margin
+      );
+      menu.style.left = `${Math.round(left)}px`;
+    };
+    const setOpen = (open) => {
+      menu.hidden = !open;
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) place();
+    };
+    window.addEventListener("resize", () => { if (!menu.hidden) place(); });
+    window.addEventListener("scroll", () => { if (!menu.hidden) place(); }, { passive: true });
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setOpen(menu.hidden);
+    });
+    document.addEventListener("click", (event) => {
+      if (!menu.hidden && !wrap.contains(event.target) && !menu.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    reset.disabled = true;
+    return wrap;
+  }
+
+  function addPublicationFilter(panel, selectedKeys, isFrench) {
     const groups = Array.from(panel.querySelectorAll(".publication-group"));
     if (groups.length === 0) return;
+
+    const allItems = groups.flatMap((group) => Array.from(group.querySelectorAll("li")));
+    const ranks = PUBLICATION_RANK_ORDER.filter((rank) =>
+      allItems.some((item) => item.dataset.rank === rank));
+    const hasRankFilter = ranks.length > 1;
+    if (selectedKeys.size === 0 && !hasRankFilter) return;
+    let enabledRanks = new Set(ranks);
 
     const control = createEl("div", { class: "publication-filter" });
     const label = createEl("span", {
@@ -490,8 +619,15 @@
     bulkToggle.append(bulkIcon);
 
     toggle.append(switchTrack, switchText);
+    if (hasRankFilter) {
+      bulkActions.append(createPublicationRankSettings(ranks, isFrench, (enabled) => {
+        enabledRanks = enabled;
+        update();
+      }));
+    }
     bulkActions.append(bulkToggle);
-    control.append(label, toggle, count, bulkActions);
+    if (selectedKeys.size > 0) control.append(label, toggle);
+    control.append(count, bulkActions);
 
     const firstGroup = groups[0];
     panel.insertBefore(control, firstGroup);
@@ -524,6 +660,8 @@
 
     const update = () => {
       const selectedOnly = toggle.getAttribute("aria-checked") === "true";
+      const rankFiltering = enabledRanks.size < ranks.length;
+      const filtering = selectedOnly || rankFiltering;
       let visibleTotal = 0;
 
       groups.forEach((group) => {
@@ -533,12 +671,13 @@
         let visibleInGroup = 0;
 
         items.forEach((item) => {
-          const show = !selectedOnly || item.dataset.selectedPublication === "true";
+          const show = (!selectedOnly || item.dataset.selectedPublication === "true")
+            && (!rankFiltering || enabledRanks.has(item.dataset.rank));
           item.hidden = !show;
           if (show) visibleInGroup += 1;
         });
 
-        group.hidden = selectedOnly && visibleInGroup === 0;
+        group.hidden = filtering && visibleInGroup === 0;
         visibleTotal += visibleInGroup;
 
         const meta = group.querySelector(".publication-toggle-meta");
@@ -546,12 +685,12 @@
           meta.textContent = visibleInGroup === 1 ? "1 publication" : `${visibleInGroup} publications`;
         }
 
-        if (selectedOnly && visibleInGroup > 0 && toggleButton && body) {
+        if (filtering && visibleInGroup > 0 && toggleButton && body) {
           setPublicationGroupOpen(toggleButton, body, true);
         }
       });
 
-      count.textContent = selectedOnly
+      count.textContent = filtering
         ? (isFrench ? `${visibleTotal} affichée${visibleTotal === 1 ? "" : "s"}` : `${visibleTotal} shown`)
         : "";
       panel.classList.toggle("is-filtering-selected-publications", selectedOnly);
@@ -645,6 +784,8 @@
         const key = publicationFilterKey(item.textContent || "");
         item.classList.add("publication-item");
         item.dataset.selectedPublication = selectedKeys.has(key) ? "true" : "false";
+        const rankMarker = item.querySelector(".publication-rank");
+        item.dataset.rank = rankMarker?.dataset.rank || "unranked";
       });
       meta.textContent = count === 1 ? "1 publication" : `${count} publications`;
 

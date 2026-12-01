@@ -80,6 +80,11 @@ jobs:
       - name: Rebuild the site and CVs
         if: steps.changes.outputs.build == 'true'
         # The check above already ran; run.sh would only repeat it.
+        # The CV signing key comes from the repository secrets (see build/cv_signing.py);
+        # without them the PDFs are built unsigned and do not claim to be signed.
+        env:
+          CV_SIGNING_KEY: ${{ secrets.CV_SIGNING_KEY }}
+          CV_SIGNING_CERT: ${{ secrets.CV_SIGNING_CERT }}
         run: SKIP_SYNC=1 VERBOSE=1 bash run.sh
 
       - name: Commit and push

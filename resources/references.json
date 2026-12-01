@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Foutse Khomh",
+    "position": {
+      "en": "Professor, Polytechnique Montréal",
+      "fr": "Professeur, Polytechnique Montréal"
+    },
+    "relation": {
+      "en": "internship supervisor",
+      "fr": "encadrant de stage"
+    },
+    "email": "foutse.khomh@polymtl.ca"
+  },
+  {
+    "name": "Stéphane Ducasse",
+    "position": {
+      "en": "Research Director, Inria Lille",
+      "fr": "Directeur de recherche, Inria Lille"
+    },
+    "relation": {
+      "en": "PhD supervisor",
+      "fr": "directeur de thèse"
+    },
+    "email": "stephane.ducasse@inria.fr"
+  },
+  {
+    "name": "Romain Robbes",
+    "position": {
+      "en": "CNRS Research Director, LaBRI, Bordeaux",
+      "fr": "Directeur de recherche CNRS, LaBRI, Bordeaux"
+    },
+    "relation": {
+      "en": "PhD co-supervisor",
+      "fr": "co-directeur de thèse"
+    },
+    "email": ""
+  },
+  {
+    "name": "Van-Hung Rayane",
+    "position": {
+      "en": "INERIS",
+      "fr": "INERIS"
+    },
+    "relation": {
+      "en": "work-study supervisor",
+      "fr": "tuteur d’alternance"
+    },
+    "email": ""
+  }
+]

@@ -6,6 +6,7 @@ from email.utils import format_datetime
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode, urljoin
+import hashlib
 import json
 import os
 import re
@@ -627,6 +628,7 @@ def build_page(config: dict, posts_by_lang: dict[str, list[BlogPost]]) -> list[P
         RESOURCES / "publications.bib",
         config["lang"],
         include_selected=True,
+        rank_marker=True,
     )
     rendered_md = inject_teaching(rendered_md, config["lang"], output="html")
     rendered_md = inject_news(rendered_md, config["lang"])
@@ -742,6 +744,128 @@ def build_short_cv_pages() -> list[Path]:
             ),
             main_class="blog-page short-cv-page",
             main_id="short-cv",
+            before_content="",
+            header_actions=blog_language_switch_html(lang, html_path, alternate_path),
+            after_title=links,
+            after_content="",
+            footer_source=SOURCES / ("cv-fr.md" if lang == "fr" else "cv.md"),
+        )
+        written.append(html_path)
+    return written
+
+
+# ======================================================
+# CV signature page (the link under "This PDF is protected")
+# ======================================================
+
+SIGNING_CERT = DOCS / "cv-signing-certificate.crt"
+
+
+def signature_html_path(lang: str) -> Path:
+    return DOCS / "fr" / "cv-signature" / "index.html" if lang == "fr" else DOCS / "cv-signature" / "index.html"
+
+
+def certificate_fingerprint() -> str | None:
+    """SHA-256 of the published certificate, written the way PDF readers show it."""
+    if not SIGNING_CERT.exists():
+        return None
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+
+    der = x509.load_pem_x509_certificate(SIGNING_CERT.read_bytes()).public_bytes(Encoding.DER)
+    digest = hashlib.sha256(der).hexdigest().upper()
+    return ":".join(digest[i:i + 2] for i in range(0, len(digest), 2))
+
+
+def signature_markdown(lang: str, html_path: Path, fingerprint: str) -> str:
+    def link(path: Path) -> str:
+        return relative_url(html_path, path)
+
+    full_en, full_fr = link(CV_DST_DIR / "cv-en.pdf"), link(CV_DST_DIR / "cv-fr.pdf")
+    short_en = link(DOCS / "cv-short" / "short-cv-en.pdf")
+    short_fr = link(DOCS / "cv-short" / "short-cv-fr.pdf")
+    certificate = link(SIGNING_CERT)
+    if lang == "fr":
+        return f"""Les CV en PDF publiés sur ce site sont **signés numériquement** par moi, Omar AbedelKader.
+La signature certifie le fichier : aucune modification n’est autorisée après la signature. Si quelqu’un
+modifie une copie, même d’un seul caractère, les lecteurs PDF indiquent que la signature n’est plus valide.
+
+## Versions officielles
+
+- CV complet : [français]({full_fr}) · [anglais]({full_en})
+- CV court : [français]({short_fr}) · [anglais]({short_en})
+
+## Vérifier une copie
+
+1. Ouvrez le PDF dans Adobe Acrobat Reader (ou un autre lecteur qui affiche les signatures) et ouvrez le panneau **Signatures**.
+2. Il doit indiquer que le document a été certifié par **Omar AbedelKader** et n’a pas été modifié depuis.
+3. Le certificat est le mien, et non celui d’une autorité de certification : le lecteur peut donc dire que l’identité du signataire est inconnue. Pour vérifier qu’il s’agit bien du mien, comparez son empreinte SHA-256 avec celle ci-dessous.
+
+## Certificat
+
+- Signataire : Omar AbedelKader
+- Empreinte SHA-256 : `{fingerprint}`
+- [Télécharger le certificat]({certificate})
+"""
+    return f"""The PDF versions of my CV published on this website are **digitally signed** by me, Omar AbedelKader.
+The signature certifies the file: no change is allowed after signing. If anyone edits a copy, even a
+single character, PDF readers show that the signature is no longer valid.
+
+## Official versions
+
+- Full CV: [English]({full_en}) · [French]({full_fr})
+- Short CV: [English]({short_en}) · [French]({short_fr})
+
+## Checking a copy
+
+1. Open the PDF in Adobe Acrobat Reader (or another reader that shows signatures) and open the **Signatures** panel.
+2. It should say the document was certified by **Omar AbedelKader** and has not been modified since.
+3. The certificate is my own, not one issued by a certificate authority, so the reader may say the signer's identity is unknown. To confirm it is mine, compare its SHA-256 fingerprint with the one below.
+
+## Certificate
+
+- Signer: Omar AbedelKader
+- SHA-256 fingerprint: `{fingerprint}`
+- [Download the certificate]({certificate})
+"""
+
+
+def build_signature_pages() -> list[Path]:
+    fingerprint = certificate_fingerprint()
+    if fingerprint is None:
+        return []
+    written: list[Path] = []
+    for lang in ("en", "fr"):
+        html_path = signature_html_path(lang)
+        alternate_path = signature_html_path("fr" if lang == "en" else "en")
+        title = "CV signé" if lang == "fr" else "Signed CV"
+        description = (
+            "Les CV en PDF d'Omar AbedelKader sont signés numériquement : comment vérifier une copie."
+            if lang == "fr"
+            else "Omar AbedelKader's CV PDFs are digitally signed: how to check a copy."
+        )
+        home_href = relative_url(html_path, DOCS / ("fr/index.html" if lang == "fr" else "index.html"))
+        links = (
+            f'<p class="blog-post-meta"><a href="{html_attr(home_href)}">{"Accueil" if lang == "fr" else "Home"}</a></p>'
+        )
+        convert_blog_markdown(
+            markdown=signature_markdown(lang, html_path, fingerprint),
+            html_path=html_path,
+            lang=lang,
+            title=f"Omar AbedelKader — {title}",
+            pagetitle=f"{title} | Omar AbedelKader",
+            description=description,
+            head_html=blog_head_common(
+                html_path=html_path,
+                lang=lang,
+                title=title,
+                description=description,
+                og_type="website",
+                alternate_html_path=alternate_path,
+                feed_xml_path=None,
+            ),
+            main_class="blog-page",
+            main_id="cv-signature",
             before_content="",
             header_actions=blog_language_switch_html(lang, html_path, alternate_path),
             after_title=links,
@@ -1338,6 +1462,7 @@ def main() -> int:
         extra_pages.extend(build_page(page, posts_by_lang))
     build_blog(posts_by_lang)
     extra_pages.extend(build_short_cv_pages())
+    extra_pages.extend(build_signature_pages())
     write_seo_files(posts_by_lang, extra_pages)
     print("Site and blog built successfully.")
     return 0

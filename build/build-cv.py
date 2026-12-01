@@ -3,6 +3,7 @@ import re
 import unicodedata
 
 import pypandoc
+import cv_signing
 from last_updated import last_updated_label
 from publications import inject_publications
 from short_cv import shorten
@@ -125,7 +126,37 @@ def other_language_note(output_pdf: Path, language: str) -> str:
     else:
         other_name, text = output_pdf.name.replace("-fr.", "-en."), "This CV is also available in English:"
     url = f"{SITE_URL}/{output_pdf.parent.name}/{other_name}"
-    return "\n\n```{=latex}\n\\cvotherlanguage{" + latex_escape(text) + "}{" + url + "}\n```\n"
+    label = url.removeprefix("https://")
+    return "\n\n```{=latex}\n\\cvotherlanguage[" + label + "]{" + latex_escape(text) + "}{" + url + "}\n```\n"
+
+
+def official_source_args(output_pdf: Path, language: str) -> list[str]:
+    """Pandoc options that mark the PDF as coming from the website.
+
+    When the PDF is signed, its last page ends with "This PDF is protected" (a link
+    to the website's page about the signature) and the box the signature fills.
+    The PDF's properties (title, author, subject, keywords) name the site too.
+    """
+    url = f"{SITE_URL}/{output_pdf.parent.name}/{output_pdf.name}"
+    short = output_pdf.parent.name == "cv-short"
+    if language == "fr":
+        protected, page = "Ce PDF est protégé", f"{SITE_URL}/fr/cv-signature/"
+        title = "CV court" if short else "Curriculum vitae"
+        subject = f"Version officielle publiée sur {url}"
+    else:
+        protected, page = "This PDF is protected", f"{SITE_URL}/cv-signature/"
+        title = "Short CV" if short else "Curriculum Vitae"
+        subject = f"Official version published at {url}"
+    args = [
+        "-V", f"title-meta=Omar AbedelKader — {title}",
+        "-V", "author-meta=Omar AbedelKader",
+        "-M", f"subject={subject}",
+        "-M", "keywords=Omar AbedelKader, CV, www.omarabedelkader.com",
+    ]
+    if cv_signing.signer() is not None:
+        block = "\\cvsignatureblock{" + latex_escape(protected) + "}{" + page + "}"
+        args += ["-V", f"include-after={block}"]
+    return args
 
 
 def prepare_markdown(markdown: str, output_pdf: Path, language: str) -> str:
@@ -166,8 +197,10 @@ def render_pdf(markdown: str, output_pdf: Path, language: str) -> None:
             "-V", "papersize=a4",
             "-V", "fontsize=10pt",
             "-V", "geometry=margin=0.62in",
+            *official_source_args(output_pdf, language),
         ]
     )
+    cv_signing.sign_pdf(output_pdf, language)
 
 
 for input_md, output_pdf, language in cv_builds:
@@ -197,3 +230,9 @@ for input_md, _output_pdf, language in cv_builds:
     render_pdf(short_md, short_cv_dir / f"short-cv-{language}.pdf", language)
 
 print("Short CV generated successfully:", short_cv_dir)
+
+# The public half of the signing key, on the website, so anyone can check that a
+# CV's signature is the one published here (the fingerprint is what readers show).
+if cv_signing.signer() is not None:
+    (ROOT / "docs" / "cv-signing-certificate.crt").write_bytes(cv_signing.certificate_pem())
+    print("CVs signed; certificate SHA-256:", cv_signing.certificate_fingerprint())

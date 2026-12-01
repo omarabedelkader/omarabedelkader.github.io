@@ -1,5 +1,16 @@
 -- Keep Markdown and the website unchanged; indent the PDF's heading tree.
 
+-- Inside the table, a bare `&` starts a new column, even in a link's address
+-- (`...watch?v=x&list=y`). `\&` there still gives `&` in the PDF link.
+local function escape_link_ampersands(latex)
+  local function escape(target)
+    return (target:gsub("\\?&", "\\&"))
+  end
+  latex = latex:gsub("\\href(%b{})", function(target) return "\\href" .. escape(target) end)
+  latex = latex:gsub("\\url(%b{})", function(target) return "\\url" .. escape(target) end)
+  return latex
+end
+
 -- A list whose items start with a `[date]{.cvdate}` span is a list of dated rows
 -- (the one-page CV): lay it out as a date column and a text column.
 local function dated_rows(list)
@@ -14,7 +25,7 @@ local function dated_rows(list)
     for i = 2, #inlines do rest:insert(inlines[i]) end
     while #rest > 0 and (rest[1].t == "Space" or rest[1].t == "SoftBreak") do rest:remove(1) end
     local date = pandoc.write(pandoc.Pandoc({pandoc.Plain(span.content)}), "latex")
-    local text = pandoc.write(pandoc.Pandoc({pandoc.Plain(rest)}), "latex")
+    local text = escape_link_ampersands(pandoc.write(pandoc.Pandoc({pandoc.Plain(rest)}), "latex"))
     rows[#rows + 1] = date .. " & " .. text .. " \\\\"
   end
   if #rows == 0 then return nil end

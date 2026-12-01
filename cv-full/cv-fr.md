@@ -19,10 +19,9 @@ Université de Lille / Université de Bordeaux\\
 ## À propos
 
 ### Biographie :
-- Je suis un chercheur en IA avec une vaste expérience en intelligence artificielle et en génie logiciel.
+- Je suis chercheur et possède une vaste expérience dans les domaines de l’intelligence artificielle et de l’ingénierie logicielle.
 - Je poursuis actuellement un doctorat en informatique à l'Université de Lille [\icon{\faLink}](https://www.univ-lille.fr).
 - Je suis actuellement impliqué dans plusieurs initiatives open source, de recherche, d'IA et communautaires, où je contribue en tant que fondateur, responsable, chef de projet, président et membre actif. 
-- Vous pouvez voir la liste complète de mes responsabilités actuelles **[ici](#actuel)**.
 
 
 ### Récompenses :
@@ -126,8 +125,7 @@ J'ai encadré Srajal sur le projet ChatPharo, qui visait à intégrer les LLM da
 ## Présentations publiques
 
 ### 2026:
-- ESUG 2026 : ChatPharo : un assistant IA au sein de Pharo, Plovdiv, Bulgarie [\icon{\faFilePdf}]() [\icon{\faVideo}]()
-- ESUG 2026 : Pharo-LLM : construire un écosystème LLM souverain en Pharo, Plovdiv, Bulgarie [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [\icon{\faVideo}]()
+- ESUG 2026 : Pharo-LLM : Construire un écosystème LLM souverain à Pharo, Plovdiv, Bulgarie [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=dOczQMf562A&list=PLXP7AQaDI7EY&index=8)
 - Semaine du Cerveau : L’IA et le cerveau : deux façons d’apprendre, qu’est-ce que cela change dans notre quotidien ? Lille, France [\icon{\faLink}](https://www.semaineducerveau.fr/manifestation/ateliers-conferences-et-expositions-a-linstitut-pasteur-de-lille-espace-1894/)
 
 ### 2025:
@@ -210,8 +208,7 @@ J'ai encadré Srajal sur le projet ChatPharo, qui visait à intégrer les LLM da
 
 
 ## Langues
-
-- **Français :** Langue maternelle
-- **Anglais :** B2
+ 
+- Je parle plusieurs langues, dont le français et l’anglais.
 
 ---

@@ -89,8 +89,7 @@ J'ai encadré Srajal sur le projet ChatPharo, qui visait à intégrer les LLM da
 ## Présentations publiques
 
 ### 2026:
-- ESUG 2026 : ChatPharo : un assistant IA dans Pharo [📄]() [🎥]()
-- ESUG 2026 : Pharo-LLM : construire un écosystème LLM souverain en Pharo [📄](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [🎥]()
+- ESUG 2026 : Pharo-LLM : Construire un écosystème LLM souverain en Pharo [📄](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [🎥](https://www.youtube.com/watch?v=dOczQMf562A&list=PLXP7AQaDI7EY&index=8)
 - Semaine du Cerveau : L’IA et le cerveau : deux façons d’apprendre, qu’est-ce que cela change dans notre quotidien ? [🔗](https://www.semaineducerveau.fr/manifestation/ateliers-conferences-et-expositions-a-linstitut-pasteur-de-lille-espace-1894/)
 
 ### 2025:
