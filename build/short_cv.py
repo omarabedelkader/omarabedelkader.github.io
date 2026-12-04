@@ -128,7 +128,7 @@ def short_header(preamble: str, language: str = "en") -> str:
     age = age_label(language)
     age_text = arabic_latex_text(age, lambda text: text) if language == "ar" else age
     contacts.insert(0, r"\icon{\faBirthdayCake}~" + age_text)
-    updated = {"en": "Updated", "fr": "Mis à jour", "ar": "آخر تحديث"}[language]
+    updated = {"en": "Updated", "fr": "MaJ", "ar": "آخر تحديث"}[language]
     updated_line = f"{updated}: {date.today().isoformat()}"
     updated_text = arabic_latex_text(updated_line, lambda text: text) if language == "ar" else updated_line
     contacts.append(r"\icon{\faSync}~" + updated_text)
@@ -292,10 +292,7 @@ def award_rows(body: list[str], english_body: list[str]) -> list[str]:
 
 
 def reference_rows(language: str) -> list[str]:
-    """One row per referee: name, current professional title and email.
-
-    The date column stays empty so the text lines up with the rest of the page.
-    """
+    """Referees aligned with section content, without a reserved date column."""
     if not REFERENCES.exists():
         return []
     rows = []
@@ -304,8 +301,8 @@ def reference_rows(language: str) -> list[str]:
         email = person.get("email", "").strip()
         if email:
             parts.append(f"[{email}](mailto:{email})")
-        rows.append(row("", " — ".join(parts) + "."))
-    return rows
+        rows.append(" — ".join(parts) + ".")
+    return ["\\\n".join(rows)] if rows else []
 
 
 def funding_rows(language: str) -> list[str]:

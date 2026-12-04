@@ -61,7 +61,7 @@ date: ""
 
 ## المراجع
 
-- []{.cvdate} **Foutse Khomh**, أستاذ جامعي، بوليتكنيك مونتريال — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).
-- []{.cvdate} **Stéphane Ducasse**, مدير أبحاث في Inria ليل — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).
-- []{.cvdate} **Romain Robbes**, مدير أبحاث في CNRS، مختبر LaBRI، بوردو — [romain.robbes@labri.fr](mailto:romain.robbes@labri.fr).
-- []{.cvdate} **Van-Hung Rayane**, رئيس وحدة CIVS، INERIS — [van-hung.rayane@ineris.fr](mailto:van-hung.rayane@ineris.fr).
+**Foutse Khomh**, أستاذ جامعي، بوليتكنيك مونتريال — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).\
+**Stéphane Ducasse**, مدير أبحاث في Inria ليل — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).\
+**Romain Robbes**, مدير أبحاث في CNRS، مختبر LaBRI، بوردو — [romain.robbes@labri.fr](mailto:romain.robbes@labri.fr).\
+**Van-Hung Rayane**, رئيس وحدة CIVS، INERIS — [van-hung.rayane@ineris.fr](mailto:van-hung.rayane@ineris.fr).

@@ -61,7 +61,7 @@ Full publication list: [www.omarabedelkader.com/publications.html](https://www.o
 
 ## References
 
-- []{.cvdate} **Foutse Khomh**, Full Professor, Polytechnique Montréal — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).
-- []{.cvdate} **Stéphane Ducasse**, Research Director, Inria Lille — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).
-- []{.cvdate} **Romain Robbes**, CNRS Research Director, LaBRI, Bordeaux — [romain.robbes@labri.fr](mailto:romain.robbes@labri.fr).
-- []{.cvdate} **Van-Hung Rayane**, Head of the CIVS Unit, INERIS — [van-hung.rayane@ineris.fr](mailto:van-hung.rayane@ineris.fr).
+**Foutse Khomh**, Full Professor, Polytechnique Montréal — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).\
+**Stéphane Ducasse**, Research Director, Inria Lille — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).\
+**Romain Robbes**, CNRS Research Director, LaBRI, Bordeaux — [romain.robbes@labri.fr](mailto:romain.robbes@labri.fr).\
+**Van-Hung Rayane**, Head of the CIVS Unit, INERIS — [van-hung.rayane@ineris.fr](mailto:van-hung.rayane@ineris.fr).

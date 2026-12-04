@@ -7,7 +7,7 @@ date: ""
 \cvheader{Omar AbedelKader}{}{\icon{\faBirthdayCake}~25 ans\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-\icon{\faSync}~Mis à jour: 2026-12-04}
+\icon{\faSync}~MaJ: 2026-12-04}
 ```
 
 ```{=latex}
@@ -61,7 +61,7 @@ Liste complète des publications: [www.omarabedelkader.com/publications.html](ht
 
 ## Références
 
-- []{.cvdate} **Foutse Khomh**, Professeur titulaire, Polytechnique Montréal — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).
-- []{.cvdate} **Stéphane Ducasse**, Directeur de recherche, Inria Lille — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).
-- []{.cvdate} **Romain Robbes**, Directeur de recherche CNRS, LaBRI, Bordeaux — [romain.robbes@labri.fr](mailto:romain.robbes@labri.fr).
-- []{.cvdate} **Van-Hung Rayane**, Responsable de l’unité CIVS, INERIS — [van-hung.rayane@ineris.fr](mailto:van-hung.rayane@ineris.fr).
+**Foutse Khomh**, Professeur titulaire, Polytechnique Montréal — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).\
+**Stéphane Ducasse**, Directeur de recherche, Inria Lille — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).\
+**Romain Robbes**, Directeur de recherche CNRS, LaBRI, Bordeaux — [romain.robbes@labri.fr](mailto:romain.robbes@labri.fr).\
+**Van-Hung Rayane**, Responsable de l’unité CIVS, INERIS — [van-hung.rayane@ineris.fr](mailto:van-hung.rayane@ineris.fr).
