@@ -86,8 +86,8 @@ class ShortCVTests(unittest.TestCase):
     def test_supervision_counts_only_documented_students(self):
         en = self.english
         fr = self.french
-        self.assertIn("## Supervision\n\n🎓 1 bachelor internship student, 💻 1 GSoC student.", en)
-        self.assertIn("## Encadrement\n\n🎓 1 stagiaire de licence, 💻 1 étudiant GSoC.", fr)
+        self.assertIn("## Supervision\n\n1 bachelor internship student, 1 GSoC student.", en)
+        self.assertIn("## Encadrement\n\n1 stagiaire de licence, 1 étudiant GSoC.", fr)
         self.assertIn("2 students supervised", en)
         self.assertNotIn("12 autres", fr)
         self.assertNotIn("Mehdi Elkolei", en)
@@ -96,7 +96,7 @@ class ShortCVTests(unittest.TestCase):
     def test_supervision_counts_refresh_from_source_entries(self):
         students = {"students": ["### 2026", "- A, Bachelor Internship", "- B, Google Summer of Code Internship", "- C, Master Internship"]}
         self.assertEqual(short_cv.supervision_counts(students), {"bachelor_internship": 1, "gsoc": 1, "other_students": 1})
-        self.assertIn("👥 1 other student", short_cv.supervision_summary(students, "en"))
+        self.assertIn("1 other student", short_cv.supervision_summary(students, "en"))
         self.assertEqual(short_cv.supervision_summary({}, "en"), "")
 
     def test_month_dates_preserve_precision_in_each_language(self):

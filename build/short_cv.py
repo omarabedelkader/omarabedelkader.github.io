@@ -126,10 +126,12 @@ def short_header(preamble: str, language: str = "en") -> str:
     contacts = [line.strip().removesuffix("}").removesuffix("\\\\").strip()
                 for line in CONTACT_LINE_RE.findall(match.group(0))]
     age = age_label(language)
-    contacts.insert(0, arabic_latex_text(age, lambda text: text) if language == "ar" else age)
+    age_text = arabic_latex_text(age, lambda text: text) if language == "ar" else age
+    contacts.insert(0, r"\icon{\faBirthdayCake}~" + age_text)
     updated = {"en": "Updated", "fr": "Mis à jour", "ar": "آخر تحديث"}[language]
     updated_line = f"{updated}: {date.today().isoformat()}"
-    contacts.append(arabic_latex_text(updated_line, lambda text: text) if language == "ar" else updated_line)
+    updated_text = arabic_latex_text(updated_line, lambda text: text) if language == "ar" else updated_line
+    contacts.append(r"\icon{\faSync}~" + updated_text)
     block = (
         "```{=latex}\n\\cvheader{" + match["name"] + "}{}{"
         + "\\\\\n".join(contacts) + "}\n```"
@@ -331,9 +333,9 @@ def supervision_summary(english: dict[str, list[str]], language: str) -> str:
         "fr": [("stagiaire de licence", "stagiaires de licence"), ("étudiant GSoC", "étudiants GSoC"), ("autre étudiant", "autres étudiants")],
         "ar": [("متدرب بكالوريوس", "طلاب تدريب بكالوريوس"), ("طالب GSoC", "طلاب GSoC"), ("طالب آخر", "طلاب آخرون")],
     }[language]
-    categories = [("bachelor_internship", "🎓"), ("gsoc", "💻"), ("other_students", "👥")]
-    return ", ".join(f"{emoji} {plural(counts[key], *label)}"
-                     for (key, emoji), label in zip(categories, labels) if counts[key])
+    categories = ["bachelor_internship", "gsoc", "other_students"]
+    return ", ".join(plural(counts[key], *label)
+                     for key, label in zip(categories, labels) if counts[key])
 
 
 def service_summary(english: dict[str, list[str]], language: str) -> list[str]:

@@ -4,10 +4,10 @@ date: ""
 ---
 
 ```{=latex}
-\cvheader{Omar AbedelKader}{}{25 ans\\
+\cvheader{Omar AbedelKader}{}{\icon{\faBirthdayCake}~25 ans\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-Mis à jour: 2026-12-04}
+\icon{\faSync}~Mis à jour: 2026-12-04}
 ```
 
 ```{=latex}
@@ -57,7 +57,7 @@ Liste complète des publications: [www.omarabedelkader.com/publications.html](ht
 
 ## Encadrement
 
-🎓 1 stagiaire de licence, 💻 1 étudiant GSoC.
+1 stagiaire de licence, 1 étudiant GSoC.
 
 ## Références
 

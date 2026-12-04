@@ -4,10 +4,10 @@ date: ""
 ---
 
 ```{=latex}
-\cvheader{Omar AbedelKader}{}{25 years old\\
+\cvheader{Omar AbedelKader}{}{\icon{\faBirthdayCake}~25 years old\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-Updated: 2026-12-04}
+\icon{\faSync}~Updated: 2026-12-04}
 ```
 
 ```{=latex}
@@ -57,7 +57,7 @@ Full publication list: [www.omarabedelkader.com/publications.html](https://www.o
 
 ## Supervision
 
-🎓 1 bachelor internship student, 💻 1 GSoC student.
+1 bachelor internship student, 1 GSoC student.
 
 ## References
 
