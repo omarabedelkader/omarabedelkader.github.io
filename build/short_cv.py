@@ -30,7 +30,6 @@ PROFILE = ROOT / "resources" / "profile.json"
 FUNDING = ROOT / "resources" / "funding.json"
 SERVICE_RANKS = ROOT / "resources" / "service-ranks.json"
 METRICS = ROOT / "resources" / "research-metrics.json"
-SUPERVISION = ROOT / "resources" / "supervision.json"
 
 H2_RE = re.compile(r"^##\s+(.+?)\s*$")
 H3_RE = re.compile(r"^###\s+(.+?)\s*$")
@@ -312,19 +311,29 @@ def funding_rows(language: str) -> list[str]:
             for item in json.loads(FUNDING.read_text(encoding="utf-8"))]
 
 
-def supervision_counts() -> dict[str, int]:
-    """The user's aggregate supervision figures are the source of truth."""
-    return json.loads(SUPERVISION.read_text(encoding="utf-8"))
+def supervision_counts(english: dict[str, list[str]]) -> Counter:
+    """Count only documented student entries in the source CV."""
+    counts = Counter()
+    for student in bullets(english.get("students", [])):
+        if re.search(r"Google Summer of Code|\bGSoC\b", student, re.I):
+            counts["gsoc"] += 1
+        elif re.search(r"\bBachelor\b", student, re.I):
+            counts["bachelor_internship"] += 1
+        else:
+            counts["other_students"] += 1
+    return counts
 
 
-def supervision_summary(language: str) -> str:
-    counts = supervision_counts()
-    bachelor, other = counts["bachelor_internship"], counts["other_students"]
-    if language == "fr":
-        return f"{plural(bachelor, 'stagiaire de licence', 'stagiaires de licence')}, {plural(other, 'autre étudiant', 'autres étudiants')}"
-    if language == "ar":
-        return f"{bachelor} تدريب بكالوريوس، {other} طلاب آخرون"
-    return f"{plural(bachelor, 'bachelor internship student', 'bachelor internship students')}, {plural(other, 'other student', 'other students')}"
+def supervision_summary(english: dict[str, list[str]], language: str) -> str:
+    counts = supervision_counts(english)
+    labels = {
+        "en": [("bachelor internship student", "bachelor internship students"), ("GSoC student", "GSoC students"), ("other student", "other students")],
+        "fr": [("stagiaire de licence", "stagiaires de licence"), ("étudiant GSoC", "étudiants GSoC"), ("autre étudiant", "autres étudiants")],
+        "ar": [("متدرب بكالوريوس", "طلاب تدريب بكالوريوس"), ("طالب GSoC", "طلاب GSoC"), ("طالب آخر", "طلاب آخرون")],
+    }[language]
+    categories = [("bachelor_internship", "🎓"), ("gsoc", "💻"), ("other_students", "👥")]
+    return ", ".join(f"{emoji} {plural(counts[key], *label)}"
+                     for (key, emoji), label in zip(categories, labels) if counts[key])
 
 
 def service_summary(english: dict[str, list[str]], language: str) -> list[str]:
@@ -433,7 +442,7 @@ def key_figures(english: dict[str, list[str]], language: str) -> str:
         if any(int(item["year"]) > date.today().year for item in teaching_rows()):
             parts[-1] += {"en": " (including scheduled teaching)", "fr": " (enseignement prévu inclus)", "ar": " (بما في ذلك التدريس المقرر)"}[language]
 
-    students = sum(supervision_counts().values())
+    students = sum(supervision_counts(english).values())
     if students:
         parts.append(f"الإشراف على {students} من الطلاب" if language == "ar" else plural(students, "étudiant encadré", "étudiants encadrés") if fr
                      else plural(students, "student supervised", "students supervised"))
@@ -496,7 +505,9 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
     parts.append(f"## {labels['key-figures']}\n\n```{{=latex}}\n\\small\\{alignment}\n```\n\n{figures}")
     for slug, rows in blocks:
         if slug == "students":
-            parts.append(f"## {labels[slug]} ({supervision_summary(language)})")
+            summary = supervision_summary(english, language)
+            if summary:
+                parts.append(f"## {labels[slug]} ({summary})")
         elif rows:
             parts.append(f"## {labels[slug]}\n\n" + "\n".join(rows))
     return "\n\n".join(part for part in parts if part) + "\n"

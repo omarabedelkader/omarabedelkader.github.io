@@ -1,5 +1,21 @@
 -- Keep Markdown and the website unchanged; indent the PDF's heading tree.
 
+-- Use matching vector icons in PDFs, where the text fonts lack emoji glyphs.
+function Str(inline)
+  if not FORMAT:match("latex") then return nil end
+  local icons = { ["🎓"] = "graduation-cap", ["💻"] = "laptop", ["👥"] = "users" }
+  for emoji, icon in pairs(icons) do
+    local before, after = inline.text:match("^(.-)" .. emoji .. "(.*)$")
+    if before then
+      local result = pandoc.List()
+      if before ~= "" then result:insert(pandoc.Str(before)) end
+      result:insert(pandoc.RawInline("latex", "\\texorpdfstring{\\icon{\\faIcon{" .. icon .. "}}}{}"))
+      if after ~= "" then result:insert(pandoc.Str(after)) end
+      return result
+    end
+  end
+end
+
 -- Matching English/French section labels share the CV's blue Font Awesome icons.
 local section_icons = {}
 for _, group in ipairs({

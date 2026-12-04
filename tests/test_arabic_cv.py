@@ -14,6 +14,14 @@ from cv_arabic import latex_text
 
 
 class ArabicCVTests(unittest.TestCase):
+    def test_supervision_emojis_render_as_pdf_icons_with_punctuation(self):
+        latex = pypandoc.convert_text("## Encadrement (🎓 1 stagiaire, 💻 1 étudiant GSoC)", "latex", format="md",
+            extra_args=["--metadata=lang=fr-FR", f"--lua-filter={ROOT / 'resources/cv-indent.lua'}"])
+        self.assertNotIn("🎓", latex)
+        self.assertNotIn("💻", latex)
+        self.assertIn(r"\faIcon{graduation-cap}", latex)
+        self.assertIn(r"\faIcon{laptop}", latex)
+
     def test_short_cv_retains_all_rows_in_arabic(self):
         # Paired fixtures: source files may legitimately differ before run.sh translates them.
         en = "## Interests: AI\n## About Me\n### Awards:\n- Best Paper Award, 2025\n## Education\n- **Ph.D.** · *2024 - 2027*  \n  University of Lille\n## Professional Experience\n- **Intern** · *2023*  \n  INERIS\n## Services\n### 2026\n- Committee member\n## Languages\n- French and English\n"
