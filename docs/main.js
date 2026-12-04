@@ -1416,6 +1416,66 @@
     if (title && profileInterests) headerTitle.append(profileInterests);
     if (title && profileCurrent) headerTitle.append(profileCurrent);
 
+    const mobileViewport = window.matchMedia("(max-width: 680px)");
+    const mobileMenu = createEl("div", { class: "mobile-menu", id: "mobile-menu" });
+    const menuButton = createEl("button", {
+      class: "mobile-menu-toggle",
+      type: "button",
+      "aria-controls": "mobile-menu",
+      "aria-expanded": "false",
+      "aria-label": isFrench ? "Ouvrir le menu" : "Open menu"
+    });
+    for (let i = 0; i < 3; i += 1) {
+      menuButton.append(createEl("span", { "aria-hidden": "true" }));
+    }
+    mobileMenu.hidden = true;
+    headerRow.append(menuButton, mobileMenu);
+
+    function setMobileMenuOpen(open, restoreFocus = false) {
+      mobileMenu.hidden = !open;
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", isFrench
+        ? (open ? "Fermer le menu" : "Ouvrir le menu")
+        : (open ? "Close menu" : "Open menu"));
+      if (restoreFocus) menuButton.focus({ preventScroll: true });
+    }
+
+    function syncMobileMenu() {
+      const focusWasInMenu = mobileMenu.contains(document.activeElement);
+      const focusWasOnButton = document.activeElement === menuButton;
+      setMobileMenuOpen(false);
+      if (mobileViewport.matches) {
+        mobileMenu.append(headerActions, tabs, topbar);
+        tabs.setAttribute("aria-orientation", "vertical");
+        if (headerActions.contains(document.activeElement) ||
+            tabs.contains(document.activeElement) || topbar.contains(document.activeElement)) {
+          menuButton.focus({ preventScroll: true });
+        }
+      } else {
+        headerRow.insertBefore(headerActions, menuButton);
+        headerTitle.insertBefore(topbar, title ? title.nextSibling : headerTitle.firstChild);
+        tabRow.prepend(tabs);
+        tabs.setAttribute("aria-orientation", "horizontal");
+        if (focusWasInMenu || focusWasOnButton) languageBtn.focus({ preventScroll: true });
+      }
+    }
+
+    menuButton.addEventListener("click", () => {
+      setMobileMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !mobileMenu.hidden) {
+        setMobileMenuOpen(false, true);
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!mobileMenu.hidden && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) {
+        setMobileMenuOpen(false, mobileMenu.contains(document.activeElement));
+      }
+    });
+    mobileViewport.addEventListener("change", syncMobileMenu);
+    syncMobileMenu();
+
     // --------- Build tabs/panels from each H2 block ----------
     const sections = [];
     const allH2 = Array.from(main.querySelectorAll("h2")); // (fresh, after moves)
@@ -1662,6 +1722,7 @@
       if (index >= 0) {
         setActive(index, { focus: false, highlightQuery: searchInput.value });
         showSectionAddress(index);
+        if (mobileViewport.matches) setMobileMenuOpen(false, true);
       }
     });
 
@@ -1687,6 +1748,16 @@
       if (currentIndex === -1) return;
 
       switch (e.key) {
+        case "ArrowDown":
+          if (!mobileViewport.matches) break;
+          e.preventDefault();
+          focusTab((currentIndex + 1) % sections.length);
+          break;
+        case "ArrowUp":
+          if (!mobileViewport.matches) break;
+          e.preventDefault();
+          focusTab((currentIndex - 1 + sections.length) % sections.length);
+          break;
         case "ArrowRight":
           e.preventDefault();
           focusTab((currentIndex + 1) % sections.length);
@@ -1708,6 +1779,7 @@
           e.preventDefault();
           setActive(currentIndex, { focus: true, highlightQuery: searchInput.value });
           showSectionAddress(currentIndex);
+          if (mobileViewport.matches) setMobileMenuOpen(false, true);
           break;
         default:
           break;
@@ -1740,6 +1812,7 @@
           setActive(item.index, { focus: false, highlightQuery: query });
           showSectionAddress(item.index);
           results.classList.remove("is-open");
+          if (mobileViewport.matches) setMobileMenuOpen(false, true);
           // Scroll into view nicely
           sections[item.index].panel.scrollIntoView({ behavior: "smooth", block: "start" });
         });

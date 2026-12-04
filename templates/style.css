@@ -186,7 +186,7 @@ hr {
 .site-header {
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 
 .cv-shell,
@@ -256,6 +256,11 @@ hr {
 }
 
 /* Header layout */
+.mobile-menu-toggle,
+.mobile-menu {
+  display: none;
+}
+
 .header-row {
   display: flex;
   align-items: flex-start;          /* vertical alignment :contentReference[oaicite:4]{index=4} */
@@ -392,7 +397,7 @@ html.theme-dark .topbar-github .topbar-logo {
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
-  padding: 14px 0 12px;
+  padding: 8px 0;
   margin-bottom: 14px;
 }
 
@@ -1325,9 +1330,84 @@ a.tab:hover {
   }
 
   .header-row {
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: start;
+    gap: 12px 8px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .mobile-menu-toggle span {
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] {
+    border-color: var(--brand);
+    background: var(--surface-2);
+  }
+
+  .mobile-menu-toggle:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+
+  .mobile-menu:not([hidden]) {
+    display: grid;
+    grid-column: 1 / -1;
+    min-width: 0;
     gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .mobile-menu .tabs {
+    flex-direction: column;
+    gap: 6px;
+    overflow: visible;
+  }
+
+  .mobile-menu .tab {
+    min-height: 44px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .mobile-menu .topbar {
+    margin-top: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mobile-menu .topbar-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .sticky-ui:not(:has(.tab-tools-group:not([hidden]))) {
+    display: none;
   }
 
   .header-actions {
@@ -1411,7 +1491,7 @@ a.tab:hover {
   }
 
   .sticky-ui {
-    padding: 10px 0 12px;
+    padding: 8px 0;
     overflow: hidden;
   }
 
@@ -2054,6 +2134,7 @@ html.theme-dark .teaching-course-link {
     padding: 0;
   }
   .sticky-ui { display: none !important; }
+  .mobile-menu-toggle, .mobile-menu { display: none !important; }
   .topbar { display: none !important; }
   .tab-panel[hidden] { display: block !important; }
 }
