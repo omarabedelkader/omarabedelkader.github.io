@@ -11,19 +11,25 @@ in the spirit of a classic academic CV.
 from __future__ import annotations
 
 from collections import Counter
+from datetime import date
 from decimal import Decimal
 import json
 from pathlib import Path
 import re
 import unicodedata
 
-from publications import _format_publication, _parse_bib_entries, _publication_rank
+from publications import _parse_bib_entries, _publication_rank
 from teaching import teaching_rows
+from cv_arabic import latex_text as arabic_latex_text
 
 ROOT = Path(__file__).resolve().parents[1]
 BIB = ROOT / "resources" / "publications.bib"
 # People who can vouch for the work, listed at the end of the short CV only.
 REFERENCES = ROOT / "resources" / "references.json"
+PROFILE = ROOT / "resources" / "profile.json"
+FUNDING = ROOT / "resources" / "funding.json"
+SERVICE_RANKS = ROOT / "resources" / "service-ranks.json"
+METRICS = ROOT / "resources" / "research-metrics.json"
 
 H2_RE = re.compile(r"^##\s+(.+?)\s*$")
 H3_RE = re.compile(r"^###\s+(.+?)\s*$")
@@ -43,7 +49,7 @@ TRAILING_DATES_RE = re.compile(r",\s*[^,]*\d{4}\s*-\s*[^,]*\d{4}\s*$")
 LABELS = {
     "ar": {
         "key-figures": "أرقام رئيسية", "education": "التعليم",
-        "experience": "الخبرة المهنية", "awards": "الجوائز",
+        "experience": "الخبرة المهنية", "awards": "الجوائز", "funding": "التمويل",
         "publications": "المنشورات العلمية", "services": "الأنشطة المهنية",
         "teaching": "التدريس", "students": "الإشراف على الطلاب",
         "talks": "المحاضرات", "volunteering": "التطوع",
@@ -54,8 +60,9 @@ LABELS = {
         "education": "Education",
         "experience": "Professional Experience",
         "awards": "Awards",
+        "funding": "Funding",
         "publications": "Publications",
-        "services": "Professional Activities",
+        "services": "Services",
         "teaching": "Teaching",
         "students": "Supervision",
         "talks": "Talks",
@@ -68,6 +75,7 @@ LABELS = {
         "education": "Formation",
         "experience": "Expériences professionnelles",
         "awards": "Distinctions",
+        "funding": "Financements",
         "publications": "Publications",
         "services": "Activités professionnelles",
         "teaching": "Enseignement",
@@ -101,16 +109,35 @@ EXTRA_INTERESTS = {
 
 HEADER_BLOCK_RE = re.compile(r"```\{=latex\}\n\\cvheader\{(?P<name>[^{}]+)\}.*?\n```", re.DOTALL)
 CONTACT_LINE_RE = re.compile(r"^.*(?:mailto:|\\cvwebsiteicon).*$", re.MULTILINE)
-OWN_NAME = "AbedelKader, O."
 
 
-def short_header(preamble: str) -> str:
+def age_label(language: str, today: date | None = None) -> str:
+    today = today or date.today()
+    profile = json.loads(PROFILE.read_text(encoding="utf-8"))
+    year, month, day = profile["birth_year"], profile["birth_month"], profile["birth_day"]
+    if day is None and today.month == month:
+        # The birth month is enough to state the age reached this month, but
+        # not enough to claim the birthday has already happened.
+        age = today.year - year
+        return {"en": f"{age} in {month:02d}/{today.year}",
+                "fr": f"{age} ans en {month:02d}/{today.year}",
+                "ar": f"{age} سنة في {month:02d}/{today.year}"}[language]
+    age = today.year - year - ((today.month, today.day) < (month, day or 1))
+    return {"en": f"{age} years old", "fr": f"{age} ans", "ar": f"العمر {age} سنة"}[language]
+
+
+def short_header(preamble: str, language: str = "en") -> str:
     """The full CV's header cut down to the name, the email and the website."""
     match = HEADER_BLOCK_RE.search(preamble)
     if not match:
         return preamble
     contacts = [line.strip().removesuffix("}").removesuffix("\\\\").strip()
                 for line in CONTACT_LINE_RE.findall(match.group(0))]
+    age = age_label(language)
+    contacts.insert(0, arabic_latex_text(age, lambda text: text) if language == "ar" else age)
+    updated = {"en": "Updated", "fr": "Mis à jour", "ar": "آخر تحديث"}[language]
+    updated_line = f"{updated}: {date.today().isoformat()}"
+    contacts.append(arabic_latex_text(updated_line, lambda text: text) if language == "ar" else updated_line)
     block = (
         "```{=latex}\n\\cvheader{" + match["name"] + "}{}{"
         + "\\\\\n".join(contacts) + "}\n```"
@@ -226,7 +253,30 @@ def hours_text(value: Decimal, language: str) -> str:
 # Sections
 # ---------------------------------------------------------------------------
 
-def entry_rows(body: list[str], with_detail: bool) -> list[str]:
+def month_span(text: str) -> str:
+    months = {
+        "jan": 1, "janv": 1, "january": 1, "feb": 2, "fev": 2, "february": 2,
+        "mar": 3, "march": 3, "mars": 3, "apr": 4, "april": 4, "avr": 4,
+        "may": 5, "mai": 5, "jun": 6, "june": 6, "juin": 6,
+        "jul": 7, "july": 7, "juil": 7, "aug": 8, "august": 8, "aout": 8,
+        "sep": 9, "sept": 9, "september": 9, "oct": 10, "october": 10,
+        "nov": 11, "november": 11, "dec": 12, "december": 12,
+    }
+    values = []
+    for part in re.split(r"\s*[-–—]\s*", text):
+        numeric = re.fullmatch(r"(0?[1-9]|1[0-2])/(\d{4})", part.strip())
+        if numeric:
+            values.append(f"{int(numeric[1]):02d}/{numeric[2]}")
+            continue
+        match = re.fullmatch(r"([\wÀ-ž]+)\.?\s+(\d{4})", part.strip())
+        if match and section_slug(match[1]) in months:
+            values.append(f"{months[section_slug(match[1])]:02d}/{match[2]}")
+        else:
+            values.append(part.strip())
+    return "-".join(values)
+
+
+def entry_rows(body: list[str], with_detail: bool, with_months: bool = False) -> list[str]:
     rows = []
     for match in ENTRY_RE.finditer("\n".join(body)):
         organization = match["organization"].split(" · ")[0].strip()
@@ -234,7 +284,8 @@ def entry_rows(body: list[str], with_detail: bool) -> list[str]:
         details = DETAIL_RE.findall(match["details"])
         if with_detail and details:
             text += f" — {details[0].strip()}"
-        rows.append(row(year_span(match["dates"] or ""), text))
+        dates = match["dates"] or ""
+        rows.append(row(month_span(dates) if with_months else year_span(dates), text))
     return rows
 
 
@@ -247,7 +298,7 @@ def award_rows(body: list[str], english_body: list[str]) -> list[str]:
 
 
 def reference_rows(language: str) -> list[str]:
-    """One row per referee: name, position, how they know the work, email.
+    """One row per referee: name, current professional title and email.
 
     The date column stays empty so the text lines up with the rest of the page.
     """
@@ -256,9 +307,6 @@ def reference_rows(language: str) -> list[str]:
     rows = []
     for person in json.loads(REFERENCES.read_text(encoding="utf-8")):
         parts = [f"**{person['name']}**, {person['position'].get(language, person['position']['en'])}"]
-        relation = person.get("relation", {}).get(language)
-        if relation:
-            parts.append(relation)
         email = person.get("email", "").strip()
         if email:
             parts.append(f"[{email}](mailto:{email})")
@@ -266,15 +314,61 @@ def reference_rows(language: str) -> list[str]:
     return rows
 
 
-def publication_rows(language: str) -> list[str]:
-    entries = _parse_bib_entries(BIB.read_text(encoding="utf-8"))
-    entries.sort(key=lambda entry: (RANK_ORDER.index(_publication_rank(entry)), -int(entry.get("year") or 0)))
-    rows = []
-    for entry in entries:
-        citation = _format_publication(entry, language, extras=False).removeprefix("- ")
-        citation = re.sub(re.escape(OWN_NAME), lambda match: f"**{match.group(0)}**", citation, flags=re.I)
-        rows.append(row(RANK_LABELS[language][_publication_rank(entry)], citation))
-    return rows
+def funding_rows(language: str) -> list[str]:
+    return [row(item["dates"], item["description"][language])
+            for item in json.loads(FUNDING.read_text(encoding="utf-8"))]
+
+
+def service_summary(english: dict[str, list[str]], language: str) -> list[str]:
+    ranks = json.loads(SERVICE_RANKS.read_text(encoding="utf-8"))
+    grouped = {}
+    organizing = 0
+    for year, items in groups(english.get("services", [])):
+        if not YEAR_RE.search(year):
+            continue
+        for item in items:
+            if re.search(r"organi[sz]ing committee", item, re.I):
+                organizing += 1
+            if not re.search(r"\bPC\b|program committee", item, re.I):
+                continue
+            venue = re.search(r"\bat\s+([\w]+)", item)
+            name = venue[1] if venue else ""
+            role = "shadow PC" if "Shadow" in item else "junior PC" if "Junior" in item else "artifact PC" if "Artifact" in item else "PC"
+            rank = ranks.get(name, {}).get("rank")
+            label = f"CORE {rank}" if rank else {"en": "Other", "fr": "Autres", "ar": "أخرى"}[language]
+            grouped.setdefault(label, []).append(f"{name} {year}, {role}")
+    rank_order = ("CORE A*", "CORE A", "CORE B", "CORE C")
+    ordered = sorted(grouped, key=lambda label: rank_order.index(label) if label in rank_order else len(rank_order))
+    parts = [f"{len(grouped[label])} {label} — {'; '.join(grouped[label])}" if language == "ar"
+             else f"{len(grouped[label])} {label} ({'; '.join(grouped[label])})" for label in ordered]
+    if organizing:
+        parts.append({"en": f"{organizing} organizing committees", "fr": f"{organizing} comités d’organisation", "ar": f"{organizing} لجان تنظيم"}[language])
+    link_label = {"en": "Full service list", "fr": "Liste complète des activités", "ar": "قائمة الأنشطة الكاملة"}[language]
+    return [" · ".join(parts) + ".\\", f"[{link_label}](https://www.omarabedelkader.com/services.html)."] if parts else []
+
+
+def research_metrics(language: str) -> str:
+    if not METRICS.exists():
+        return ""
+    metrics = json.loads(METRICS.read_text(encoding="utf-8"))
+    labels = {"en": ("citations", "checked"), "fr": ("citations", "vérifié le"), "ar": ("استشهادات", "تم التحقق في")}[language]
+    return (f"[Google Scholar]({metrics['source']}): **h-index {metrics['h_index']}** · "
+            f"{metrics['citations']} {labels[0]} · i10-index {metrics['i10_index']} "
+            f"· {labels[1]} {metrics['checked_on']}.")
+
+
+def publication_summary(language: str) -> list[str]:
+    """Read the current bibliography on every build, never a saved count."""
+    label = {
+        "en": "Full publication list",
+        "fr": "Liste complète des publications",
+        "ar": "القائمة الكاملة للمنشورات",
+    }[language]
+    return [
+        f"**{publication_counts(language)}.**\\",
+        f"{label}: [www.omarabedelkader.com/publications.html]"
+        "(https://www.omarabedelkader.com/publications.html).",
+    ]
 
 
 def teaching_row(language: str) -> list[str]:
@@ -292,15 +386,15 @@ def teaching_row(language: str) -> list[str]:
     return [row(span, f"**{hours_text(total_hours(), language)} h EQTD** — {places}.")]
 
 
-def key_figures(english: dict[str, list[str]], language: str) -> str:
-    """One line of counts, like the "Indexes" line of a senior academic CV."""
+def publication_counts(language: str) -> str:
+    """Total and rank breakdown shared by every translated short CV."""
     fr = language == "fr"
     entries = _parse_bib_entries(BIB.read_text(encoding="utf-8"))
     ranks = Counter(_publication_rank(entry) for entry in entries)
     rank_parts = []
     for rank in RANK_ORDER:
         count = ranks[rank]
-        if not count or rank == "unranked":
+        if not count:
             continue
         if rank.startswith("q"):
             label = (f"مجلة {rank.upper()}" if language == "ar" else f"revue{'s' if count > 1 else ''} {rank.upper()}" if fr
@@ -308,8 +402,16 @@ def key_figures(english: dict[str, list[str]], language: str) -> str:
         else:
             label = RANK_LABELS[language][rank]
         rank_parts.append(f"{count} {label}")
-    publication_label = "منشورات علمية" if language == "ar" else "publications"
-    parts = [f"{len(entries)} {publication_label}" + (f" ({', '.join(rank_parts)})" if rank_parts else "")]
+    publication_label = "منشورات علمية" if language == "ar" else "publication" if len(entries) == 1 else "publications"
+    if language == "ar":
+        return " · ".join([f"{len(entries)} {publication_label}", *rank_parts])
+    return f"{len(entries)} {publication_label}" + (f" ({', '.join(rank_parts)})" if rank_parts else "")
+
+
+def key_figures(english: dict[str, list[str]], language: str) -> str:
+    """Other activity counts; publication counts live beside their full-list link."""
+    fr = language == "fr"
+    parts = []
 
     awards = award_rows(english.get("about-me", []), english.get("about-me", []))
     best_papers = sum(1 for item in awards if "best paper" in item.lower())
@@ -320,22 +422,14 @@ def key_figures(english: dict[str, list[str]], language: str) -> str:
     if teaching_rows():
         hours = hours_text(total_hours(), language)
         parts.append(f"{hours} ساعة تدريس" if language == "ar" else f"{hours} h d’enseignement" if fr else f"{hours} h of teaching")
+        if any(int(item["year"]) > date.today().year for item in teaching_rows()):
+            parts[-1] += {"en": " (including scheduled teaching)", "fr": " (enseignement prévu inclus)", "ar": " (بما في ذلك التدريس المقرر)"}[language]
 
     students = len(bullets(english.get("students", [])))
     if students:
         parts.append(f"الإشراف على {students} من الطلاب" if language == "ar" else plural(students, "étudiant encadré", "étudiants encadrés") if fr
                      else plural(students, "student supervised", "students supervised"))
 
-    dated_services = [item for title, items in groups(english.get("services", []))
-                      if YEAR_RE.search(title) for item in items]
-    committees = sum(1 for item in dated_services if re.search(r"\bPC\b|Program Committee|Artifact|Shadow", item))
-    organizing = sum(1 for item in dated_services if re.search(r"organi[sz]ing committee", item, re.I))
-    if committees:
-        parts.append(f"{committees} لجان برامج" if language == "ar" else plural(committees, "comité de programme", "comités de programme") if fr
-                     else plural(committees, "program committee", "program committees"))
-    if organizing:
-        parts.append(f"{organizing} لجان تنظيم" if language == "ar" else plural(organizing, "comité d’organisation", "comités d’organisation") if fr
-                     else plural(organizing, "organizing committee", "organizing committees"))
     return " · ".join(parts) + "."
 
 
@@ -365,10 +459,11 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
     blocks = [
         ("education", entry_rows(local.get("education", []), with_detail=False)),
         # Years, role and place only: what was done is in the full CV.
-        ("experience", entry_rows(local.get("professional-experience", []), with_detail=False)),
+        ("experience", entry_rows(local.get("professional-experience", []), with_detail=False, with_months=True)),
         ("awards", award_rows(local.get("about-me", []), english.get("about-me", []))),
-        ("publications", publication_rows(language)),
-        ("services", dated_groups("services")),
+        ("funding", funding_rows(language)),
+        ("publications", publication_summary(language)),
+        ("services", service_summary(english, language)),
         # No Teaching section here: the hours are in the key figures and the
         # lecturer positions in the experience section.
         ("students", dated_groups("students", lambda item: TRAILING_DATES_RE.sub("", item))),
@@ -378,7 +473,7 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
     ]
 
     labels = LABELS[language]
-    parts = [short_header("\n".join(preamble).rstrip())]
+    parts = [short_header("\n".join(preamble).rstrip(), language)]
     # Compact headings with a full-width rule, for this page only.
     parts.append("```{=latex}\n\\cvcompactlayout\n```")
     if interests:
@@ -386,9 +481,12 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
     # Languages close the key figures block: one line instead of a whole section.
     languages = bullets(local.get("languages", []))
     figures = key_figures(english, language)
+    metrics = research_metrics(language)
+    if metrics:
+        figures = metrics + "\\\n" + figures
     if languages:
         colon = "\u00a0:" if language == "fr" else ":"
-        figures += f"  \n**{labels['languages']}{colon}** " + " · ".join(language_item.replace("**", "") for language_item in languages)
+        figures += f"\\\n**{labels['languages']}{colon}** " + " · ".join(language_item.replace("**", "") for language_item in languages)
     alignment = "raggedleft" if language == "ar" else "raggedright"
     parts.append(f"## {labels['key-figures']}\n\n```{{=latex}}\n\\small\\{alignment}\n```\n\n{figures}")
     for slug, rows in blocks:

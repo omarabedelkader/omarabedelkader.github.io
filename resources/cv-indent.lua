@@ -17,6 +17,7 @@ for _, group in ipairs({
   {"language", "Languages", "اللغات", "Langues"},
   {"chart-bar", "Key figures", "أرقام رئيسية", "Chiffres clés"},
   {"trophy", "Awards", "الجوائز", "Distinctions"},
+  {"hand-holding-usd", "Funding", "التمويل", "Financements"},
   {"address-book", "References", "المراجع", "Références"},
 }) do
   for index = 2, #group do section_icons[group[index]] = group[1] end
@@ -37,6 +38,7 @@ end
 -- (the one-page CV): lay it out as a date column and a text column.
 local function dated_rows(list)
   local rows = {}
+  local month_dates = false
   for _, item in ipairs(list.content) do
     local first = item[1]
     if not first or (first.t ~= "Plain" and first.t ~= "Para") then return nil end
@@ -47,15 +49,17 @@ local function dated_rows(list)
     for i = 2, #inlines do rest:insert(inlines[i]) end
     while #rest > 0 and (rest[1].t == "Space" or rest[1].t == "SoftBreak") do rest:remove(1) end
     local date = pandoc.write(pandoc.Pandoc({pandoc.Plain(span.content)}), "latex")
+    if date:match("%d%d/%d%d%d%d") then month_dates = true end
     local text = escape_link_ampersands(pandoc.write(pandoc.Pandoc({pandoc.Plain(rest)}), "latex"))
     -- Original-language citations need LTR paragraphs even inside RTL dated rows.
     if text:match("\\textenglish{") and not text:match("[\216-\219]") then
       text = "\\begin{LTR}\\raggedright " .. text .. "\\end{LTR}"
     end
-    rows[#rows + 1] = date .. " & " .. text .. " \\\\"
+    rows[#rows + 1] = "\\mbox{" .. date .. "} & " .. text .. " \\\\"
   end
   if #rows == 0 then return nil end
-  return pandoc.RawBlock("latex", "\\begin{cvdated}\n" .. table.concat(rows, "\n") .. "\n\\end{cvdated}")
+  local width = month_dates and "\\setlength{\\cvdatewidth}{3.65cm}\n" or ""
+  return pandoc.RawBlock("latex", "\\begingroup\n" .. width .. "\\begin{cvdated}\n" .. table.concat(rows, "\n") .. "\n\\end{cvdated}\n\\endgroup")
 end
 
 function Pandoc(doc)

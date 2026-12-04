@@ -21,7 +21,7 @@ class ArabicCVTests(unittest.TestCase):
         ar = short_cv.shorten(source, reference=en, language="ar")
         english = short_cv.shorten(en)
         self.assertEqual(ar.count("{.cvdate}"), english.count("{.cvdate}"))
-        for key in ("key-figures", "education", "experience", "publications", "services", "references"):
+        for key in ("key-figures", "education", "experience", "publications", "references"):
             self.assertIn("## " + short_cv.LABELS["ar"][key], ar)
         self.assertIn(f"{short_cv.hours_text(short_cv.total_hours(), 'ar')} ساعة تدريس", ar)
         self.assertIn("**اللغات:**", ar)

@@ -52,12 +52,13 @@ jobs:
         run: |
           python -m pip install -q -r requirements.txt
           python build/sync-updates.py --report "$RUNNER_TEMP/sync-report.md"
+          python build/research_metrics.py
 
       - name: See what changed
         if: steps.gate.outputs.run == 'true'
         id: changes
         run: |
-          if [ -n "$(git status --porcelain -- sources resources/publications.bib)" ] || [ "${{ inputs.rebuild }}" = "true" ]; then
+          if [ -n "$(git status --porcelain -- sources resources)" ] || [ "${{ inputs.rebuild }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
           else
             echo "build=false" >> "$GITHUB_OUTPUT"

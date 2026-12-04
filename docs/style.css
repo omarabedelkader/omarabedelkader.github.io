@@ -2125,6 +2125,46 @@ html.theme-dark .teaching-course-link {
 }
 
 /* Print: show all content (no tabs/search) */
+.short-cv-page ul:has(> li > .cvdate) {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.short-cv-page li:has(> .cvdate) {
+  position: relative;
+  padding-inline-start: 10.5rem;
+  margin-bottom: 6px;
+}
+
+.short-cv-page .cvdate {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 10rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.short-cv-page li:has(> .cvdate:empty) {
+  padding-inline-start: 0;
+}
+
+@media (max-width: 680px) {
+  .short-cv-page li:has(> .cvdate) {
+    padding-inline-start: 0;
+    margin-bottom: 12px;
+  }
+
+  .short-cv-page .cvdate {
+    position: static;
+    display: block;
+    color: var(--muted);
+  }
+
+  .short-cv-page .cvdate:empty {
+    display: none;
+  }
+}
+
 @media print {
   body { background: white; }
   main.cv {

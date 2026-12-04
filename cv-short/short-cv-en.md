@@ -4,8 +4,10 @@ date: ""
 ---
 
 ```{=latex}
-\cvheader{Omar AbedelKader}{}{\icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
-\href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}}
+\cvheader{Omar AbedelKader}{}{25 in 12/2026\\
+\icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
+\href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
+Updated: 2026-12-04}
 ```
 
 ```{=latex}
@@ -20,7 +22,8 @@ date: ""
 \small\raggedright
 ```
 
-4 publications (1 CORE A, 2 CORE C, 1 Q2 journal) · 1 best paper award · 107 h of teaching · 2 students supervised · 4 program committees · 3 organizing committees.  
+[Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 citations · i10-index 0 · checked 2026-12-04.\
+1 best paper award · 107 h of teaching (including scheduled teaching) · 2 students supervised.\
 **Languages:** I speak multiple languages, including French and English
 
 ## Education
@@ -31,12 +34,12 @@ date: ""
 
 ## Professional Experience
 
-- [2024–2027]{.cvdate} **PhD Student**, Centre Inria de l’Université de Lille
-- [2026]{.cvdate} **Intern**, Polytechnique Montréal
-- [2026–2027]{.cvdate} **Sessional Lecturer**, Polytech Lille
-- [2025–2027]{.cvdate} **Sessional Lecturer**, IUT de Lille
-- [2023–2024]{.cvdate} **AI Engineer**, Institut national de l'environnement industriel et des risques (INERIS)
-- [2023]{.cvdate} **Intern**, Laboratoire d'Informatique de Paris Nord (LIPN)
+- [10/2024-10/2027]{.cvdate} **PhD Student**, Centre Inria de l’Université de Lille
+- [09/2026-12/2026]{.cvdate} **Intern**, Polytechnique Montréal
+- [09/2026-06/2027]{.cvdate} **Sessional Lecturer**, Polytech Lille
+- [09/2025-06/2027]{.cvdate} **Sessional Lecturer**, IUT de Lille
+- [09/2023-09/2024]{.cvdate} **AI Engineer**, Institut national de l'environnement industriel et des risques (INERIS)
+- [06/2023-08/2023]{.cvdate} **Intern**, Laboratoire d'Informatique de Paris Nord (LIPN)
 
 ## Awards
 
@@ -45,17 +48,13 @@ date: ""
 
 ## Publications
 
-- [CORE A]{.cvdate} Kier, K., Giagnorio, A., **Abedelkader, O.**, Zaitsev, O., Peharz, R., Robbes, R., Bavota, G., & Ducasse, S. (2026). Teaching LLMs a Low-Resource Language: Enhancing Code Completion in Pharo. *International Conference on Software Maintenance and Evolution (ICSME)*. [DOI](https://doi.org/10.48550/arXiv.2607.04939).
-- [CORE C]{.cvdate} Elkolei, M., **AbedelKader, O.**, Ducasse, S., & Zaitsev (2026). Alternative UX Extensions and Their Trade-offs for Code Completion in Pharo. *International Workshop on Smalltalk Technologies (IWST)*. [DOI](https://doi.org/10.48550/arXiv.2607.24253).
-- [CORE C]{.cvdate} **AbedelKader, O.**, Ducasse, S., Zaitsev, O., Robbes, R., & Polito, G. (2025). Package-Aware Approach for Repository-Level Code Completion in Pharo. *International Workshop on Smalltalk Technologies (IWST)*. [DOI](https://doi.org/10.48550/arXiv.2601.05617).
-- [Q2 journal]{.cvdate} **AbedelKader, O.**, Ducasse, S., Zaitsev, O., Robbes, R., & Polito, G. (2026). Evaluating Package-Level Scoping Strategies for Repository-Level Code Completion in Pharo. *Journal of Computer Languages (COLA)*. [DOI](https://doi.org/10.1016/j.cola.2026.101412).
+**4 publications (1 CORE A, 2 CORE C, 1 Q2 journal).**\
+Full publication list: [www.omarabedelkader.com/publications.html](https://www.omarabedelkader.com/publications.html).
 
-## Professional Activities
+## Services
 
-- [Permanent]{.cvdate} Contributor at Café IA [\icon{\faLink}](https://cafeia.org) (Conseil National du Numérique [\icon{\faLink}](https://www.conseil-ia-numerique.fr)); Member of Club IA et Transition écologique [\icon{\faLink}](https://greentechinnovation.fr/les-acteurs-de-lia/#:~:text=Pour%20accélérer%20la%20transition%20écologique,%2Fstartups%2FPME%20et%20d') (Ministère de la Transition Écologique [\icon{\faLink}](https://www.ecologie.gouv.fr)); Website Maintainer for GDR-SciLog [\icon{\faLink}](https://gdr-scilog.cnrs.fr/uncategorized/omar-abedelkader/); Project Leader and Maintainer for multiple projects (ChatPharo [\icon{\faGithub}](https://github.com/pharo-llm/chatpharo), Pharo-Infer [\icon{\faGithub}](https://github.com/pharo-llm/pharo-infer) and many more [\icon{\faGithub}](https://github.com/orgs/pharo-llm/repositories)); Founder and Maintainer of the Pharo-LLM organization [\icon{\faGithub}](https://github.com/pharo-llm); Member of the Pharo-AI organization [\icon{\faGithub}](https://github.com/pharo-ai).
-- [2027]{.cvdate} Junior PC Member at TechDebt'27 [\icon{\faLink}](https://conf.researchr.org/committee/TechDebt-2027/TechDebt-2027-junior-program-committee-junior-program-committee); Junior PC Member at MSR'27 [\icon{\faLink}](https://2027.msrconf.org/committee/msr-2027-junior-pc-technical-papers---junior-program-committee); PC Member in the Artifact Track at FormaliSE'27 [\icon{\faLink}](https://2027.formalise.org/committee/Formalise-2027-artifact-track-artifact-evaluation-committee-members); Shadow PC Member at ICSE'27 [\icon{\faLink}](https://conf.researchr.org/track/icse-2027/icse-2027-shadow-research-track-program-committee).
-- [2026]{.cvdate} Member of the organizing committee, GDR-SciLog’26 [\icon{\faLink}](https://scilog2026.fr); Member of the organizing committee, ESUG’26 [\icon{\faLink}](https://esug.org/2026-Conference/announcement.html).
-- [2025]{.cvdate} Member of the organizing committee, ESUG’25 [\icon{\faLink}](https://esug.org/2025-Conference/conf2025.html); Sub-reviewer at BENEVOL'25 [\icon{\faLink}](https://benevol2025.github.io).
+1 CORE A* (ICSE 2027, shadow PC) · 1 CORE A (MSR 2027, junior PC) · 1 CORE B (TechDebt 2027, junior PC) · 1 Other (FormaliSE 2027, artifact PC) · 3 organizing committees.\
+[Full service list](https://www.omarabedelkader.com/services.html).
 
 ## Supervision
 
@@ -75,7 +74,7 @@ date: ""
 
 ## References
 
-- []{.cvdate} **Foutse Khomh**, Professor, Polytechnique Montréal — internship supervisor — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).
-- []{.cvdate} **Stéphane Ducasse**, Research Director, Inria Lille — PhD supervisor — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).
-- []{.cvdate} **Romain Robbes**, CNRS Research Director, LaBRI, Bordeaux — PhD co-supervisor.
-- []{.cvdate} **Van-Hung Rayane**, INERIS — work-study supervisor.
+- []{.cvdate} **Foutse Khomh**, Full Professor, Polytechnique Montréal — [foutse.khomh@polymtl.ca](mailto:foutse.khomh@polymtl.ca).
+- []{.cvdate} **Stéphane Ducasse**, Research Director, Inria Lille — [stephane.ducasse@inria.fr](mailto:stephane.ducasse@inria.fr).
+- []{.cvdate} **Romain Robbes**, CNRS Research Director, LaBRI, Bordeaux — [romain.robbes@labri.fr](mailto:romain.robbes@labri.fr).
+- []{.cvdate} **Van-Hung Rayane**, Head of the CIVS Unit, INERIS — [van-hung.rayane@ineris.fr](mailto:van-hung.rayane@ineris.fr).

@@ -3,6 +3,9 @@ from pathlib import Path
 import re
 import sys
 import unittest
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "build"))
@@ -32,11 +35,79 @@ class ShortCVTests(unittest.TestCase):
         self.assertIn("**Languages:**", self.english)
         self.assertIn("**Langues\u00a0:**", self.french)
 
-    def test_own_name_is_bold_in_every_publication(self):
+    def test_publications_are_a_summary_with_the_full_list_link(self):
         publications = self.english.split("## Publications", 1)[1].split("\n## ", 1)[0]
-        rows = ROW_RE.findall(publications)
-        self.assertTrue(rows)
-        self.assertEqual(len(rows), publications.lower().count("**abedelkader, o.**"))
+        counts = short_cv.publication_counts("en")
+        self.assertIn(f"**{counts}.**", publications)
+        self.assertIn("(https://www.omarabedelkader.com/publications.html)", publications)
+        self.assertNotIn("[DOI]", publications)
+        self.assertFalse(ROW_RE.findall(publications))
+        self.assertEqual(self.english.count(counts), 1)
+
+    def test_publication_summary_updates_when_the_bibliography_changes(self):
+        with TemporaryDirectory() as directory:
+            bib = Path(directory) / "publications.bib"
+            bib.write_text('''
+@article{existing_paper,
+  title = {An existing paper},
+  year = {2026},
+  keywords = {q2}
+}
+@article{new_paper,
+  title = {A new paper},
+  year = {2027},
+  keywords = {q2}
+}
+@inproceedings{unranked_paper,
+  title = {An unranked paper},
+  year = {2027}
+}
+''', encoding="utf-8")
+            with patch.object(short_cv, "BIB", bib):
+                for language, journal_label in [("en", "2 Q2 journals"), ("fr", "2 revues Q2"), ("ar", "2 مجلة Q2")]:
+                    summary = "\n".join(short_cv.publication_summary(language))
+                    self.assertIn("**3 ", summary)
+                    self.assertIn(journal_label, summary)
+                    self.assertIn("1 " + short_cv.RANK_LABELS[language]["unranked"], summary)
+
+    def test_age_changes_on_birthday_and_does_not_guess_missing_day(self):
+        with TemporaryDirectory() as directory:
+            profile = Path(directory) / "profile.json"
+            profile.write_text('{"birth_year": 2001, "birth_month": 12, "birth_day": 15}')
+            with patch.object(short_cv, "PROFILE", profile):
+                self.assertEqual(short_cv.age_label("en", date(2026, 12, 14)), "24 years old")
+                self.assertEqual(short_cv.age_label("en", date(2026, 12, 15)), "25 years old")
+                profile.write_text('{"birth_year": 2001, "birth_month": 12, "birth_day": null}')
+                self.assertEqual(short_cv.age_label("en", date(2026, 12, 4)), "25 in 12/2026")
+                self.assertEqual(short_cv.age_label("en", date(2027, 1, 1)), "25 years old")
+
+    def test_month_dates_preserve_precision_in_each_language(self):
+        for value in ("Sept. 2026 - Dec. 2026", "Sept. 2026 - Déc. 2026", "09/2026-12/2026"):
+            self.assertEqual(short_cv.month_span(value), "09/2026-12/2026")
+        self.assertEqual(short_cv.month_span("Juin 2023 - Août 2023"), "06/2023-08/2023")
+        self.assertEqual(short_cv.month_span("2025 - 2027"), "2025-2027")
+        self.assertIn("[09/2026-12/2026]{.cvdate}", self.english)
+        self.assertIn("[09/2026-06/2027]{.cvdate}", self.english)
+        self.assertIn("[09/2025-06/2027]{.cvdate}", self.english)
+
+    def test_references_omit_supervisor_relationships(self):
+        refs = self.english.split("## References", 1)[1]
+        self.assertNotIn("supervisor", refs)
+        self.assertIn("Full Professor", refs)
+        self.assertIn("foutse.khomh@polymtl.ca", refs)
+
+    def test_services_keep_rank_and_role_separate(self):
+        english = {"services": ["### 2027", "- Shadow PC Member at ICSE'27", "- Junior PC Member at MSR'27", "- PC Member in the Artifact Track at FormaliSE'27"]}
+        summary = "\n".join(short_cv.service_summary(english, "en"))
+        self.assertIn("1 CORE A* (ICSE 2027, shadow PC)", summary)
+        self.assertIn("1 CORE A (MSR 2027, junior PC)", summary)
+        self.assertIn("1 Other (FormaliSE 2027, artifact PC)", summary)
+
+    def test_funding_is_inserted_between_awards_and_publications(self):
+        with patch.object(short_cv, "funding_rows", return_value=[short_cv.row("2026", "Test grant")]):
+            result = short_cv.shorten(ENGLISH)
+        self.assertLess(result.index("## Awards"), result.index("## Funding"))
+        self.assertLess(result.index("## Funding"), result.index("## Publications"))
 
 
 if __name__ == "__main__":

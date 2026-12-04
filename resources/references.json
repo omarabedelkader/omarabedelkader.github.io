@@ -2,16 +2,12 @@
   {
     "name": "Foutse Khomh",
     "position": {
-      "en": "Professor, Polytechnique Montréal",
-      "fr": "Professeur, Polytechnique Montréal",
-      "ar": "أستاذ في بوليتكنيك مونتريال"
+      "en": "Full Professor, Polytechnique Montréal",
+      "fr": "Professeur titulaire, Polytechnique Montréal",
+      "ar": "أستاذ جامعي، بوليتكنيك مونتريال"
     },
-    "relation": {
-      "en": "internship supervisor",
-      "fr": "encadrant de stage",
-      "ar": "مشرف التدريب"
-    },
-    "email": "foutse.khomh@polymtl.ca"
+    "email": "foutse.khomh@polymtl.ca",
+    "source": "https://www.polymtl.ca/expertises/khomh-foutse"
   },
   {
     "name": "Stéphane Ducasse",
@@ -19,11 +15,6 @@
       "en": "Research Director, Inria Lille",
       "fr": "Directeur de recherche, Inria Lille",
       "ar": "مدير أبحاث في Inria ليل"
-    },
-    "relation": {
-      "en": "PhD supervisor",
-      "fr": "directeur de thèse",
-      "ar": "مشرف الدكتوراه"
     },
     "email": "stephane.ducasse@inria.fr"
   },
@@ -34,25 +25,17 @@
       "fr": "Directeur de recherche CNRS, LaBRI, Bordeaux",
       "ar": "مدير أبحاث في CNRS، مختبر LaBRI، بوردو"
     },
-    "relation": {
-      "en": "PhD co-supervisor",
-      "fr": "co-directeur de thèse",
-      "ar": "مشرف مشارك على الدكتوراه"
-    },
-    "email": ""
+    "email": "romain.robbes@labri.fr",
+    "source": "https://rrobbes.github.io/"
   },
   {
     "name": "Van-Hung Rayane",
     "position": {
-      "en": "INERIS",
-      "fr": "INERIS",
-      "ar": "INERIS"
+      "en": "Head of the CIVS Unit, INERIS",
+      "fr": "Responsable de l’unité CIVS, INERIS",
+      "ar": "رئيس وحدة CIVS، INERIS"
     },
-    "relation": {
-      "en": "work-study supervisor",
-      "fr": "tuteur d’alternance",
-      "ar": "مشرف التناوب بين الدراسة والعمل"
-    },
-    "email": ""
+    "email": "van-hung.rayane@ineris.fr",
+    "source": "https://www.ineris.fr/sites/default/files/contribution/Documents/Recettes_Depenses_Certification_DIR-21-15282-00678AO.pdf"
   }
 ]

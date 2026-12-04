@@ -59,6 +59,7 @@ if [ "${SKIP_SYNC:-0}" = "1" ]; then
 else
   echo "==> Task 1/${TOTAL_TASKS}: Check Google Scholar and conf.researchr.org for new items"
   (cd "$ROOT_DIR" && python build/sync-updates.py)
+  (cd "$ROOT_DIR" && python build/research_metrics.py)
 fi
 
 run_task 2 "Translate CV into French" \

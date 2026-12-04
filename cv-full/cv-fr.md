@@ -140,25 +140,25 @@ J'ai encadré Srajal sur le projet ChatPharo, qui visait à intégrer les LLM da
 
 ## Expériences professionnelles
 
-- **Doctorant** · *Oct. 2024 - Oct. 2027*  
+- **Doctorant** · *10/2024-10/2027*
   Centre Inria de l’Université de Lille · Villeneuve-d’Ascq, France
-- **Stagiaire** · *Sept. 2026 - Déc. 2026*  
+- **Stagiaire** · *09/2026-12/2026*
   Polytechnique Montréal · Montréal, Canada
   - Recherche en IA pour le génie logiciel (AI4SE) au sein du laboratoire SWAT, dirigé par le Pr Foutse Khomh.
   - Développement de solutions innovantes pour le génie logiciel au sein d'une équipe d'experts.
   - Mise en œuvre de techniques de pointe telles que l'apprentissage profond et l'apprentissage par renforcement.
-- **Enseignant vacataire** · *2026 - 2027*  
+- **Enseignant vacataire** · *09/2026-06/2027*
   Polytech Lille · Villeneuve-d’Ascq, France
   - TP d’Internet et de Bases de données avancées (L3).
-- **Enseignant vacataire** · *2025 - 2027*  
+- **Enseignant vacataire** · *09/2025-06/2027*
   IUT de Lille · Lille, France
   - CM, TD, TP et projets : Maintenance applicative, Initiation au développement, Implémentation d’un besoin client (L1–L3).
-- **Ingénieur IA** · *Sept. 2023 - Sept. 2024*  
+- **Ingénieur IA** · *09/2023-09/2024*
   Institut national de l'environnement industriel et des risques (INERIS) · Verneuil-en-Halatte, France
   - Mémoire de master en alternance au Centre d'information et de veille scientifique (CIVS), sous la direction d'Isabelle Pradaud, Van-Hung Rayane et Miguel Couceiro.
   - Développement d'INERIS-IA, une plateforme de fouille de textes basée sur Flask qui classe les documents selon les objectifs stratégiques de l'institut.
   - Annotation automatique combinée à une validation humaine pour constituer un corpus d'entraînement de qualité.
-- **Stagiaire** · *Juin 2023 - Août 2023*  
+- **Stagiaire** · *06/2023-08/2023*
   Laboratoire d'Informatique de Paris Nord (LIPN) · Villetaneuse, France
   - Recherche en TAL sur la génération d'histoires, sous la direction de Jorge Garcia Flores et Joseph Le Roux.
   - Étude comparative de méthodes d'échantillonnage (SFE, Gumbel-Softmax, opérateurs de Stein).
