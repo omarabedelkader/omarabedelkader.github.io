@@ -182,6 +182,8 @@ def _format_inline_citation(entry: dict[str, str], language: str = "en") -> str:
 
 
 def _publication_headings(language: str) -> dict[str, str]:
+    if language == "ar":
+        return {"journal": "مقالات المجلات", "conference": "أوراق المؤتمرات", "other": "منشورات أخرى"}
     if language == "fr":
         return {
             "journal": "Articles de revue",
@@ -226,6 +228,10 @@ def _is_selected_publication(entry: dict[str, str]) -> bool:
 
 
 def _rank_headings(language: str) -> dict[str, str]:
+    if language == "ar":
+        return {"a": "الفئة A", "b": "الفئة B", "c": "الفئة C",
+                **{f"q{i}": f"مجلات Q{i}" for i in range(1, 5)},
+                "unranked": "منشورات غير مصنفة"}
     if language == "fr":
         return {
             "a": "Rang A",

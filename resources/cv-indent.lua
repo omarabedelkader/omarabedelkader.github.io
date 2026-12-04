@@ -1,5 +1,27 @@
 -- Keep Markdown and the website unchanged; indent the PDF's heading tree.
 
+-- Matching English/French section labels share the CV's blue Font Awesome icons.
+local section_icons = {}
+for _, group in ipairs({
+  {"user", "About Me", "نبذة عني", "À propos"},
+  {"book-open", "Publications", "المنشورات العلمية"},
+  {"users-cog", "Services", "الأنشطة المهنية", "Professional Activities", "Activités professionnelles"},
+  {"chalkboard-teacher", "Teaching", "التدريس", "Enseignement"},
+  {"code", "Software", "البرمجيات", "Logiciels"},
+  {"user-graduate", "Students", "الإشراف على الطلاب", "Étudiants", "Supervision", "Encadrement"},
+  {"microphone", "Public Talks", "المحاضرات العامة", "Présentations publiques", "Talks", "المحاضرات", "Présentations"},
+  {"briefcase", "Professional Experience", "الخبرة المهنية", "Expériences professionnelles"},
+  {"graduation-cap", "Education", "التعليم", "Éducation", "Formation"},
+  {"hands-helping", "Volunteering", "التطوع", "Bénévolat"},
+  {"hiking", "Hobbies", "الهوايات", "Loisirs"},
+  {"language", "Languages", "اللغات", "Langues"},
+  {"chart-bar", "Key figures", "أرقام رئيسية", "Chiffres clés"},
+  {"trophy", "Awards", "الجوائز", "Distinctions"},
+  {"address-book", "References", "المراجع", "Références"},
+}) do
+  for index = 2, #group do section_icons[group[index]] = group[1] end
+end
+
 -- Inside the table, a bare `&` starts a new column, even in a link's address
 -- (`...watch?v=x&list=y`). `\&` there still gives `&` in the PDF link.
 local function escape_link_ampersands(latex)
@@ -26,6 +48,10 @@ local function dated_rows(list)
     while #rest > 0 and (rest[1].t == "Space" or rest[1].t == "SoftBreak") do rest:remove(1) end
     local date = pandoc.write(pandoc.Pandoc({pandoc.Plain(span.content)}), "latex")
     local text = escape_link_ampersands(pandoc.write(pandoc.Pandoc({pandoc.Plain(rest)}), "latex"))
+    -- Original-language citations need LTR paragraphs even inside RTL dated rows.
+    if text:match("\\textenglish{") and not text:match("[\216-\219]") then
+      text = "\\begin{LTR}\\raggedright " .. text .. "\\end{LTR}"
+    end
     rows[#rows + 1] = date .. " & " .. text .. " \\\\"
   end
   if #rows == 0 then return nil end
@@ -47,16 +73,37 @@ function Pandoc(doc)
     end
   end
 
-  for _, block in ipairs(doc.blocks) do
+  for index, block in ipairs(doc.blocks) do
     if block.t == "Header" then
       close_to(block.level)
+      if block.level == 2 then
+        local label = pandoc.utils.stringify(block.content):gsub(" ", " "):match("^%s*(.-)%s*$")
+        local icon = section_icons[label]
+        if icon then
+          local mark = pandoc.RawInline("latex", "\\cvsectionicon{" .. icon .. "}")
+          if pandoc.utils.stringify(doc.meta.lang) == "ar" then
+            -- First in RTL puts the icon on the visual right, as in the other CVs.
+            block.content:insert(1, mark)
+          else
+            block.content:insert(mark)
+          end
+        end
+      end
       blocks:insert(block)
       blocks:insert(pandoc.RawBlock("latex", "\\begin{cvindent}"))
       levels[#levels + 1] = block.level
     elseif block.t == "HorizontalRule" then
       -- Section separators belong to the page margin, not the last subsection.
       close_to(0)
-      blocks:insert(block)
+      local previous = doc.blocks[index - 1]
+      if previous and previous.t == "RawBlock" and previous.text:match("\\cvinterests{") then
+        -- Match the header's padding without the center environment's extra space.
+        blocks:insert(pandoc.RawBlock("latex",
+          "\\par\\vspace{0.35em}\\hrule height 0.5pt\\relax\\vspace{0.35em}"))
+      else
+        blocks:insert(pandoc.RawBlock("latex",
+          "\\begin{center}\\rule{\\linewidth}{0.5pt}\\end{center}"))
+      end
     elseif block.t == "BulletList" and dated_rows(block) then
       blocks:insert(dated_rows(block))
     elseif block.t == "BulletList" and #levels > 0 and levels[#levels] <= 2 then

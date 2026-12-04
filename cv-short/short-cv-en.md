@@ -25,9 +25,9 @@ date: ""
 
 ## Education
 
-- [2024–2027]{.cvdate} **Ph.D. in Computer Science**, University of Lille
-- [2022–2024]{.cvdate} **Master in Natural Language Processing**, University of Lorraine
-- [2019–2022]{.cvdate} **Bachelor in Data Science**, Lebanese University
+- [2024–2027]{.cvdate} **Ph.D. in Computer Science**, University of Lille [\icon{\faLink}](https://www.univ-lille.fr)
+- [2022–2024]{.cvdate} **Master in Natural Language Processing**, University of Lorraine [\icon{\faLink}](https://www.univ-lorraine.fr)
+- [2019–2022]{.cvdate} **Bachelor in Data Science**, Lebanese University [\icon{\faLink}](https://www.ul.edu.lb/en)
 
 ## Professional Experience
 
@@ -40,7 +40,7 @@ date: ""
 
 ## Awards
 
-- [2025]{.cvdate} Best Paper Award (3rd place) — IWST 2025, Gdańsk, Poland
+- [2025]{.cvdate} Best Paper Award (3rd place) — IWST 2025, Gdańsk, Poland [\icon{\faLink}](https://www.omarabedelkader.com/awards/iwst-25.pdf)
 - [2024]{.cvdate} Alumni Testimonial — IDMC 2024, University of Lorraine, France [\icon{\faLink}](https://idmc.univ-lorraine.fr/temoignage-alumni-master-tal-omar/)
 
 ## Publications

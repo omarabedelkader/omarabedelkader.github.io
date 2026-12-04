@@ -3,11 +3,13 @@
     "name": "Foutse Khomh",
     "position": {
       "en": "Professor, Polytechnique Montréal",
-      "fr": "Professeur, Polytechnique Montréal"
+      "fr": "Professeur, Polytechnique Montréal",
+      "ar": "أستاذ في بوليتكنيك مونتريال"
     },
     "relation": {
       "en": "internship supervisor",
-      "fr": "encadrant de stage"
+      "fr": "encadrant de stage",
+      "ar": "مشرف التدريب"
     },
     "email": "foutse.khomh@polymtl.ca"
   },
@@ -15,11 +17,13 @@
     "name": "Stéphane Ducasse",
     "position": {
       "en": "Research Director, Inria Lille",
-      "fr": "Directeur de recherche, Inria Lille"
+      "fr": "Directeur de recherche, Inria Lille",
+      "ar": "مدير أبحاث في Inria ليل"
     },
     "relation": {
       "en": "PhD supervisor",
-      "fr": "directeur de thèse"
+      "fr": "directeur de thèse",
+      "ar": "مشرف الدكتوراه"
     },
     "email": "stephane.ducasse@inria.fr"
   },
@@ -27,11 +31,13 @@
     "name": "Romain Robbes",
     "position": {
       "en": "CNRS Research Director, LaBRI, Bordeaux",
-      "fr": "Directeur de recherche CNRS, LaBRI, Bordeaux"
+      "fr": "Directeur de recherche CNRS, LaBRI, Bordeaux",
+      "ar": "مدير أبحاث في CNRS، مختبر LaBRI، بوردو"
     },
     "relation": {
       "en": "PhD co-supervisor",
-      "fr": "co-directeur de thèse"
+      "fr": "co-directeur de thèse",
+      "ar": "مشرف مشارك على الدكتوراه"
     },
     "email": ""
   },
@@ -39,11 +45,13 @@
     "name": "Van-Hung Rayane",
     "position": {
       "en": "INERIS",
-      "fr": "INERIS"
+      "fr": "INERIS",
+      "ar": "INERIS"
     },
     "relation": {
       "en": "work-study supervisor",
-      "fr": "tuteur d’alternance"
+      "fr": "tuteur d’alternance",
+      "ar": "مشرف التناوب بين الدراسة والعمل"
     },
     "email": ""
   }

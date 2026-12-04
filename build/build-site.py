@@ -106,6 +106,11 @@ if ASSETS_SRC.exists():
 
 shutil.copyfile(FAVICON_SRC, FAVICON_DST)
 
+# Keep the award certificate available at the URL used by both language pages.
+AWARDS_DST = DOCS / "awards"
+AWARDS_DST.mkdir(exist_ok=True)
+shutil.copyfile(RESOURCES / "iwst-25.pdf", AWARDS_DST / "iwst-25.pdf")
+
 CV_SRC_DIR = ROOT / "cv-full"
 CV_DST_DIR = DOCS / "cv-full"
 CV_DST_DIR.mkdir(parents=True, exist_ok=True)
@@ -326,7 +331,7 @@ def issue_line_html(lang: str, html_path: Path, title: str, is_post: bool = Fals
 
 def footer_html(lang: str, source_path: Path, html_path: Path, title: str, is_post: bool = False) -> str:
     """The one footer of the site: report-a-problem line, last update, copyright."""
-    footer_label = "Dernière mise à jour" if lang == "fr" else "Last updated"
+    footer_label = "Dernière MàJ" if lang == "fr" else "Last updated"
     copyright_text = "Copyright © 2024 Omar AbedelKader"
     return (
         f"<footer class='site-footer'>{issue_line_html(lang, html_path, title, is_post)}"
@@ -627,7 +632,6 @@ def build_page(config: dict, posts_by_lang: dict[str, list[BlogPost]]) -> list[P
         config["md"].read_text(encoding="utf-8"),
         RESOURCES / "publications.bib",
         config["lang"],
-        include_selected=True,
         rank_marker=True,
     )
     rendered_md = inject_teaching(rendered_md, config["lang"], output="html")
@@ -1040,10 +1044,11 @@ def blog_archive_script() -> str:
   const archive = document.querySelector("[data-blog-archive]");
   if (!archive) return;
 
-  const yearSelect = archive.querySelector("[data-blog-year-filter]");
-  const tagSelect = archive.querySelector("[data-blog-tag-filter]");
-  const viewButtons = Array.from(archive.querySelectorAll("[data-blog-view]"));
-  const search = archive.querySelector("[data-blog-search]");
+  const page = archive.closest(".blog-index");
+  const yearSelect = page.querySelector("[data-blog-year-filter]");
+  const tagSelect = page.querySelector("[data-blog-tag-filter]");
+  const viewButtons = Array.from(page.querySelectorAll("[data-blog-view]"));
+  const search = page.querySelector("[data-blog-search]");
   const sections = Array.from(archive.querySelectorAll("[data-blog-year-section]"));
   const cards = Array.from(archive.querySelectorAll("[data-blog-card]"));
   const count = archive.querySelector("[data-blog-count]");
@@ -1147,6 +1152,7 @@ def build_blog_index(posts: list[BlogPost], lang: str) -> None:
     html_path = blog_index_html_path(lang)
     alternate_path = blog_index_html_path("en" if lang == "fr" else "fr")
     title = "Blog"
+    toolbar_html = ""
     description = (
         "Billets d'Omar AbedelKader sur l'IA, le génie logiciel, Pharo et la pratique de la recherche."
         if lang == "fr"
@@ -1223,6 +1229,7 @@ def build_blog_index(posts: list[BlogPost], lang: str) -> None:
             ]
         )
 
+        toolbar_html = "\n".join(controls)
         sections = []
         for year in years:
             cards = "\n".join(build_blog_card(post, html_path, lang) for post in posts_by_year[year])
@@ -1245,7 +1252,6 @@ def build_blog_index(posts: list[BlogPost], lang: str) -> None:
             f'data-no-matches="{html_attr(no_matches)}" '
             f'data-singular="{html_attr(singular)}" '
             f'data-plural="{html_attr(plural)}">'
-            + "\n".join(controls)
             + f'<p class="blog-archive-count" data-blog-count>{escape(result_label)} {blog_post_count(len(posts), lang)}</p>'
             + '<div class="blog-archive-years">'
             + "\n".join(sections)
@@ -1278,7 +1284,7 @@ def build_blog_index(posts: list[BlogPost], lang: str) -> None:
         main_class="blog-index",
         main_id="blog-index",
         before_content=home_back_link_html(lang, html_path),
-        header_actions=blog_language_switch_html(lang, html_path, alternate_path),
+        header_actions=toolbar_html + blog_language_switch_html(lang, html_path, alternate_path),
         after_title="",
         after_content="",
         footer_source=latest_blog_source(posts),

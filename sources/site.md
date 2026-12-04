@@ -14,8 +14,8 @@ Interests: Artificial Intelligence · Software Engineering · LLMs · AI4SE
 
 
 ### Awards:
-- Best Paper Award (3rd place) — IWST 2025, Gdańsk, Poland  
-- Alumni Testimonial — IDMC 2024, University of Lorraine, France [🔗](https://idmc.univ-lorraine.fr/temoignage-alumni-master-tal-omar/)
+- Best Paper Award (3rd place) — IWST 2025, Gdańsk, Poland [<span class="award-pdf-icon" aria-hidden="true"></span>](awards/iwst-25.pdf "View award certificate (PDF)"){.award-pdf-link aria-label="View IWST 2025 award certificate (PDF)"}
+- Alumni Testimonial — IDMC 2024, University of Lorraine, France [<span class="award-pdf-icon" aria-hidden="true"></span>](https://idmc.univ-lorraine.fr/temoignage-alumni-master-tal-omar/ "Read alumni testimonial"){.award-pdf-link aria-label="Read the IDMC alumni testimonial"}
 
 ---
 

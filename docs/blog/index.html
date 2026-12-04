@@ -48,35 +48,32 @@ engineering,Pharo,blog" />
 <p class="blog-back"><a href="../">← Home</a></p>
 <header id="title-block-header">
 <h1 class="title">Blog</h1>
-<nav class="blog-header-actions" aria-label="Language"><a class="topbar-btn blog-language-switch" href="../fr/blog/" aria-label="Voir en français" title="Voir en français">🇫🇷</a></nav>
+<div class="blog-toolbar">
+<label class="blog-search-label">
+<span>Search</span>
+<input type="search" data-blog-search placeholder="Search posts" autocomplete="off" spellcheck="false" />
+</label>
+<select class="blog-filter-select" data-blog-year-filter aria-label="Filter by year">
+<option value="all">All years</option>
+<option value="2026">2026 (2)</option>
+</select>
+<select class="blog-filter-select" data-blog-tag-filter aria-label="Filter by topic">
+<option value="all">All topics</option>
+<option value="llm" data-label="LLM">LLM (2)</option>
+<option value="pharo" data-label="Pharo">Pharo (2)</option>
+<option value="pharo-infer" data-label="Pharo-Infer">Pharo-Infer (1)</option>
+</select>
+<div class="blog-view-toggle" role="group" aria-label="View">
+<button type="button" class="blog-view-button is-active" data-blog-view="grid" aria-pressed="true">Grid</button>
+<button type="button" class="blog-view-button" data-blog-view="list" aria-pressed="false">List</button>
+</div>
+</div><nav class="blog-header-actions" aria-label="Language"><a class="topbar-btn blog-language-switch" href="../fr/blog/" aria-label="Voir en français" title="Voir en français">🇫🇷</a></nav>
 </header>
 <div class="blog-archive" data-blog-archive="" data-total="2"
 data-year-label="Year" data-tag-label="Topic"
 data-result-label="Showing"
 data-no-matches="No posts match these filters." data-singular="post"
 data-plural="posts">
-<div class="blog-toolbar">
-<label class="blog-search-label"> <span>Search</span>
-<input type="search" data-blog-search placeholder="Search posts" autocomplete="off" spellcheck="false" />
-</label>
-<select class="blog-filter-select" data-blog-year-filter aria-label="Filter by year">
-<option value="all">All years</option> <option value="2026">2026
-(2)</option> </select>
-<select class="blog-filter-select" data-blog-tag-filter aria-label="Filter by topic">
-<option value="all">All topics</option>
-<option value="llm" data-label="LLM">LLM (2)</option>
-<option value="pharo" data-label="Pharo">Pharo (2)</option>
-<option value="pharo-infer" data-label="Pharo-Infer">Pharo-Infer
-(1)</option> </select>
-<div class="blog-view-toggle" role="group" aria-label="View">
-<button type="button" class="blog-view-button is-active" data-blog-view="grid" aria-pressed="true">
-Grid
-</button>
-<button type="button" class="blog-view-button" data-blog-view="list" aria-pressed="false">
-List
-</button>
-</div>
-</div>
 <p class="blog-archive-count" data-blog-count>
 Showing 2 posts
 </p>
@@ -124,10 +121,11 @@ Why I created Pharo-LLM
   const archive = document.querySelector("[data-blog-archive]");
   if (!archive) return;
 
-  const yearSelect = archive.querySelector("[data-blog-year-filter]");
-  const tagSelect = archive.querySelector("[data-blog-tag-filter]");
-  const viewButtons = Array.from(archive.querySelectorAll("[data-blog-view]"));
-  const search = archive.querySelector("[data-blog-search]");
+  const page = archive.closest(".blog-index");
+  const yearSelect = page.querySelector("[data-blog-year-filter]");
+  const tagSelect = page.querySelector("[data-blog-tag-filter]");
+  const viewButtons = Array.from(page.querySelectorAll("[data-blog-view]"));
+  const search = page.querySelector("[data-blog-search]");
   const sections = Array.from(archive.querySelectorAll("[data-blog-year-section]"));
   const cards = Array.from(archive.querySelectorAll("[data-blog-card]"));
   const count = archive.querySelector("[data-blog-count]");

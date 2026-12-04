@@ -235,41 +235,6 @@
     return current;
   }
 
-  function isSelectedPublicationTitle(title) {
-    const normalized = title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    return normalized === "selected publications" || normalized === "publications selectionnees";
-  }
-
-  function publicationFilterKey(text) {
-    return String(text).replace(/\s+/g, " ").trim().toLowerCase();
-  }
-
-  function collectAndRemoveSelectedPublicationSeed(panel) {
-    const selectedKeys = new Set();
-    const headings = Array.from(panel.children).filter((child) => child.tagName === "H3");
-
-    headings.forEach((heading) => {
-      const title = (heading.textContent || "").trim();
-      if (!isSelectedPublicationTitle(title)) return;
-
-      let node = heading.nextSibling;
-      heading.remove();
-
-      while (node && !(node.nodeType === 1 && (node.tagName === "H3" || node.tagName === "HR"))) {
-        const next = node.nextSibling;
-        if (node.nodeType === 1) {
-          node.querySelectorAll("li").forEach((item) => {
-            selectedKeys.add(publicationFilterKey(item.textContent || ""));
-          });
-        }
-        node.remove();
-        node = next;
-      }
-    });
-
-    return selectedKeys;
-  }
-
   function addGroupBulkToggle(panel, groups, labels) {
     if (groups.length === 0) return;
 
@@ -311,6 +276,7 @@
       bulkToggle.setAttribute("aria-pressed", allOpen ? "true" : "false");
       bulkToggle.setAttribute("aria-label", labelText);
       bulkToggle.title = labelText;
+      bulkToggle.disabled = visible.length === 0;
       bulkIcon.className = `publication-bulk-icon ${allOpen ? "publication-bulk-icon-collapse" : "publication-bulk-icon-expand"}`;
     };
 
@@ -568,7 +534,7 @@
     return wrap;
   }
 
-  function addPublicationFilter(panel, selectedKeys, isFrench) {
+  function addPublicationFilter(panel, isFrench) {
     const groups = Array.from(panel.querySelectorAll(".publication-group"));
     if (groups.length === 0) return;
 
@@ -576,28 +542,9 @@
     const ranks = PUBLICATION_RANK_ORDER.filter((rank) =>
       allItems.some((item) => item.dataset.rank === rank));
     const hasRankFilter = ranks.length > 1;
-    if (selectedKeys.size === 0 && !hasRankFilter) return;
     let enabledRanks = new Set(ranks);
 
     const control = createEl("div", { class: "publication-filter" });
-    const label = createEl("span", {
-      class: "publication-filter-label",
-      textContent: isFrench ? "Filtrer" : "Filter"
-    });
-    const toggle = createEl("button", {
-      class: "publication-filter-toggle",
-      type: "button",
-      role: "switch",
-      "aria-checked": "false"
-    });
-    const switchTrack = createEl("span", {
-      class: "publication-filter-track",
-      "aria-hidden": "true"
-    });
-    const switchText = createEl("span", {
-      class: "publication-filter-text",
-      textContent: isFrench ? "Publications sélectionnées" : "Selected Publications"
-    });
     const count = createEl("span", {
       class: "publication-filter-count",
       textContent: ""
@@ -618,7 +565,6 @@
     });
     bulkToggle.append(bulkIcon);
 
-    toggle.append(switchTrack, switchText);
     if (hasRankFilter) {
       bulkActions.append(createPublicationRankSettings(ranks, isFrench, (enabled) => {
         enabledRanks = enabled;
@@ -626,7 +572,6 @@
       }));
     }
     bulkActions.append(bulkToggle);
-    if (selectedKeys.size > 0) control.append(label, toggle);
     control.append(count, bulkActions);
 
     const firstGroup = groups[0];
@@ -646,6 +591,7 @@
       bulkToggle.setAttribute("aria-pressed", allOpen ? "true" : "false");
       bulkToggle.setAttribute("aria-label", labelText);
       bulkToggle.title = labelText;
+      bulkToggle.disabled = visible.length === 0;
       bulkIcon.className = `publication-bulk-icon ${allOpen ? "publication-bulk-icon-collapse" : "publication-bulk-icon-expand"}`;
     };
 
@@ -659,9 +605,8 @@
     };
 
     const update = () => {
-      const selectedOnly = toggle.getAttribute("aria-checked") === "true";
       const rankFiltering = enabledRanks.size < ranks.length;
-      const filtering = selectedOnly || rankFiltering;
+      const filtering = rankFiltering;
       let visibleTotal = 0;
 
       groups.forEach((group) => {
@@ -671,8 +616,7 @@
         let visibleInGroup = 0;
 
         items.forEach((item) => {
-          const show = (!selectedOnly || item.dataset.selectedPublication === "true")
-            && (!rankFiltering || enabledRanks.has(item.dataset.rank));
+          const show = !rankFiltering || enabledRanks.has(item.dataset.rank);
           item.hidden = !show;
           if (show) visibleInGroup += 1;
         });
@@ -693,15 +637,9 @@
       count.textContent = filtering
         ? (isFrench ? `${visibleTotal} affichée${visibleTotal === 1 ? "" : "s"}` : `${visibleTotal} shown`)
         : "";
-      panel.classList.toggle("is-filtering-selected-publications", selectedOnly);
       refreshBulkToggle();
     };
 
-    toggle.addEventListener("click", () => {
-      const next = toggle.getAttribute("aria-checked") !== "true";
-      toggle.setAttribute("aria-checked", next ? "true" : "false");
-      update();
-    });
     bulkToggle.addEventListener("click", () => {
       const shouldOpen = bulkToggle.getAttribute("aria-pressed") !== "true";
       setAllOpen(shouldOpen);
@@ -719,7 +657,6 @@
   function enhancePublicationGroups(panel) {
     if (panel.dataset.publicationsEnhanced === "true") return;
     const isFrench = document.documentElement.lang === "fr";
-    const selectedKeys = collectAndRemoveSelectedPublicationSeed(panel);
 
     const isGroupBoundary = (node) =>
       node.nodeType === 1 && (node.tagName === "H3" || node.tagName === "HR");
@@ -781,9 +718,7 @@
 
       const count = body.querySelectorAll("li").length;
       body.querySelectorAll("li").forEach((item) => {
-        const key = publicationFilterKey(item.textContent || "");
         item.classList.add("publication-item");
-        item.dataset.selectedPublication = selectedKeys.has(key) ? "true" : "false";
         const rankMarker = item.querySelector(".publication-rank");
         item.dataset.rank = rankMarker?.dataset.rank || "unranked";
       });
@@ -794,7 +729,7 @@
       });
     });
 
-    addPublicationFilter(panel, selectedKeys, isFrench);
+    addPublicationFilter(panel, isFrench);
   }
 
   function enhanceServiceGroups(panel) {
@@ -926,7 +861,6 @@
     const first = Array.from(panel.children).find((element) => !isBoundary(element));
     if (!first) return;
 
-    const countText = (count) => (count === 1 ? "1 service" : `${count} services`);
     const permanentCount = permanentGroups.reduce((sum, group) => sum + group.querySelectorAll("li").length, 0);
     const datedCount = datedGroups.reduce((sum, group) => sum + group.querySelectorAll("li").length, 0);
     const faces = {
@@ -947,6 +881,10 @@
       role: "group",
       "aria-label": isFrench ? "Type de services" : "Kind of services"
     });
+    const controlsRow = createEl("div", { class: "service-controls" });
+    const faceTools = createEl("div", { class: "service-face-tools" });
+    faceTools.hidden = true;
+    controlsRow.append(switcher, faceTools);
     const card = createEl("div", { class: "service-flip-card" });
     const inner = createEl("div", { class: "service-flip-inner" });
 
@@ -973,25 +911,9 @@
         "aria-label": face.title
       });
       faceEl.dataset.face = key;
-      const header = createEl("header", { class: "service-face-header" });
-      header.append(
-        createEl("span", { class: "service-face-title", textContent: face.title }),
-        createEl("span", { class: "service-face-meta", textContent: countText(face.count) })
-      );
-      const flipBack = createEl("button", {
-        class: "service-face-flip",
-        type: "button",
-        "aria-label": key === "permanent"
-          ? (isFrench ? "Retourner : services non permanents" : "Flip: non-permanent services")
-          : (isFrench ? "Retourner : services permanents" : "Flip: permanent services"),
-        title: isFrench ? "Retourner la carte" : "Flip the card"
-      });
-      flipBack.append(createEl("span", { class: "service-face-flip-icon", "aria-hidden": "true" }));
-      flipBack.addEventListener("click", () => show(key === "permanent" ? "dated" : "permanent"));
-      header.append(flipBack);
       const body = createEl("div", { class: "service-face-body" });
-      faceEl.append(header, body);
-      faceEls[key] = { el: faceEl, body, header, flipBack };
+      faceEl.append(body);
+      faceEls[key] = { el: faceEl, body };
       inner.append(faceEl);
     });
 
@@ -1003,20 +925,17 @@
       target.body.append(node);
       node = next;
     }
-    // A toolbar that only holds the "expand all" button would take a whole empty
-    // row inside the card: put the button in the face header, next to the flip button.
-    Object.values(faceEls).forEach(({ body, header, flipBack }) => {
-      const toolbar = Array.from(body.children).find((child) => child.classList.contains("section-bulk-toolbar"));
-      const actions = toolbar && toolbar.querySelector(".publication-bulk-actions");
-      if (!actions) return;
-      header.insertBefore(actions, flipBack);
-      if (!toolbar.textContent.trim() && toolbar.children.length === 0) toolbar.remove();
+    // The switch already labels each face; keep its actions on that same row.
+    Array.from(faceEls.dated.body.children).forEach((child) => {
+      if (child.classList.contains("section-bulk-toolbar") || child.classList.contains("publication-filter")) {
+        faceTools.append(child);
+      }
     });
     faceEls.dated.el.hidden = true;
     if ("inert" in faceEls.dated.el) faceEls.dated.el.inert = true;
 
     card.append(inner);
-    flip.append(switcher, card);
+    flip.append(controlsRow, card);
 
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const activeFace = () => faceEls[flip.dataset.face].el;
@@ -1035,6 +954,7 @@
       if ("inert" in incoming) incoming.inert = false;
       if ("inert" in outgoing) outgoing.inert = true;
       flip.dataset.face = key;
+      faceTools.hidden = key !== "dated";
       Object.entries(buttons).forEach(([name, button]) => {
         button.setAttribute("aria-pressed", name === key ? "true" : "false");
       });

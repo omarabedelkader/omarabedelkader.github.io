@@ -48,35 +48,32 @@ engineering,Pharo,blog" />
 <p class="blog-back"><a href="../">← Accueil</a></p>
 <header id="title-block-header">
 <h1 class="title">Blog</h1>
-<nav class="blog-header-actions" aria-label="Langue"><a class="topbar-btn blog-language-switch" href="../../blog/" aria-label="Voir en anglais" title="Voir en anglais">🇬🇧</a></nav>
+<div class="blog-toolbar">
+<label class="blog-search-label">
+<span>Rechercher</span>
+<input type="search" data-blog-search placeholder="Rechercher dans les billets" autocomplete="off" spellcheck="false" />
+</label>
+<select class="blog-filter-select" data-blog-year-filter aria-label="Filtrer par année">
+<option value="all">Toutes les années</option>
+<option value="2026">2026 (2)</option>
+</select>
+<select class="blog-filter-select" data-blog-tag-filter aria-label="Filtrer par sujet">
+<option value="all">Tous les sujets</option>
+<option value="llm" data-label="LLM">LLM (2)</option>
+<option value="pharo" data-label="Pharo">Pharo (2)</option>
+<option value="pharo-infer" data-label="Pharo-Infer">Pharo-Infer (1)</option>
+</select>
+<div class="blog-view-toggle" role="group" aria-label="Affichage">
+<button type="button" class="blog-view-button is-active" data-blog-view="grid" aria-pressed="true">Grille</button>
+<button type="button" class="blog-view-button" data-blog-view="list" aria-pressed="false">Liste</button>
+</div>
+</div><nav class="blog-header-actions" aria-label="Langue"><a class="topbar-btn blog-language-switch" href="../../blog/" aria-label="Voir en anglais" title="Voir en anglais">🇬🇧</a></nav>
 </header>
 <div class="blog-archive" data-blog-archive="" data-total="2"
 data-year-label="Année" data-tag-label="Sujet"
 data-result-label="Affichage de"
 data-no-matches="Aucun billet ne correspond à ces filtres."
 data-singular="billet" data-plural="billets">
-<div class="blog-toolbar">
-<label class="blog-search-label"> <span>Rechercher</span>
-<input type="search" data-blog-search placeholder="Rechercher dans les billets" autocomplete="off" spellcheck="false" />
-</label>
-<select class="blog-filter-select" data-blog-year-filter aria-label="Filtrer par année">
-<option value="all">Toutes les années</option> <option value="2026">2026
-(2)</option> </select>
-<select class="blog-filter-select" data-blog-tag-filter aria-label="Filtrer par sujet">
-<option value="all">Tous les sujets</option>
-<option value="llm" data-label="LLM">LLM (2)</option>
-<option value="pharo" data-label="Pharo">Pharo (2)</option>
-<option value="pharo-infer" data-label="Pharo-Infer">Pharo-Infer
-(1)</option> </select>
-<div class="blog-view-toggle" role="group" aria-label="Affichage">
-<button type="button" class="blog-view-button is-active" data-blog-view="grid" aria-pressed="true">
-Grille
-</button>
-<button type="button" class="blog-view-button" data-blog-view="list" aria-pressed="false">
-Liste
-</button>
-</div>
-</div>
 <p class="blog-archive-count" data-blog-count>
 Affichage de 2 billets
 </p>
@@ -124,10 +121,11 @@ Pourquoi j'ai créé Pharo-LLM
   const archive = document.querySelector("[data-blog-archive]");
   if (!archive) return;
 
-  const yearSelect = archive.querySelector("[data-blog-year-filter]");
-  const tagSelect = archive.querySelector("[data-blog-tag-filter]");
-  const viewButtons = Array.from(archive.querySelectorAll("[data-blog-view]"));
-  const search = archive.querySelector("[data-blog-search]");
+  const page = archive.closest(".blog-index");
+  const yearSelect = page.querySelector("[data-blog-year-filter]");
+  const tagSelect = page.querySelector("[data-blog-tag-filter]");
+  const viewButtons = Array.from(page.querySelectorAll("[data-blog-view]"));
+  const search = page.querySelector("[data-blog-search]");
   const sections = Array.from(archive.querySelectorAll("[data-blog-year-section]"));
   const cards = Array.from(archive.querySelectorAll("[data-blog-card]"));
   const count = archive.querySelector("[data-blog-count]");
@@ -227,5 +225,5 @@ Pourquoi j'ai créé Pharo-LLM
 </script>
 </div>
 
-</main><footer class='site-footer'>Si vous pensez qu'il y a un problème avec cette page, veuillez <a href="https://github.com/omarabedelkader/omarabedelkader.github.io/issues/new?title=Probl%C3%A8me+avec+la+page+%3A+Blog&amp;body=J%27ai+trouv%C3%A9+un+probl%C3%A8me+sur+cette+page+%3A%0A%0Ahttps%3A%2F%2Fwww.omarabedelkader.com%2Ffr%2Fblog%2F%0A%0AProbl%C3%A8me+%3A%0A">ouvrir une issue</a>.<br>Dernière mise à jour: October 2026<br>Copyright © 2024 Omar AbedelKader</footer></body>
+</main><footer class='site-footer'>Si vous pensez qu'il y a un problème avec cette page, veuillez <a href="https://github.com/omarabedelkader/omarabedelkader.github.io/issues/new?title=Probl%C3%A8me+avec+la+page+%3A+Blog&amp;body=J%27ai+trouv%C3%A9+un+probl%C3%A8me+sur+cette+page+%3A%0A%0Ahttps%3A%2F%2Fwww.omarabedelkader.com%2Ffr%2Fblog%2F%0A%0AProbl%C3%A8me+%3A%0A">ouvrir une issue</a>.<br>Dernière MàJ: October 2026<br>Copyright © 2024 Omar AbedelKader</footer></body>
 </html>

@@ -654,7 +654,7 @@ html.theme-dark .topbar-github .topbar-logo {
   margin-left: 0;
 }
 
-/* In the tab bar the switch speaks for itself ("Selected Publications"). */
+/* The active section's controls already describe their actions. */
 .tab-tools .publication-filter-label {
   display: none;
 }
@@ -731,13 +731,6 @@ a.tab:hover {
 }
 
 /* Publications */
-#selected-publications,
-#selected-publications + ul,
-#publications-sélectionnées,
-#publications-sélectionnées + ul {
-  display: none;
-}
-
 .publication-group {
   position: relative;
   border: 1px solid color-mix(in srgb, var(--border) 82%, var(--brand));
@@ -962,11 +955,29 @@ a.tab:hover {
   margin: 6px 0 12px;
 }
 
+.service-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.service-face-tools[hidden] {
+  display: none;
+}
+
+.service-face-tools .section-bulk-toolbar,
+.service-face-tools .publication-filter {
+  margin: 0;
+}
+
 .service-flip-switch {
   display: inline-flex;
   gap: 2px;
   max-width: 100%;
-  margin-bottom: 12px;
+  margin-bottom: 0;
   padding: 3px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1039,7 +1050,7 @@ a.tab:hover {
     var(--surface)
   );
   box-shadow: 0 8px 22px rgba(17, 24, 39, 0.04);
-  padding: 0 14px 12px;
+  padding: 14px;
 }
 
 .service-flip.is-ready .service-face {
@@ -1059,97 +1070,6 @@ a.tab:hover {
   display: none !important;
 }
 
-.service-face-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  margin: 0 -14px 12px;
-  padding: 10px 10px 10px 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.service-face-title {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.service-face-meta {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.service-face-flip {
-  appearance: none;
-  flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  margin-left: auto;
-  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
-  color: var(--brand);
-  cursor: pointer;
-  transition: transform 200ms ease, background-color 160ms ease;
-}
-
-/* The "expand all" button sits in the face header, just before the flip button. */
-.service-face-header .publication-bulk-actions {
-  margin-left: auto;
-}
-
-.service-face-header .publication-bulk-actions + .service-face-flip {
-  margin-left: 0;
-}
-
-.service-face-flip:hover {
-  transform: rotate(180deg);
-  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
-}
-
-.service-face-flip:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
-}
-
-/* Two arrows chasing each other: "turn over" */
-.service-face-flip-icon {
-  position: relative;
-  width: 14px;
-  height: 14px;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  border-top-color: transparent;
-  border-bottom-color: transparent;
-  transform: rotate(45deg);
-}
-
-.service-face-flip-icon::before,
-.service-face-flip-icon::after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 0;
-  border: 3px solid transparent;
-}
-
-.service-face-flip-icon::before {
-  top: -4px;
-  right: -1px;
-  border-left-color: currentColor;
-  transform: rotate(-45deg);
-}
-
-.service-face-flip-icon::after {
-  bottom: -4px;
-  left: -1px;
-  border-right-color: currentColor;
-  transform: rotate(-45deg);
-}
-
 .service-permanent-group ul {
   margin: 0;
 }
@@ -1158,15 +1078,13 @@ a.tab:hover {
   margin-bottom: 0;
 }
 
-.service-flip.is-instant .service-flip-inner,
-.service-flip.is-instant .service-face-flip {
+.service-flip.is-instant .service-flip-inner {
   transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .service-flip-inner,
-  .service-flip-option,
-  .service-face-flip {
+  .service-flip-option {
     transition: none;
   }
 }
@@ -1335,8 +1253,8 @@ a.tab:hover {
 
 .publication-bulk-button {
   appearance: none;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
   border: 0;
@@ -1358,50 +1276,39 @@ a.tab:hover {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
 }
 
+.publication-bulk-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .publication-bulk-icon {
   position: relative;
   display: block;
+  flex: 0 0 15px;
   width: 15px;
   height: 15px;
 }
 
-.publication-bulk-icon-expand::before,
+.publication-bulk-icon::before,
 .publication-bulk-icon-expand::after {
   content: "";
   position: absolute;
-  border: 1.5px solid currentColor;
-  border-radius: 3px;
-}
-
-.publication-bulk-icon-expand::before {
-  inset: 2px 4px 4px 2px;
-  opacity: 0.55;
-}
-
-.publication-bulk-icon-expand::after {
-  inset: 5px 1px 1px 5px;
-  background:
-    linear-gradient(currentColor 0 0) 3px 4px / 5px 1.5px no-repeat,
-    linear-gradient(currentColor 0 0) 3px 7px / 5px 1.5px no-repeat;
-}
-
-.publication-bulk-icon-collapse::before {
-  content: "";
-  position: absolute;
-  inset: 3px 2px 2px 3px;
-  border: 1.5px solid currentColor;
-  border-radius: 3px;
-}
-
-.publication-bulk-icon-collapse::after {
-  content: "";
-  position: absolute;
-  left: 6px;
-  right: 4px;
-  top: 7px;
-  height: 1.5px;
-  border-radius: 999px;
   background: currentColor;
+  border-radius: 1px;
+}
+
+.publication-bulk-icon::before {
+  left: 2px;
+  right: 2px;
+  top: 6.5px;
+  height: 2px;
+}
+
+.publication-bulk-icon-expand::after {
+  top: 2px;
+  bottom: 2px;
+  left: 6.5px;
+  width: 2px;
 }
 
 .publication-item[hidden],
@@ -1701,6 +1608,35 @@ mark.search-hit {
   background: var(--surface-2);
 }
 
+.blog-index #title-block-header .title {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.blog-index #title-block-header .blog-toolbar {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+@media (max-width: 900px) {
+  .blog-index #title-block-header {
+    flex-wrap: wrap;
+  }
+
+  .blog-index #title-block-header .blog-toolbar {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .blog-index #title-block-header .blog-header-actions {
+    margin-left: auto;
+  }
+}
+
 .blog-search-label {
   flex: 1 1 240px;
   min-width: 0;
@@ -1788,19 +1724,22 @@ mark.search-hit {
 
 @media (max-width: 680px) {
   .blog-toolbar {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .blog-search-label {
-    flex-basis: 100%;
+    grid-column: 1 / -1;
   }
 
   .blog-filter-select {
-    flex: 1 1 100px;
+    width: 100%;
     max-width: none;
   }
 
   .blog-view-toggle {
+    grid-column: 1 / -1;
+    justify-self: end;
     margin-left: auto;
   }
 }
@@ -1967,6 +1906,22 @@ mark.search-hit {
   }
 }
 
+/* Award certificate link, matching the CV's Font Awesome link icon. */
+.award-pdf-link {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.award-pdf-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  -webkit-mask: url("assets/fa-link.svg") center / contain no-repeat;
+  mask: url("assets/fa-link.svg") center / contain no-repeat;
+}
+
 /* Compact teaching tables share the same data as the PDF CVs. */
 .teaching-table-scroll {
   max-width: 100%;
@@ -2010,16 +1965,16 @@ mark.search-hit {
   border-top: 1px solid var(--brand);
 }
 
-.teaching-table td:first-child {
+.teaching-table td:nth-child(2) {
   min-width: 17rem;
 }
 
-.teaching-table td:not(:first-child) {
+.teaching-table td:not(:nth-child(2)) {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.teaching-table-scroll .teaching-table td:nth-child(n+5) {
+.teaching-table-scroll .teaching-table td:nth-child(n+6) {
   text-align: center;
 }
 
@@ -2027,6 +1982,35 @@ mark.search-hit {
   display: inline-block;
   white-space: nowrap;
   text-decoration: none;
+  color: #1f4e79;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.theme-light) .teaching-course-link {
+    color: #93c5fd;
+  }
+}
+
+html.theme-dark .teaching-course-link {
+  color: #93c5fd;
+}
+
+.teaching-course-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  vertical-align: -0.1em;
+  background-color: currentColor;
+  -webkit-mask: var(--course-icon) center / contain no-repeat;
+  mask: var(--course-icon) center / contain no-repeat;
+}
+
+.teaching-course-icon-university {
+  --course-icon: url("assets/fa-university.svg");
+}
+
+.teaching-course-icon-graduation-cap {
+  --course-icon: url("assets/fa-graduation-cap.svg");
 }
 
 .teaching-table .visually-hidden {

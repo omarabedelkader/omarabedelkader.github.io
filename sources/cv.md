@@ -7,7 +7,7 @@ date: ""
 \cvheader{Omar AbedelKader}{PhD in Computer Science\\
 EVREF - Inria / Progress - LaBRI \\
 University of Lille / University of Bordeaux\\
-\icon{\faMapMarker*}~Lille, France}{\icon{\faCalendar*}~Updated: \today\\
+\icon{\faMapMarker*}~Lille, France}{\icon{\faSync}~Updated: \today\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
 \icon{\faGithub}~\href{https://github.com/omarabedelkader}{github.com/omarabedelkader}\\
@@ -16,16 +16,18 @@ University of Lille / University of Bordeaux\\
 
 ## Interests: Artificial Intelligence · Software Engineering · LLMs · AI4SE
 
+---
+
 ## About Me
 
 ### Biography:
 - I am a researcher with extensive experience in artificial intelligence and software engineering.
 - I am currently pursuing a Ph.D. in Computer Science at the University of Lille [\icon{\faLink}](https://www.univ-lille.fr).
-- I am currently involved in several open-source, research, AI, and community initiatives, where I contribute as a founder, maintainer, project leader, president, and active member. 
+- I am currently involved in several open-source, research, AI, and community initiatives, where I contribute as a founder, maintainer, project leader, president, and member. 
 
 
 ### Awards:
-- Best Paper Award (3rd place) — IWST 2025, Gdańsk, Poland
+- Best Paper Award (3rd place) — IWST 2025, Gdańsk, Poland [\icon{\faLink}](https://www.omarabedelkader.com/awards/iwst-25.pdf)
 - Alumni Testimonial — IDMC 2024, University of Lorraine, France [\icon{\faLink}](https://idmc.univ-lorraine.fr/temoignage-alumni-master-tal-omar/)
 
 
@@ -146,11 +148,11 @@ I supervised Srajal on the ChatPharo project, which aimed to integrate LLMs into
 ## Education
 
 - **Ph.D. in Computer Science** · *2024 - 2027*  
-  University of Lille · Villeneuve-d’Ascq, France
+  University of Lille [\icon{\faLink}](https://www.univ-lille.fr) · Villeneuve-d’Ascq, France
 - **Master in Natural Language Processing** · *2022 - 2024*  
-  University of Lorraine · Nancy, France
+  University of Lorraine [\icon{\faLink}](https://www.univ-lorraine.fr) · Nancy, France
 - **Bachelor in Data Science** · *2019 - 2022*  
-  Lebanese University · Beirut, Lebanon
+  Lebanese University [\icon{\faLink}](https://www.ul.edu.lb/en) · Beirut, Lebanon
 
 ---
 

@@ -7,7 +7,7 @@ date: ""
 \cvheader{Omar AbedelKader}{Doctorat en informatique\\
 EVREF - Inria / Progress - LaBRI \\
 Université de Lille / Université de Bordeaux\\
-\icon{\faMapMarker*}~Lille, France}{\icon{\faCalendar*}~Dernière mise à jour : \today\\
+\icon{\faMapMarker*}~Lille, France}{\icon{\faSync}~Dernière MàJ : \today\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
 \icon{\faGithub}~\href{https://github.com/omarabedelkader}{github.com/omarabedelkader}\\
@@ -16,16 +16,18 @@ Université de Lille / Université de Bordeaux\\
 
 ## Centres d'intérêt : Intelligence artificielle · Génie logiciel · LLM · AI4SE
 
+---
+
 ## À propos
 
 ### Biographie :
 - Je suis chercheur et possède une vaste expérience dans les domaines de l’intelligence artificielle et de l’ingénierie logicielle.
 - Je poursuis actuellement un doctorat en informatique à l'Université de Lille [\icon{\faLink}](https://www.univ-lille.fr).
-- Je suis actuellement impliqué dans plusieurs initiatives open source, de recherche, d'IA et communautaires, où je contribue en tant que fondateur, responsable, chef de projet, président et membre actif. 
+- Je suis actuellement impliqué dans plusieurs initiatives open source, de recherche, d'IA et communautaires, où je contribue en tant que fondateur, responsable, chef de projet, président et membre. 
 
 
 ### Récompenses :
-- Prix du meilleur article (3e place) — IWST 2025, Gdańsk, Pologne
+- Prix du meilleur article (3e place) — IWST 2025, Gdańsk, Pologne [\icon{\faLink}](https://www.omarabedelkader.com/awards/iwst-25.pdf)
 - Témoignage d'ancien élève — IDMC 2024, Université de Lorraine, France [\icon{\faLink}](https://idmc.univ-lorraine.fr/temoignage-alumni-master-tal-omar/)
 
 
@@ -78,18 +80,18 @@ Université de Lille / Université de Bordeaux\\
 
 ## Enseignement
 
-| Intitulé | Année | Établissement | Volume horaire (EQTD) | Niveau | Eff. | Lang. |
-| --- | --- | --- | --- | --- | --- | --- |
-| [MH-112360 Internet](https://www.polytech-lille.fr/formation/informatique-et-statistique/) | 2027 | Polytech-Lille | TP (10,67) | L3 | 20 | FR |
-| [MH-112350 Bases de données avancées](https://www.polytech-lille.fr/formation/informatique-et-statistique/) | 2027 | Polytech-Lille | TP (8) | L3 | 20 | FR |
-| [DV-R6.A.06 Maintenance applicative](https://moodle.univ-lille.fr/course/info.php?id=43765) | 2027 | IUT-Lille | CM (18) | L3 | 32 | FR |
-| [DV-R6.A.06 Maintenance applicative](https://moodle.univ-lille.fr/course/info.php?id=43765) | 2027 | IUT-Lille | TD (12) | L3 | 32 | FR |
-| [MH-112360 Internet](https://www.polytech-lille.fr/formation/informatique-et-statistique/) | 2026 | Polytech-Lille | TP (10,67) | L3 | 20 | FR |
-| [MH-112350 Bases de données avancées](https://www.polytech-lille.fr/formation/informatique-et-statistique/) | 2026 | Polytech-Lille | TP (8) | L3 | 20 | FR |
-| [DV-R6.A.06 Maintenance applicative](https://moodle.univ-lille.fr/course/info.php?id=43765) | 2026 | IUT-Lille | TD (12) | L3 | 32 | FR |
-| QU-SAE 1.01 Implémentation d’un besoin client | 2026 | IUT-Lille | Projet (6,33) | L1 | 20 | FR |
-| [QU-R1.01 Initiation au développement](https://moodle.univ-lille.fr/course/view.php?id=28289) | 2025 | IUT-Lille | TP (21,33) | L1 | 32 | FR |
-| **Volume horaire total** | | | **107,00 (EQTD)** | | | |
+| Code | Intitulé | Année | Établissement | Volume horaire (EQTD) | Niveau | Eff. | Lang. |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MH-112360 | [Internet](https://www.polytech-lille.fr/formation/informatique-et-statistique/) | 2027 | Polytech-Lille | TP (10,67) | L3 | 20 | FR |
+| MH-112350 | [Bases de données avancées](https://www.polytech-lille.fr/formation/informatique-et-statistique/) | 2027 | Polytech-Lille | TP (8) | L3 | 20 | FR |
+| DV-R6.A.06 | [Maintenance applicative](https://moodle.univ-lille.fr/course/info.php?id=43765) | 2027 | IUT-Lille | CM (18) | L3 | 32 | FR |
+| DV-R6.A.06 | [Maintenance applicative](https://moodle.univ-lille.fr/course/info.php?id=43765) | 2027 | IUT-Lille | TD (12) | L3 | 32 | FR |
+| MH-112360 | [Internet](https://www.polytech-lille.fr/formation/informatique-et-statistique/) | 2026 | Polytech-Lille | TP (10,67) | L3 | 20 | FR |
+| MH-112350 | [Bases de données avancées](https://www.polytech-lille.fr/formation/informatique-et-statistique/) | 2026 | Polytech-Lille | TP (8) | L3 | 20 | FR |
+| DV-R6.A.06 | [Maintenance applicative](https://moodle.univ-lille.fr/course/info.php?id=43765) | 2026 | IUT-Lille | TD (12) | L3 | 32 | FR |
+| QU-SAE 1.01 | Implémentation d’un besoin client | 2026 | IUT-Lille | Projet (6,33) | L1 | 20 | FR |
+| QU-R1.01 | [Initiation au développement](https://moodle.univ-lille.fr/course/view.php?id=28289) | 2025 | IUT-Lille | TP (21,33) | L1 | 32 | FR |
+| **Volume horaire total** | | | | **107,00 (EQTD)** | | | |
 
 ---
 
@@ -168,11 +170,11 @@ J'ai encadré Srajal sur le projet ChatPharo, qui visait à intégrer les LLM da
 ## Éducation
 
 - **Doctorat en informatique** · *2024 - 2027*  
-  Université de Lille · Villeneuve-d’Ascq, France
+  Université de Lille [\icon{\faLink}](https://www.univ-lille.fr) · Villeneuve-d’Ascq, France
 - **Master de traitement automatique des langues** · *2022 - 2024*  
-  Université de Lorraine · Nancy, France
+  Université de Lorraine [\icon{\faLink}](https://www.univ-lorraine.fr) · Nancy, France
 - **Licence en science des données** · *2019 - 2022*  
-  Université Libanaise · Beyrouth, Liban
+  Université Libanaise [\icon{\faLink}](https://www.ul.edu.lb/en) · Beyrouth, Liban
 
 ---
 

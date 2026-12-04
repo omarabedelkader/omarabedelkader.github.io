@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV_DIR="$ROOT_DIR/.venv"
 PYTHON_BIN="python3"
 REQUIREMENTS_FILE="$ROOT_DIR/requirements.txt"
-TOTAL_TASKS=7
+TOTAL_TASKS=8
 VERBOSE="${VERBOSE:-0}"
 
 run_command() {
@@ -61,7 +61,7 @@ else
   (cd "$ROOT_DIR" && python build/sync-updates.py)
 fi
 
-run_task 2 "Translate CV: sources/cv.md -> sources/cv-fr.md" \
+run_task 2 "Translate CV into French" \
   python build/translate-markdown.py \
     --input sources/cv.md \
     --output sources/cv-fr.md \
@@ -69,10 +69,18 @@ run_task 2 "Translate CV: sources/cv.md -> sources/cv-fr.md" \
     --target fr \
     --quiet
 
-run_task 3 "Build CV PDFs: cv-full/ and cv-short/, English and French" \
+run_task 3 "Translate CV into Arabic" \
+  python build/translate-markdown.py \
+    --input sources/cv.md \
+    --output sources/cv-ar.md \
+    --source en \
+    --target ar \
+    --quiet
+
+run_task 4 "Build CV PDFs: cv-full/ and cv-short/, English, French and Arabic" \
   python build/build-cv.py
 
-run_task 4 "Translate site: sources/site.md -> sources/site-fr.md" \
+run_task 5 "Translate site: sources/site.md -> sources/site-fr.md" \
   python build/translate-markdown.py \
     --input sources/site.md \
     --output sources/site-fr.md \
@@ -80,15 +88,15 @@ run_task 4 "Translate site: sources/site.md -> sources/site-fr.md" \
     --target fr \
     --quiet
 
-run_task 5 "Translate blog posts: sources/blog/*.md -> sources/blog-fr/*.md" \
+run_task 6 "Translate blog posts: sources/blog/*.md -> sources/blog-fr/*.md" \
   python build/translate-blog.py \
     --quiet
 
 # Like task 1, this one reports what it added (or that there was nothing to add).
-echo "==> Task 6/${TOTAL_TASKS}: Add new items to website news: sources/news.md and sources/news-fr.md"
+echo "==> Task 7/${TOTAL_TASKS}: Add new items to website news: sources/news.md and sources/news-fr.md"
 (cd "$ROOT_DIR" && python build/generate-news.py)
 
-run_task 7 "Build website HTML, section pages, short CV and blog pages under docs/" \
+run_task 8 "Build website HTML, section pages, short CV and blog pages under docs/" \
   python build/build-site.py
 
 echo "Pipeline completed successfully."

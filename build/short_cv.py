@@ -41,6 +41,14 @@ DETAIL_RE = re.compile(r"^[ \t]+[-+][ \t]+(.+)$", re.MULTILINE)
 TRAILING_DATES_RE = re.compile(r",\s*[^,]*\d{4}\s*-\s*[^,]*\d{4}\s*$")
 
 LABELS = {
+    "ar": {
+        "key-figures": "أرقام رئيسية", "education": "التعليم",
+        "experience": "الخبرة المهنية", "awards": "الجوائز",
+        "publications": "المنشورات العلمية", "services": "الأنشطة المهنية",
+        "teaching": "التدريس", "students": "الإشراف على الطلاب",
+        "talks": "المحاضرات", "volunteering": "التطوع",
+        "languages": "اللغات", "references": "المراجع",
+    },
     "en": {
         "key-figures": "Key figures",
         "education": "Education",
@@ -72,6 +80,8 @@ LABELS = {
 }
 
 RANK_LABELS = {
+    "ar": {"a": "CORE A", "b": "CORE B", "c": "CORE C",
+           **{f"q{i}": f"مجلة Q{i}" for i in range(1, 5)}, "unranked": "أخرى"},
     "en": {"a": "CORE A", "b": "CORE B", "c": "CORE C", "q1": "Q1 journal", "q2": "Q2 journal",
            "q3": "Q3 journal", "q4": "Q4 journal", "unranked": "Other"},
     "fr": {"a": "CORE A", "b": "CORE B", "c": "CORE C", "q1": "Revue Q1", "q2": "Revue Q2",
@@ -81,6 +91,8 @@ RANK_ORDER = ("a", "b", "c", "q1", "q2", "q3", "q4", "unranked")
 
 # Research interests added after those of the full CV, on the short CV only.
 EXTRA_INTERESTS = {
+    "ar": ["توليد الشيفرة", "إكمال الشيفرة", "التعلم المعزز",
+           "معالجة اللغات الطبيعية", "التعلم العميق"],
     "en": ["Code Generation", "Code Completion", "Reinforcement Learning",
            "Natural Language Processing", "Deep Learning"],
     "fr": ["Génération de code", "Complétion de code", "Apprentissage par renforcement",
@@ -243,7 +255,7 @@ def reference_rows(language: str) -> list[str]:
         return []
     rows = []
     for person in json.loads(REFERENCES.read_text(encoding="utf-8")):
-        parts = [f"**{person['name']}**, {person['position'][language]}"]
+        parts = [f"**{person['name']}**, {person['position'].get(language, person['position']['en'])}"]
         relation = person.get("relation", {}).get(language)
         if relation:
             parts.append(relation)
@@ -291,26 +303,27 @@ def key_figures(english: dict[str, list[str]], language: str) -> str:
         if not count or rank == "unranked":
             continue
         if rank.startswith("q"):
-            label = (f"revue{'s' if count > 1 else ''} {rank.upper()}" if fr
+            label = (f"مجلة {rank.upper()}" if language == "ar" else f"revue{'s' if count > 1 else ''} {rank.upper()}" if fr
                      else f"{rank.upper()} journal{'s' if count > 1 else ''}")
         else:
             label = RANK_LABELS[language][rank]
         rank_parts.append(f"{count} {label}")
-    parts = [f"{len(entries)} publications" + (f" ({', '.join(rank_parts)})" if rank_parts else "")]
+    publication_label = "منشورات علمية" if language == "ar" else "publications"
+    parts = [f"{len(entries)} {publication_label}" + (f" ({', '.join(rank_parts)})" if rank_parts else "")]
 
     awards = award_rows(english.get("about-me", []), english.get("about-me", []))
     best_papers = sum(1 for item in awards if "best paper" in item.lower())
     if best_papers:
-        parts.append(plural(best_papers, "prix du meilleur article", "prix du meilleur article") if fr
+        parts.append(f"{best_papers} جائزة أفضل ورقة بحثية" if language == "ar" else plural(best_papers, "prix du meilleur article", "prix du meilleur article") if fr
                      else plural(best_papers, "best paper award", "best paper awards"))
 
     if teaching_rows():
         hours = hours_text(total_hours(), language)
-        parts.append(f"{hours} h d’enseignement" if fr else f"{hours} h of teaching")
+        parts.append(f"{hours} ساعة تدريس" if language == "ar" else f"{hours} h d’enseignement" if fr else f"{hours} h of teaching")
 
     students = len(bullets(english.get("students", [])))
     if students:
-        parts.append(plural(students, "étudiant encadré", "étudiants encadrés") if fr
+        parts.append(f"الإشراف على {students} من الطلاب" if language == "ar" else plural(students, "étudiant encadré", "étudiants encadrés") if fr
                      else plural(students, "student supervised", "students supervised"))
 
     dated_services = [item for title, items in groups(english.get("services", []))
@@ -318,10 +331,10 @@ def key_figures(english: dict[str, list[str]], language: str) -> str:
     committees = sum(1 for item in dated_services if re.search(r"\bPC\b|Program Committee|Artifact|Shadow", item))
     organizing = sum(1 for item in dated_services if re.search(r"organi[sz]ing committee", item, re.I))
     if committees:
-        parts.append(plural(committees, "comité de programme", "comités de programme") if fr
+        parts.append(f"{committees} لجان برامج" if language == "ar" else plural(committees, "comité de programme", "comités de programme") if fr
                      else plural(committees, "program committee", "program committees"))
     if organizing:
-        parts.append(plural(organizing, "comité d’organisation", "comités d’organisation") if fr
+        parts.append(f"{organizing} لجان تنظيم" if language == "ar" else plural(organizing, "comité d’organisation", "comités d’organisation") if fr
                      else plural(organizing, "organizing committee", "organizing committees"))
     return " · ".join(parts) + "."
 
@@ -376,7 +389,8 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
     if languages:
         colon = "\u00a0:" if language == "fr" else ":"
         figures += f"  \n**{labels['languages']}{colon}** " + " · ".join(language_item.replace("**", "") for language_item in languages)
-    parts.append(f"## {labels['key-figures']}\n\n```{{=latex}}\n\\small\\raggedright\n```\n\n{figures}")
+    alignment = "raggedleft" if language == "ar" else "raggedright"
+    parts.append(f"## {labels['key-figures']}\n\n```{{=latex}}\n\\small\\{alignment}\n```\n\n{figures}")
     for slug, rows in blocks:
         if rows:
             parts.append(f"## {labels[slug]}\n\n" + "\n".join(rows))

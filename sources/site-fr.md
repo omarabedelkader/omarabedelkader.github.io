@@ -14,8 +14,8 @@ Centres d'intérêt : Intelligence artificielle · Génie logiciel · LLM · AI
 
 
 ### Récompenses :
-- Prix du meilleur article (3e place) — IWST 2025, Gdańsk, Pologne  
-- Témoignage d'ancien élève — IDMC 2024, Université de Lorraine, France [🔗](https://idmc.univ-lorraine.fr/temoignage-alumni-master-tal-omar/)
+- Prix du meilleur article (3e place) — IWST 2025, Gdańsk, Pologne [<span class="award-pdf-icon" aria-hidden="true"></span>](../awards/iwst-25.pdf "Voir le certificat du prix (PDF)"){.award-pdf-link aria-label="Voir le certificat du prix IWST 2025 (PDF)"}
+- Témoignage d'ancien élève — IDMC 2024, Université de Lorraine, France [<span class="award-pdf-icon" aria-hidden="true"></span>](https://idmc.univ-lorraine.fr/temoignage-alumni-master-tal-omar/ "Lire le témoignage d’ancien élève"){.award-pdf-link aria-label="Lire le témoignage d’ancien élève de l’IDMC"}
 
 ---
 

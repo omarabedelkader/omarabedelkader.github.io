@@ -1,0 +1,28 @@
+% Arabic CV template: load bidi through polyglossia after all layout packages.
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setcounter{secnumdepth}{-\maxdimen}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+$for(header-includes)$
+$header-includes$
+$endfor$
+$if(cv-compact)$
+\geometry{top=0.4in,bottom=0.62in}
+$endif$
+\hypersetup{
+  pdftitle={$title-meta$},
+  pdfauthor={$author-meta$},
+  pdfsubject={$subject$},
+  pdfkeywords={$keywords$},
+  pdflang={ar},
+  pdfcreator={https://www.omarabedelkader.com}
+}
+\begin{document}
+$body$
+$for(include-after)$
+$include-after$
+$endfor$
+\end{document}

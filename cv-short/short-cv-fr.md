@@ -25,9 +25,9 @@ date: ""
 
 ## Formation
 
-- [2024–2027]{.cvdate} **Doctorat en informatique**, Université de Lille
-- [2022–2024]{.cvdate} **Master de traitement automatique des langues**, Université de Lorraine
-- [2019–2022]{.cvdate} **Licence en science des données**, Université Libanaise
+- [2024–2027]{.cvdate} **Doctorat en informatique**, Université de Lille [\icon{\faLink}](https://www.univ-lille.fr)
+- [2022–2024]{.cvdate} **Master de traitement automatique des langues**, Université de Lorraine [\icon{\faLink}](https://www.univ-lorraine.fr)
+- [2019–2022]{.cvdate} **Licence en science des données**, Université Libanaise [\icon{\faLink}](https://www.ul.edu.lb/en)
 
 ## Expériences professionnelles
 
@@ -40,7 +40,7 @@ date: ""
 
 ## Distinctions
 
-- [2025]{.cvdate} Prix du meilleur article (3e place) — IWST 2025, Gdańsk, Pologne
+- [2025]{.cvdate} Prix du meilleur article (3e place) — IWST 2025, Gdańsk, Pologne [\icon{\faLink}](https://www.omarabedelkader.com/awards/iwst-25.pdf)
 - [2024]{.cvdate} Témoignage d'ancien élève — IDMC 2024, Université de Lorraine, France [\icon{\faLink}](https://idmc.univ-lorraine.fr/temoignage-alumni-master-tal-omar/)
 
 ## Publications

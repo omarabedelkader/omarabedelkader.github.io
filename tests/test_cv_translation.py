@@ -112,6 +112,29 @@ class CVTranslationTests(unittest.TestCase):
         self.assertIsNone(translation.fixed_cv_translation("## Education", "en", "de"))
         self.assertIsNone(translation.fixed_cv_translation("Education is important.", "en", "fr"))
 
+    def test_arabic_labels_preserve_dates_and_build_tokens(self):
+        translator = translation.MarkdownTranslator(source="en", target="ar")
+        source = "## Education\n- **PhD Student** · *2024 - 2027*  \n{{TEACHING_FROM_DATA}}\n{{PUBLICATIONS_FROM_BIB}}\n"
+        self.assertEqual(translator.translate_markdown(source),
+            "## التعليم\n- **طالب دكتوراه** · *2024 - 2027*  \n{{TEACHING_FROM_DATA}}\n{{PUBLICATIONS_FROM_BIB}}\n")
+
+    def test_arabic_manual_corrections_survive_and_new_headings_translate(self):
+        source = self.directory / "cv.md"
+        output = self.directory / "cv-ar.md"
+        original = "## About Me\nA manually corrected biography.\n"
+        correction = "## نبذة عني\nنبذة مصححة يدويا.\n"
+        source.write_text(original + "## Education\n")
+        output.write_text(correction)
+        state = {translation.state_key(output): [translation.line_fingerprint(line) for line in original.split("\n")]}
+        translation.TRANSLATION_STATE_FILE.write_text(json.dumps(state))
+        argv = ["translate-markdown.py", "--input", str(source), "--output", str(output), "--source", "en", "--target", "ar", "--quiet"]
+        with patch("sys.argv", argv):
+            translation.main()
+            first = output.read_text()
+            self.assertEqual(first, correction + "## التعليم\n")
+            translation.main()
+            self.assertEqual(output.read_text(), first)
+
     def test_cached_output_then_repeat_then_date_change(self):
         source = self.directory / "cv.md"
         output = self.directory / "cv-fr.md"

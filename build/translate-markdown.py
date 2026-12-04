@@ -54,11 +54,15 @@ TOKEN_RE = re.compile(r"XQMDTOKEN\d+QX")
 #   the provider never sees (or rewrites) it.
 GLOSSARY_FILE = Path(__file__).resolve().parents[1] / "resources" / "translation-glossary.json"
 CV_FRENCH_TERMS: dict[str, str] = json.loads(GLOSSARY_FILE.read_text(encoding="utf-8"))
+CV_ARABIC_TERMS: dict[str, str] = json.loads(
+    GLOSSARY_FILE.with_name("translation-glossary-ar.json").read_text(encoding="utf-8")
+)
+CV_TERMS = {"fr": CV_FRENCH_TERMS, "ar": CV_ARABIC_TERMS}
 
 
 def fixed_cv_translation(line: str, source: str, target: str) -> str | None:
     """Translate fixed CV labels while keeping Markdown, dates and whitespace."""
-    if (source, target) != ("en", "fr"):
+    if source != "en" or target not in CV_TERMS:
         return None
     core = line.strip()
     if re.fullmatch(r"\{\{[^{}]+\}\}", core):
@@ -72,7 +76,7 @@ def fixed_cv_translation(line: str, source: str, target: str) -> str | None:
         prefix, label = heading.groups()
     elif degree:
         prefix, label, suffix = degree.groups()
-    replacement = CV_FRENCH_TERMS.get(label)
+    replacement = CV_TERMS[target].get(label)
     if replacement is None:
         return None
     leading = line[:len(line) - len(line.lstrip())]
@@ -469,14 +473,15 @@ class MarkdownTranslator:
 
     def _protect_terms(self, text: str, protector: Protector) -> str:
         protected = text
-        if (self.translator.source, self.target) == ("en", "fr"):
+        if self.translator.source == "en" and self.target in CV_TERMS:
             # Single words such as "Teaching" are only replaced as whole labels
             # (see fixed_cv_translation); inside a sentence they need the provider.
-            terms = [term for term in CV_FRENCH_TERMS if " " in term]
+            glossary = CV_TERMS[self.target]
+            terms = [term for term in glossary if " " in term]
             for term in sorted(terms, key=len, reverse=True):
                 pattern = rf"(?<![A-Za-z0-9_-]){re.escape(term)}(?![A-Za-z0-9_-])"
-                french = CV_FRENCH_TERMS[term]
-                protected = re.sub(pattern, lambda match: protector.add(french), protected)
+                localized = glossary[term]
+                protected = re.sub(pattern, lambda match: protector.add(localized), protected)
         for term in sorted(PROTECTED_TERMS, key=len, reverse=True):
             pattern = rf"(?<![A-Za-z0-9_-]){re.escape(term)}(?![A-Za-z0-9_-])"
             protected = re.sub(pattern, lambda match: protector.add(match.group(0)), protected)
@@ -505,8 +510,9 @@ class MarkdownTranslator:
             "Grands modèles linguistiques": "Grands modèles de langage",
             "Intelligence de code": "Intelligence du code",
             "Maintenance Logiciel": "Maintenance logicielle",
-            "Mise à jour\xa0:": "Dernière mise à jour :",
-            "Mise à jour :": "Dernière mise à jour :",
+            "Dernière mise à jour": "Dernière MàJ",
+            "Mise à jour\xa0:": "Dernière MàJ :",
+            "Mise à jour :": "Dernière MàJ :",
             "Shadow Reviewer chez": "Réviseur fantôme à",
             "Réviseur fantôme chez": "Réviseur fantôme à",
             "Membre junior PC chez": "Membre du PC junior à",
