@@ -481,8 +481,6 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
         # No Teaching section here: the hours are in the key figures and the
         # lecturer positions in the experience section.
         ("students", []),
-        ("talks", [row(title, joined(items[:TALKS_PER_YEAR])) for title, items in groups(local.get("public-talks", []))]),
-        ("volunteering", merged_roles(groups(local.get("volunteering", [])))),
         ("references", reference_rows(language)),
     ]
 
@@ -492,22 +490,17 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
     parts.append("```{=latex}\n\\cvcompactlayout\n```")
     if interests:
         parts.append(f"## {more_interests(interests, language)}")
-    # Languages close the key figures block: one line instead of a whole section.
-    languages = bullets(local.get("languages", []))
     figures = key_figures(english, language)
     metrics = research_metrics(language)
     if metrics:
         figures = metrics + "\\\n" + figures
-    if languages:
-        colon = "\u00a0:" if language == "fr" else ":"
-        figures += f"\\\n**{labels['languages']}{colon}** " + " · ".join(language_item.replace("**", "") for language_item in languages)
     alignment = "raggedleft" if language == "ar" else "raggedright"
     parts.append(f"## {labels['key-figures']}\n\n```{{=latex}}\n\\small\\{alignment}\n```\n\n{figures}")
     for slug, rows in blocks:
         if slug == "students":
             summary = supervision_summary(english, language)
             if summary:
-                parts.append(f"## {labels[slug]} ({summary})")
+                parts.append(f"## {labels[slug]}\n\n{summary}.")
         elif rows:
             parts.append(f"## {labels[slug]}\n\n" + "\n".join(rows))
     return "\n\n".join(part for part in parts if part) + "\n"

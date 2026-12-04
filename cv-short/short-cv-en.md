@@ -23,8 +23,7 @@ Updated: 2026-12-04}
 ```
 
 [Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 citations · i10-index 0 · checked 2026-12-04.\
-1 best paper award · 107 h of teaching (including scheduled teaching) · 2 students supervised.\
-**Languages:** I speak multiple languages, including French and English
+1 best paper award · 107 h of teaching (including scheduled teaching) · 2 students supervised.
 
 ## Education
 
@@ -56,18 +55,9 @@ Full publication list: [www.omarabedelkader.com/publications.html](https://www.o
 1 CORE A* (ICSE 2027, shadow PC) · 1 CORE A (MSR 2027, junior PC) · 1 CORE B (TechDebt 2027, junior PC) · 1 Other (FormaliSE 2027, artifact PC) · 3 organizing committees.\
 [Full service list](https://www.omarabedelkader.com/services.html).
 
-## Supervision (🎓 1 bachelor internship student, 💻 1 GSoC student)
+## Supervision
 
-## Talks
-
-- [2026]{.cvdate} ESUG 2026: Pharo-LLM: Building a sovereign LLM ecosystem in Pharo, Plovdiv, Bulgaria [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=dOczQMf562A&list=PLXP7AQaDI7EY&index=8); French Brain Awareness Week: AI and the brain: two ways of learning, what does that change for our daily lives? Lille, France [\icon{\faLink}](https://www.semaineducerveau.fr/manifestation/ateliers-conferences-et-expositions-a-linstitut-pasteur-de-lille-espace-1894/).
-- [2025]{.cvdate} ESUG 2025: ChatPharo: An Open Architecture for Understanding How to Talk Live to LLMs, Gdańsk, Poland [\icon{\faFilePdf}](https://archive.esug.org/ESUG2025/day4/407-abed-chatpharo.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=_ur_RJORez0); GT GL: ChatPharo: Talking Live to LLMs from Pharo, Lille, France.
-
-## Volunteering
-
-- [2024–2027]{.cvdate} President of Synapse-Neurotech-ULille [\icon{\faLink}](https://theneurotech.eu).
-- [2024]{.cvdate} Student Volunteer at ESUG’24 [\icon{\faLink}](https://esug.org/2024-Conference/call2024.html).
-- [2023]{.cvdate} Volunteer First Aider with the French Red Cross.
+🎓 1 bachelor internship student, 💻 1 GSoC student.
 
 ## References
 

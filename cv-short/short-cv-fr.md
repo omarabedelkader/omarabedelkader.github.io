@@ -23,8 +23,7 @@ Mis à jour: 2026-12-04}
 ```
 
 [Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 citations · i10-index 0 · vérifié le 2026-12-04.\
-1 prix du meilleur article · 107 h d’enseignement (enseignement prévu inclus) · 2 étudiants encadrés.\
-**Langues :** Je parle plusieurs langues, dont le français et l’anglais.
+1 prix du meilleur article · 107 h d’enseignement (enseignement prévu inclus) · 2 étudiants encadrés.
 
 ## Formation
 
@@ -56,18 +55,9 @@ Liste complète des publications: [www.omarabedelkader.com/publications.html](ht
 1 CORE A* (ICSE 2027, shadow PC) · 1 CORE A (MSR 2027, junior PC) · 1 CORE B (TechDebt 2027, junior PC) · 1 Autres (FormaliSE 2027, artifact PC) · 3 comités d’organisation.\
 [Liste complète des activités](https://www.omarabedelkader.com/services.html).
 
-## Encadrement (🎓 1 stagiaire de licence, 💻 1 étudiant GSoC)
+## Encadrement
 
-## Présentations
-
-- [2026]{.cvdate} ESUG 2026 : Pharo-LLM : Construire un écosystème LLM souverain à Pharo, Plovdiv, Bulgarie [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=dOczQMf562A&list=PLXP7AQaDI7EY&index=8); Semaine du Cerveau : L’IA et le cerveau : deux façons d’apprendre, qu’est-ce que cela change dans notre quotidien ? Lille, France [\icon{\faLink}](https://www.semaineducerveau.fr/manifestation/ateliers-conferences-et-expositions-a-linstitut-pasteur-de-lille-espace-1894/).
-- [2025]{.cvdate} ESUG 2025 : ChatPharo : une architecture ouverte pour comprendre comment dialoguer en direct avec les LLM, Gdańsk, Pologne [\icon{\faFilePdf}](https://archive.esug.org/ESUG2025/day4/407-abed-chatpharo.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=_ur_RJORez0); GT GL : ChatPharo : parler en direct aux LLM depuis Pharo, Lille, France.
-
-## Bénévolat
-
-- [2024–2027]{.cvdate} Président de Synapse-Neurotech-ULille [\icon{\faLink}](https://theneurotech.eu).
-- [2024]{.cvdate} Étudiant volontaire à ESUG’24 [\icon{\faLink}](https://esug.org/2024-Conference/call2024.html).
-- [2023]{.cvdate} Secouriste bénévole auprès de la Croix-Rouge française.
+🎓 1 stagiaire de licence, 💻 1 étudiant GSoC.
 
 ## Références
 

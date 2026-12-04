@@ -26,14 +26,15 @@ class ShortCVTests(unittest.TestCase):
         self.assertEqual(len(ROW_RE.findall(self.english)), len(ROW_RE.findall(self.french)))
 
     def test_sections_use_the_language_of_the_cv(self):
-        for slug in ("key-figures", "education", "experience", "publications", "services", "volunteering"):
+        for slug in ("key-figures", "education", "experience", "publications", "services", "students", "references"):
             self.assertIn(f"## {short_cv.LABELS['en'][slug]}", self.english)
             self.assertIn(f"## {short_cv.LABELS['fr'][slug]}", self.french)
 
-    def test_key_figures_and_languages_are_summarised(self):
+    def test_short_cv_omits_languages_talks_and_volunteering(self):
         self.assertRegex(self.english, r"\d+ publications \(")
-        self.assertIn("**Languages:**", self.english)
-        self.assertIn("**Langues\u00a0:**", self.french)
+        for language, cv in (("en", self.english), ("fr", self.french)):
+            for slug in ("languages", "talks", "volunteering"):
+                self.assertNotIn(short_cv.LABELS[language][slug], cv)
 
     def test_publications_are_a_summary_with_the_full_list_link(self):
         publications = self.english.split("## Publications", 1)[1].split("\n## ", 1)[0]
@@ -85,8 +86,8 @@ class ShortCVTests(unittest.TestCase):
     def test_supervision_counts_only_documented_students(self):
         en = self.english
         fr = self.french
-        self.assertIn("## Supervision (🎓 1 bachelor internship student, 💻 1 GSoC student)", en)
-        self.assertIn("## Encadrement (🎓 1 stagiaire de licence, 💻 1 étudiant GSoC)", fr)
+        self.assertIn("## Supervision\n\n🎓 1 bachelor internship student, 💻 1 GSoC student.", en)
+        self.assertIn("## Encadrement\n\n🎓 1 stagiaire de licence, 💻 1 étudiant GSoC.", fr)
         self.assertIn("2 students supervised", en)
         self.assertNotIn("12 autres", fr)
         self.assertNotIn("Mehdi Elkolei", en)

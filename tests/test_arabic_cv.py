@@ -32,7 +32,7 @@ class ArabicCVTests(unittest.TestCase):
         for key in ("key-figures", "education", "experience", "publications", "references"):
             self.assertIn("## " + short_cv.LABELS["ar"][key], ar)
         self.assertIn(f"{short_cv.hours_text(short_cv.total_hours(), 'ar')} ساعة تدريس", ar)
-        self.assertIn("**اللغات:**", ar)
+        self.assertNotIn("**اللغات:**", ar)
 
     def test_teaching_has_arabic_labels_and_ltr_numbers(self):
         latex = inject_teaching("{{TEACHING_FROM_DATA}}", "ar", output="latex")

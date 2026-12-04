@@ -23,8 +23,7 @@ date: ""
 ```
 
 [Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 استشهادات · i10-index 0 · تم التحقق في 2026-12-04.\
-1 جائزة أفضل ورقة بحثية · 107 ساعة تدريس (بما في ذلك التدريس المقرر) · الإشراف على 2 من الطلاب.\
-**اللغات:** أتحدث عدة لغات، منها الفرنسية والإنجليزية
+1 جائزة أفضل ورقة بحثية · 107 ساعة تدريس (بما في ذلك التدريس المقرر) · الإشراف على 2 من الطلاب.
 
 ## التعليم
 
@@ -56,18 +55,9 @@ date: ""
 1 CORE A* — ICSE 2027, shadow PC · 1 CORE A — MSR 2027, junior PC · 1 CORE B — TechDebt 2027, junior PC · 1 أخرى — FormaliSE 2027, artifact PC · 3 لجان تنظيم.\
 [قائمة الأنشطة الكاملة](https://www.omarabedelkader.com/services.html).
 
-## الإشراف على الطلاب (🎓 1 متدرب بكالوريوس, 💻 1 طالب GSoC)
+## الإشراف على الطلاب
 
-## المحاضرات
-
-- [2026]{.cvdate} ESUG 2026: Pharo-LLM: بناء منظومة مستقلة للنماذج اللغوية الكبيرة في Pharo، بلوفديف، بلغاريا [\icon{\faFilePdf}](https://archive.esug.org/ESUG2026/ESUG/2026-07-07-ESUG-Pharo-LLM.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=dOczQMf562A&list=PLXP7AQaDI7EY&index=8); الأسبوع الفرنسي للتوعية بالدماغ: الذكاء الاصطناعي والدماغ: طريقتان للتعلم، ماذا يغير ذلك في حياتنا اليومية؟ ليل، فرنسا [\icon{\faLink}](https://www.semaineducerveau.fr/manifestation/ateliers-conferences-et-expositions-a-linstitut-pasteur-de-lille-espace-1894/).
-- [2025]{.cvdate} ESUG 2025: ChatPharo: بنية مفتوحة لفهم كيفية التحدث مباشرة مع النماذج اللغوية الكبيرة، غدانسك، بولندا [\icon{\faFilePdf}](https://archive.esug.org/ESUG2025/day4/407-abed-chatpharo.pdf) [\icon{\faVideo}](https://www.youtube.com/watch?v=_ur_RJORez0); GT GL: ChatPharo: التحدث مباشرة مع النماذج اللغوية الكبيرة من Pharo، ليل، فرنسا.
-
-## التطوع
-
-- [2024–2027]{.cvdate} رئيس Synapse-Neurotech-ULille [\icon{\faLink}](https://theneurotech.eu).
-- [2024]{.cvdate} متطوع طالب في ESUG’24 [\icon{\faLink}](https://esug.org/2024-Conference/call2024.html).
-- [2023]{.cvdate} مسعف متطوع لدى الصليب الأحمر الفرنسي.
+🎓 1 متدرب بكالوريوس, 💻 1 طالب GSoC.
 
 ## المراجع
 
