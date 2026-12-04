@@ -4,7 +4,7 @@ date: ""
 ---
 
 ```{=latex}
-\cvheader{Omar AbedelKader}{}{25 ans en 12/2026\\
+\cvheader{Omar AbedelKader}{}{25 ans\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
 Mis à jour: 2026-12-04}
@@ -23,7 +23,7 @@ Mis à jour: 2026-12-04}
 ```
 
 [Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 citations · i10-index 0 · vérifié le 2026-12-04.\
-1 prix du meilleur article · 107 h d’enseignement (enseignement prévu inclus) · 2 étudiants encadrés.\
+1 prix du meilleur article · 107 h d’enseignement (enseignement prévu inclus) · 13 étudiants encadrés.\
 **Langues :** Je parle plusieurs langues, dont le français et l’anglais.
 
 ## Formation
@@ -56,10 +56,7 @@ Liste complète des publications: [www.omarabedelkader.com/publications.html](ht
 1 CORE A* (ICSE 2027, shadow PC) · 1 CORE A (MSR 2027, junior PC) · 1 CORE B (TechDebt 2027, junior PC) · 1 Autres (FormaliSE 2027, artifact PC) · 3 comités d’organisation.\
 [Liste complète des activités](https://www.omarabedelkader.com/services.html).
 
-## Encadrement
-
-- [2026]{.cvdate} Mehdi Elkolei, stage de licence, 4 mois.
-- [2025]{.cvdate} Srajal Dwivedi, stage Google Summer of Code, 3 mois.
+## Encadrement (1 stagiaire de licence, 12 autres étudiants)
 
 ## Présentations
 

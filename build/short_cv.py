@@ -30,6 +30,7 @@ PROFILE = ROOT / "resources" / "profile.json"
 FUNDING = ROOT / "resources" / "funding.json"
 SERVICE_RANKS = ROOT / "resources" / "service-ranks.json"
 METRICS = ROOT / "resources" / "research-metrics.json"
+SUPERVISION = ROOT / "resources" / "supervision.json"
 
 H2_RE = re.compile(r"^##\s+(.+?)\s*$")
 H3_RE = re.compile(r"^###\s+(.+?)\s*$")
@@ -43,8 +44,6 @@ ENTRY_RE = re.compile(
     re.MULTILINE,
 )
 DETAIL_RE = re.compile(r"^[ \t]+[-+][ \t]+(.+)$", re.MULTILINE)
-# "…, April 2026 - July 2026" at the end of a student line: the year column already says it.
-TRAILING_DATES_RE = re.compile(r",\s*[^,]*\d{4}\s*-\s*[^,]*\d{4}\s*$")
 
 LABELS = {
     "ar": {
@@ -115,13 +114,7 @@ def age_label(language: str, today: date | None = None) -> str:
     today = today or date.today()
     profile = json.loads(PROFILE.read_text(encoding="utf-8"))
     year, month, day = profile["birth_year"], profile["birth_month"], profile["birth_day"]
-    if day is None and today.month == month:
-        # The birth month is enough to state the age reached this month, but
-        # not enough to claim the birthday has already happened.
-        age = today.year - year
-        return {"en": f"{age} in {month:02d}/{today.year}",
-                "fr": f"{age} ans en {month:02d}/{today.year}",
-                "ar": f"{age} سنة في {month:02d}/{today.year}"}[language]
+    # With month-only birth data, age advances in the birthday month.
     age = today.year - year - ((today.month, today.day) < (month, day or 1))
     return {"en": f"{age} years old", "fr": f"{age} ans", "ar": f"العمر {age} سنة"}[language]
 
@@ -319,6 +312,21 @@ def funding_rows(language: str) -> list[str]:
             for item in json.loads(FUNDING.read_text(encoding="utf-8"))]
 
 
+def supervision_counts() -> dict[str, int]:
+    """The user's aggregate supervision figures are the source of truth."""
+    return json.loads(SUPERVISION.read_text(encoding="utf-8"))
+
+
+def supervision_summary(language: str) -> str:
+    counts = supervision_counts()
+    bachelor, other = counts["bachelor_internship"], counts["other_students"]
+    if language == "fr":
+        return f"{plural(bachelor, 'stagiaire de licence', 'stagiaires de licence')}, {plural(other, 'autre étudiant', 'autres étudiants')}"
+    if language == "ar":
+        return f"{bachelor} تدريب بكالوريوس، {other} طلاب آخرون"
+    return f"{plural(bachelor, 'bachelor internship student', 'bachelor internship students')}, {plural(other, 'other student', 'other students')}"
+
+
 def service_summary(english: dict[str, list[str]], language: str) -> list[str]:
     ranks = json.loads(SERVICE_RANKS.read_text(encoding="utf-8"))
     grouped = {}
@@ -425,7 +433,7 @@ def key_figures(english: dict[str, list[str]], language: str) -> str:
         if any(int(item["year"]) > date.today().year for item in teaching_rows()):
             parts[-1] += {"en": " (including scheduled teaching)", "fr": " (enseignement prévu inclus)", "ar": " (بما في ذلك التدريس المقرر)"}[language]
 
-    students = len(bullets(english.get("students", [])))
+    students = sum(supervision_counts().values())
     if students:
         parts.append(f"الإشراف على {students} من الطلاب" if language == "ar" else plural(students, "étudiant encadré", "étudiants encadrés") if fr
                      else plural(students, "student supervised", "students supervised"))
@@ -453,9 +461,6 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
         local[slug] = body
         english[slug] = english_body
 
-    def dated_groups(slug: str, transform=lambda item: item) -> list[str]:
-        return [row(title, joined([transform(item) for item in items])) for title, items in groups(local.get(slug, []))]
-
     blocks = [
         ("education", entry_rows(local.get("education", []), with_detail=False)),
         # Years, role and place only: what was done is in the full CV.
@@ -466,7 +471,7 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
         ("services", service_summary(english, language)),
         # No Teaching section here: the hours are in the key figures and the
         # lecturer positions in the experience section.
-        ("students", dated_groups("students", lambda item: TRAILING_DATES_RE.sub("", item))),
+        ("students", []),
         ("talks", [row(title, joined(items[:TALKS_PER_YEAR])) for title, items in groups(local.get("public-talks", []))]),
         ("volunteering", merged_roles(groups(local.get("volunteering", [])))),
         ("references", reference_rows(language)),
@@ -490,6 +495,8 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
     alignment = "raggedleft" if language == "ar" else "raggedright"
     parts.append(f"## {labels['key-figures']}\n\n```{{=latex}}\n\\small\\{alignment}\n```\n\n{figures}")
     for slug, rows in blocks:
-        if rows:
+        if slug == "students":
+            parts.append(f"## {labels[slug]} ({supervision_summary(language)})")
+        elif rows:
             parts.append(f"## {labels[slug]}\n\n" + "\n".join(rows))
     return "\n\n".join(part for part in parts if part) + "\n"

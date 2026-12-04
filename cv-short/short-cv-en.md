@@ -4,7 +4,7 @@ date: ""
 ---
 
 ```{=latex}
-\cvheader{Omar AbedelKader}{}{25 in 12/2026\\
+\cvheader{Omar AbedelKader}{}{25 years old\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
 Updated: 2026-12-04}
@@ -23,7 +23,7 @@ Updated: 2026-12-04}
 ```
 
 [Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 citations · i10-index 0 · checked 2026-12-04.\
-1 best paper award · 107 h of teaching (including scheduled teaching) · 2 students supervised.\
+1 best paper award · 107 h of teaching (including scheduled teaching) · 13 students supervised.\
 **Languages:** I speak multiple languages, including French and English
 
 ## Education
@@ -56,10 +56,7 @@ Full publication list: [www.omarabedelkader.com/publications.html](https://www.o
 1 CORE A* (ICSE 2027, shadow PC) · 1 CORE A (MSR 2027, junior PC) · 1 CORE B (TechDebt 2027, junior PC) · 1 Other (FormaliSE 2027, artifact PC) · 3 organizing committees.\
 [Full service list](https://www.omarabedelkader.com/services.html).
 
-## Supervision
-
-- [2026]{.cvdate} Mehdi Elkolei, Bachelor Internship, 4 months.
-- [2025]{.cvdate} Srajal Dwivedi, Google Summer of Code Internship, 3 months.
+## Supervision (1 bachelor internship student, 12 other students)
 
 ## Talks
 

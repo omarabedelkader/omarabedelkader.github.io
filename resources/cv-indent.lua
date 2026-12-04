@@ -82,7 +82,7 @@ function Pandoc(doc)
       close_to(block.level)
       if block.level == 2 then
         local label = pandoc.utils.stringify(block.content):gsub(" ", " "):match("^%s*(.-)%s*$")
-        local icon = section_icons[label]
+        local icon = section_icons[label] or section_icons[label:gsub("%s+%b()$", "")]
         if icon then
           local mark = pandoc.RawInline("latex", "\\cvsectionicon{" .. icon .. "}")
           if pandoc.utils.stringify(doc.meta.lang) == "ar" then

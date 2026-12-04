@@ -4,7 +4,7 @@ date: ""
 ---
 
 ```{=latex}
-\cvheader{Omar AbedelKader}{}{\textenglish{25} سنة في \textenglish{12/2026}\\
+\cvheader{Omar AbedelKader}{}{العمر \textenglish{25} سنة\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
 آخر تحديث: \textenglish{2026-12-04}}
@@ -23,7 +23,7 @@ date: ""
 ```
 
 [Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 استشهادات · i10-index 0 · تم التحقق في 2026-12-04.\
-1 جائزة أفضل ورقة بحثية · 107 ساعة تدريس (بما في ذلك التدريس المقرر) · الإشراف على 2 من الطلاب.\
+1 جائزة أفضل ورقة بحثية · 107 ساعة تدريس (بما في ذلك التدريس المقرر) · الإشراف على 13 من الطلاب.\
 **اللغات:** أتحدث عدة لغات، منها الفرنسية والإنجليزية
 
 ## التعليم
@@ -56,10 +56,7 @@ date: ""
 1 CORE A* — ICSE 2027, shadow PC · 1 CORE A — MSR 2027, junior PC · 1 CORE B — TechDebt 2027, junior PC · 1 أخرى — FormaliSE 2027, artifact PC · 3 لجان تنظيم.\
 [قائمة الأنشطة الكاملة](https://www.omarabedelkader.com/services.html).
 
-## الإشراف على الطلاب
-
-- [2026]{.cvdate} Mehdi Elkolei، تدريب بكالوريوس، 4 أشهر، أبريل 2026 - يوليو 2026.
-- [2025]{.cvdate} Srajal Dwivedi، تدريب Google Summer of Code، 3 أشهر، مايو 2025 - يوليو 2025.
+## الإشراف على الطلاب (1 تدريب بكالوريوس، 12 طلاب آخرون)
 
 ## المحاضرات
 

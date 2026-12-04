@@ -70,7 +70,7 @@ class ShortCVTests(unittest.TestCase):
                     self.assertIn(journal_label, summary)
                     self.assertIn("1 " + short_cv.RANK_LABELS[language]["unranked"], summary)
 
-    def test_age_changes_on_birthday_and_does_not_guess_missing_day(self):
+    def test_age_uses_known_day_or_month_without_printing_birth_date(self):
         with TemporaryDirectory() as directory:
             profile = Path(directory) / "profile.json"
             profile.write_text('{"birth_year": 2001, "birth_month": 12, "birth_day": 15}')
@@ -78,8 +78,19 @@ class ShortCVTests(unittest.TestCase):
                 self.assertEqual(short_cv.age_label("en", date(2026, 12, 14)), "24 years old")
                 self.assertEqual(short_cv.age_label("en", date(2026, 12, 15)), "25 years old")
                 profile.write_text('{"birth_year": 2001, "birth_month": 12, "birth_day": null}')
-                self.assertEqual(short_cv.age_label("en", date(2026, 12, 4)), "25 in 12/2026")
+                self.assertEqual(short_cv.age_label("en", date(2026, 11, 30)), "24 years old")
+                self.assertEqual(short_cv.age_label("en", date(2026, 12, 4)), "25 years old")
                 self.assertEqual(short_cv.age_label("en", date(2027, 1, 1)), "25 years old")
+
+    def test_supervision_uses_aggregate_counts_without_names(self):
+        with patch.object(short_cv, "supervision_counts", return_value={"bachelor_internship": 1, "other_students": 12}):
+            en = short_cv.shorten(ENGLISH)
+            fr = short_cv.shorten(FRENCH, reference=ENGLISH, language="fr")
+        self.assertIn("## Supervision (1 bachelor internship student, 12 other students)", en)
+        self.assertIn("## Encadrement (1 stagiaire de licence, 12 autres étudiants)", fr)
+        self.assertIn("13 students supervised", en)
+        self.assertNotIn("Mehdi Elkolei", en)
+        self.assertNotIn("Srajal Dwivedi", en)
 
     def test_month_dates_preserve_precision_in_each_language(self):
         for value in ("Sept. 2026 - Dec. 2026", "Sept. 2026 - Déc. 2026", "09/2026-12/2026"):
