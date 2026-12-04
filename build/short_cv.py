@@ -128,7 +128,7 @@ def short_header(preamble: str, language: str = "en") -> str:
     age = age_label(language)
     age_text = arabic_latex_text(age, lambda text: text) if language == "ar" else age
     contacts.insert(0, r"\icon{\faBirthdayCake}~" + age_text)
-    updated = {"en": "Updated", "fr": "MaJ", "ar": "آخر تحديث"}[language]
+    updated = {"en": "Updated", "fr": "MàJ", "ar": "آخر تحديث"}[language]
     updated_line = f"{updated}: {date.today().isoformat()}"
     updated_text = arabic_latex_text(updated_line, lambda text: text) if language == "ar" else updated_line
     contacts.append(r"\icon{\faSync}~" + updated_text)
@@ -439,7 +439,7 @@ def key_figures(english: dict[str, list[str]], language: str) -> str:
         hours = hours_text(total_hours(), language)
         parts.append(f"{hours} ساعة تدريس" if language == "ar" else f"{hours} h d’enseignement" if fr else f"{hours} h of teaching")
         if any(int(item["year"]) > date.today().year for item in teaching_rows()):
-            parts[-1] += {"en": " (including scheduled teaching)", "fr": " (enseignement prévu inclus)", "ar": " (بما في ذلك التدريس المقرر)"}[language]
+            parts[-1] += {"en": " (including scheduled teaching)", "fr": "", "ar": " (بما في ذلك التدريس المقرر)"}[language]
 
     students = sum(supervision_counts(english).values())
     if students:

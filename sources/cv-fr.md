@@ -120,7 +120,7 @@ J'ai encadré Srajal sur le projet ChatPharo, qui visait à intégrer les LLM da
 
 - **Doctorant** · *10/2024-10/2027*
   Centre Inria de l’Université de Lille · Villeneuve-d’Ascq, France
-- **Stagiaire** · *09/2026-12/2026*
+- **Interne** · *09/2026-12/2026*
   Polytechnique Montréal · Montréal, Canada
   - Recherche en IA pour le génie logiciel (AI4SE) au sein du laboratoire SWAT, dirigé par le Pr Foutse Khomh.
   - Développement de solutions innovantes pour le génie logiciel au sein d'une équipe d'experts.
@@ -136,7 +136,7 @@ J'ai encadré Srajal sur le projet ChatPharo, qui visait à intégrer les LLM da
   - Mémoire de master en alternance au Centre d'information et de veille scientifique (CIVS), sous la direction d'Isabelle Pradaud, Van-Hung Rayane et Miguel Couceiro.
   - Développement d'INERIS-IA, une plateforme de fouille de textes basée sur Flask qui classe les documents selon les objectifs stratégiques de l'institut.
   - Annotation automatique combinée à une validation humaine pour constituer un corpus d'entraînement de qualité.
-- **Stagiaire** · *06/2023-08/2023*
+- **Interne** · *06/2023-08/2023*
   Laboratoire d'Informatique de Paris Nord (LIPN) · Villetaneuse, France
   - Recherche en TAL sur la génération d'histoires, sous la direction de Jorge Garcia Flores et Joseph Le Roux.
   - Étude comparative de méthodes d'échantillonnage (SFE, Gumbel-Softmax, opérateurs de Stein).

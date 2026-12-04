@@ -7,7 +7,7 @@ date: ""
 \cvheader{Omar AbedelKader}{}{\icon{\faBirthdayCake}~25 ans\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-\icon{\faSync}~MaJ: 2026-12-04}
+\icon{\faSync}~MàJ: 2026-12-04}
 ```
 
 ```{=latex}
@@ -23,7 +23,7 @@ date: ""
 ```
 
 [Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 citations · i10-index 0 · vérifié le 2026-12-04.\
-1 prix du meilleur article · 107 h d’enseignement (enseignement prévu inclus) · 2 étudiants encadrés.
+1 prix du meilleur article · 107 h d’enseignement · 2 étudiants encadrés.
 
 ## Formation
 
@@ -34,11 +34,11 @@ date: ""
 ## Expériences professionnelles
 
 - [10/2024-10/2027]{.cvdate} **Doctorant**, Centre Inria de l’Université de Lille
-- [09/2026-12/2026]{.cvdate} **Stagiaire**, Polytechnique Montréal
+- [09/2026-12/2026]{.cvdate} **Interne**, Polytechnique Montréal
 - [09/2026-06/2027]{.cvdate} **Enseignant vacataire**, Polytech Lille
 - [09/2025-06/2027]{.cvdate} **Enseignant vacataire**, IUT de Lille
 - [09/2023-09/2024]{.cvdate} **Ingénieur IA**, Institut national de l'environnement industriel et des risques (INERIS)
-- [06/2023-08/2023]{.cvdate} **Stagiaire**, Laboratoire d'Informatique de Paris Nord (LIPN)
+- [06/2023-08/2023]{.cvdate} **Interne**, Laboratoire d'Informatique de Paris Nord (LIPN)
 
 ## Distinctions
 
