@@ -19,6 +19,8 @@ import yaml
 from last_updated import last_updated_label
 from publications import inject_publications
 from teaching import inject_teaching
+from search_index import write_search_indexes
+from publication_graph import write_publication_graph
 
 
 # ======================================================
@@ -101,6 +103,8 @@ DOCS.mkdir(exist_ok=True)
 
 shutil.copyfile(CSS_SRC, CSS_DST)
 shutil.copyfile(JS_SRC, JS_DST)
+for search_asset in ("search-core.mjs", "search-worker.mjs", "publication-graph.mjs"):
+    shutil.copyfile(TEMPLATES / search_asset, DOCS / search_asset)
 if ASSETS_SRC.exists():
     shutil.copytree(ASSETS_SRC, ASSETS_DST, dirs_exist_ok=True)
 
@@ -1470,6 +1474,8 @@ def main() -> int:
     extra_pages.extend(build_short_cv_pages())
     extra_pages.extend(build_signature_pages())
     write_seo_files(posts_by_lang, extra_pages)
+    write_search_indexes(DOCS)
+    write_publication_graph(RESOURCES / "publications.bib", DOCS / "publication-graph.json")
     print("Site and blog built successfully.")
     return 0
 

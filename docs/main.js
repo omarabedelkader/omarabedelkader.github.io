@@ -5,6 +5,7 @@
 */
 
 (function () {
+  const searchAssetBase = new URL(".", document.currentScript.src);
   function slugify(text) {
     return String(text)
       .toLowerCase()
@@ -732,6 +733,46 @@
     addPublicationFilter(panel, isFrench);
   }
 
+  function enhancePublicationGraph(panel) {
+    const isFrench = document.documentElement.lang === "fr";
+    const controls = panel.querySelector(".publication-filter");
+    if (!controls) return;
+    const list = createEl("div", { class: "publication-list-view" });
+    for (const node of [...panel.childNodes]) if (node !== controls) list.append(node);
+    const graph = createEl("div", { class: "publication-graph", id: "publication-graph", hidden: true });
+    const notice = createEl("span", { class: "publication-graph-notice", role: "status" });
+    const switcher = createEl("div", { class: "publication-view-switch", role: "group", "aria-label": isFrench ? "Vue des publications" : "Publication view" });
+    const listButton = createEl("button", { type: "button", textContent: isFrench ? "Liste" : "List", "aria-pressed": "true" });
+    const graphButton = createEl("button", { type: "button", textContent: isFrench ? "Graphe 3D" : "3D graph", "aria-pressed": "false", "aria-controls": "publication-graph" });
+    switcher.append(listButton, graphButton);
+    controls.prepend(switcher);
+    panel.append(notice, list, graph);
+    let loading = null;
+    function setView(showGraph) {
+      list.hidden = showGraph;
+      graph.hidden = !showGraph;
+      controls.classList.toggle("is-graph-view", showGraph);
+      listButton.setAttribute("aria-pressed", String(!showGraph));
+      graphButton.setAttribute("aria-pressed", String(showGraph));
+      if (!showGraph) return;
+      if (!loading) {
+        notice.textContent = isFrench ? "Chargement du graphe…" : "Loading graph…";
+        graphButton.setAttribute("aria-busy", "true");
+        loading = import(new URL("publication-graph.mjs", searchAssetBase))
+          .then(module => module.mountPublicationGraph(graph, { isFrench, dataUrl: new URL("publication-graph.json", searchAssetBase) }))
+          .then(() => { notice.textContent = ""; })
+          .catch(() => {
+            loading = null;
+            notice.textContent = isFrench ? "Graphe indisponible. La liste reste accessible." : "Graph unavailable. The publication list is still available.";
+            setView(false);
+          }).finally(() => graphButton.removeAttribute("aria-busy"));
+      }
+    }
+    listButton.addEventListener("click", () => setView(false));
+    graphButton.addEventListener("click", () => setView(true));
+    panel.addEventListener("publication-list-request", () => setView(false));
+  }
+
   function enhanceServiceGroups(panel) {
     if (panel.dataset.servicesEnhanced === "true") return;
 
@@ -1356,11 +1397,16 @@
     searchLabel.append(searchLabelText, searchInput);
 
     const searchMeta = createEl("div", { class: "search-meta" });
-    const searchCount = createEl("span", { class: "search-count", textContent: "" });
+    const searchCount = createEl("span", { class: "search-count", role: "status", "aria-live": "polite" });
+    const searchStatus = createEl("span", { class: "search-status", id: "search-status", role: "status" });
+    const searchSummary = createEl("div", { class: "search-summary" }, [searchCount, searchStatus]);
+    searchInput.setAttribute("aria-describedby", "search-status");
+    searchInput.setAttribute("aria-controls", "site-search-results");
+    searchInput.maxLength = 240;
     const searchClear = createEl("button", { class: "search-clear", type: "button", textContent: isFrench ? "Effacer" : "Clear" });
-    searchMeta.append(searchCount, searchClear);
+    searchMeta.append(searchSummary, searchClear);
 
-    const results = createEl("div", { class: "search-results", role: "region", "aria-label": isFrench ? "Résultats de recherche" : "Search results" });
+    const results = createEl("div", { id: "site-search-results", class: "search-results", role: "region", "aria-label": isFrench ? "Résultats de recherche" : "Search results" });
 
     searchWrap.append(searchLabel, searchMeta, results);
     headerActions.append(searchWrap, languageBtn, themeBtn);
@@ -1516,6 +1562,7 @@
       const sectionSlug = slugify(title);
       if (sectionSlug === "publications") {
         enhancePublicationGroups(panel);
+        enhancePublicationGraph(panel);
       }
       if (sectionSlug === "services") {
         enhanceServiceGroups(panel);
@@ -1643,6 +1690,7 @@
       const query = (opts.highlightQuery || "").trim();
       clearMarks(activeSection.panel);
       if (query.length >= 2) {
+        activeSection.panel.dispatchEvent(new Event("publication-list-request"));
         openMatchingPublicationGroups(activeSection.panel, query);
         highlightInElement(activeSection.panel, query);
       }
@@ -1694,6 +1742,7 @@
         revealServiceFace(currentToggle, { animate: false });
       }
 
+      if (target !== targetPanel) targetPanel?.dispatchEvent(new Event("publication-list-request"));
       revealServiceFace(target, { animate: false });
       const group = target.closest(".publication-group, .service-group");
       const groupToggle = group?.querySelector(".publication-toggle");
@@ -1809,12 +1858,21 @@
 
         btn.append(title, snippet);
         btn.addEventListener("click", () => {
-          setActive(item.index, { focus: false, highlightQuery: query });
-          showSectionAddress(item.index);
+          searchDismissed = true;
+          ++requestId;
+          if (item.section === null) {
+            window.location.href = new URL(item.url, searchAssetBase).href;
+            return;
+          }
+          const index = item.section ?? item.index;
+          setActive(index, { focus: false, highlightQuery: query });
+          showSectionAddress(index);
+          if (item.anchor) activateHashTarget(`#${encodeURIComponent(item.anchor)}`);
+          searchInput.focus({ preventScroll: true });
           results.classList.remove("is-open");
           if (mobileViewport.matches) setMobileMenuOpen(false, true);
           // Scroll into view nicely
-          sections[item.index].panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (!item.anchor) sections[index].panel.scrollIntoView({ behavior: "smooth", block: "start" });
         });
 
         li.append(btn);
@@ -1841,55 +1899,155 @@
     }
 
     let searchTimer = null;
-    function runSearch() {
+    let requestId = 0;
+    let searchDismissed = false;
+    let searchCore, corpus, loadingCorpus, semanticWorker, semanticReady = false;
+    let semanticFailed = false;
+    let semanticTimeout;
+    let semanticStatus = "";
+    let currentMatches = [];
+
+    function showSearchStatus(message) {
+      semanticStatus = message;
+      searchStatus.textContent = searchInput.value.trim().length >= 2 ? message : "";
+    }
+
+    function semanticUnavailable() {
+      semanticFailed = true;
+      semanticReady = false;
+      semanticWorker?.terminate();
+      semanticWorker = null;
+      window.clearTimeout(semanticTimeout);
+      showSearchStatus(isFrench ? "Recherche par mots-clés disponible" : "Keyword search available");
+    }
+
+    function startSemanticSearch() {
+      if (semanticWorker || semanticFailed || !corpus) return;
+      try {
+        semanticWorker = new Worker(new URL("search-worker.mjs", searchAssetBase), { type: "module" });
+        semanticTimeout = window.setTimeout(semanticUnavailable, 180000);
+        semanticWorker.onerror = semanticUnavailable;
+        semanticWorker.onmessage = ({ data }) => {
+          if (data.type === "status") {
+            showSearchStatus(data.stage === "indexing"
+              ? (isFrench ? `Préparation de la recherche… ${data.progress} %` : `Preparing search… ${data.progress}%`)
+              : (isFrench ? "Chargement de la recherche sémantique…" : "Loading semantic search…"));
+          } else if (data.type === "ready") {
+            window.clearTimeout(semanticTimeout);
+            semanticReady = true;
+            showSearchStatus("");
+            if (searchInput.value.trim().length >= 2) requestSemanticResults();
+          } else if (data.type === "results" && data.id === requestId && searchInput.value.trim()) {
+            showSearchStatus(isFrench ? "Résultats sémantiques et mots-clés" : "Semantic and keyword results");
+            displayMatches(searchCore.rankDocuments(corpus.documents, searchInput.value.trim(), data.similarities));
+          } else if (data.type === "error") semanticUnavailable();
+        };
+        semanticWorker.postMessage({ type: "init", index: corpus });
+      } catch (_) { semanticUnavailable(); }
+    }
+
+    function requestSemanticResults() {
+      if (!semanticReady || searchDismissed) return;
+      showSearchStatus(isFrench ? "Recherche…" : "Searching…");
+      semanticWorker.postMessage({ type: "search", id: requestId, query: searchInput.value.trim() });
+    }
+
+    async function loadSearch() {
+      if (!loadingCorpus) loadingCorpus = (async () => {
+        searchCore = await import(new URL("search-core.mjs", searchAssetBase));
+        const response = await fetch(new URL(`search-index-${isFrench ? "fr" : "en"}.json`, searchAssetBase),
+          { signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error("Search index unavailable");
+        const index = await response.json();
+        if (!Array.isArray(index.documents) || !index.documents.length) throw new Error("Empty search index");
+        corpus = index;
+      })();
+      return loadingCorpus;
+    }
+
+    function displayMatches(matches) {
+      if (searchDismissed) return;
+      const query = searchInput.value.trim();
+      // Keep keyboard focus stable if semantic results arrive during navigation.
+      const focusedIndex = [...results.querySelectorAll(".results-btn")].indexOf(document.activeElement);
+      const focusedUrl = currentMatches[focusedIndex]?.url;
+      currentMatches = matches;
+      renderResults(matches.map(item => ({ ...item, snippet: makeSnippet(item.text, query) })), query);
+      if (focusedIndex >= 0) {
+        const buttons = results.querySelectorAll(".results-btn");
+        (buttons[matches.findIndex(item => item.url === focusedUrl)] || searchInput).focus({ preventScroll: true });
+      }
+    }
+
+    async function runSearch() {
+      const id = ++requestId;
       const query = (searchInput.value || "").trim();
       searchWrap.classList.toggle("has-query", Boolean(query));
+      searchStatus.textContent = query.length >= 2 ? semanticStatus : "";
+      const active = sections.find(s => s.tabBtn.getAttribute("aria-selected") === "true") || sections[0];
+      clearMarks(active.panel);
       if (!query) {
-        results.innerHTML = "";
-        results.classList.remove("is-open");
-        searchCount.textContent = "";
-        // Clear highlight from active panel only
-        const active = sections.find(s => s.tabBtn.getAttribute("aria-selected") === "true") || sections[0];
-        clearMarks(active.panel);
+        currentMatches = [];
+        renderResults([], "");
         return;
       }
-
-      const q = query.toLowerCase();
-      const matches = sections
-        .map((s, index) => {
-          const titleMatch = s.title.toLowerCase().includes(q);
-          const text = (s.panel.textContent || "").toLowerCase();
-          const contentMatch = text.includes(q);
-          if (!titleMatch && !contentMatch) return null;
-
-          const raw = (s.panel.textContent || "");
-          return {
-            index,
-            title: s.title,
-            snippet: makeSnippet(raw, query)
-          };
-        })
-        .filter(Boolean);
-
-      renderResults(matches, query);
-
-      // Also highlight in the active tab (only) so it stays fast
-      const activeIndex = sections.findIndex(s => s.tabBtn.getAttribute("aria-selected") === "true");
-      if (activeIndex >= 0) {
-        const activePanel = sections[activeIndex].panel;
-        clearMarks(activePanel);
-        if (query.length >= 2) highlightInElement(activePanel, query);
+      if (query.length >= 2) highlightInElement(active.panel, query);
+      // Always supply local results, including offline/file:// and failed CDN loads.
+      const localDocuments = sections.map((section, index) => ({
+        title: section.title, text: section.panel.textContent || "", section: index,
+        anchor: "", url: `#${section.key}`
+      }));
+      displayMatches(searchCore ? searchCore.rankDocuments(corpus?.documents || localDocuments, query)
+        : localDocuments.filter(doc => (doc.title + " " + doc.text).toLowerCase().includes(query.toLowerCase())));
+      try {
+        await loadSearch();
+        if (id !== requestId) return;
+        displayMatches(searchCore.rankDocuments(corpus.documents, query));
+        if (query.length >= 2) {
+          startSemanticSearch();
+          requestSemanticResults();
+        }
+      } catch (_) {
+        if (id !== requestId) return;
+        if (searchCore) displayMatches(searchCore.rankDocuments(localDocuments, query));
+        semanticUnavailable();
       }
     }
 
     searchInput.addEventListener("input", () => {
+      searchDismissed = false;
+      results.classList.remove("is-open");
+      ++requestId; // Invalidate pending work immediately, before the debounce runs.
       window.clearTimeout(searchTimer);
-      searchTimer = window.setTimeout(runSearch, 120);
+      if (!searchInput.value.trim()) void runSearch();
+      else searchTimer = window.setTimeout(runSearch, 160);
+    });
+
+    searchWrap.addEventListener("keydown", (event) => {
+      const buttons = [...results.querySelectorAll(".results-btn")];
+      const index = buttons.indexOf(document.activeElement);
+      if (event.key === "Escape") {
+        searchDismissed = true;
+        ++requestId;
+        window.clearTimeout(searchTimer);
+        results.classList.remove("is-open");
+        searchInput.focus();
+        event.preventDefault();
+      } else if (["ArrowDown", "ArrowUp"].includes(event.key) && buttons.length && results.classList.contains("is-open")) {
+        event.preventDefault();
+        const next = event.key === "ArrowDown" ? (index + 1) % buttons.length : index <= 0 ? buttons.length - 1 : index - 1;
+        buttons[next].focus();
+      } else if (event.key === "Enter" && event.target === searchInput && currentMatches.length && results.classList.contains("is-open")) {
+        event.preventDefault();
+        buttons[0]?.click();
+      }
     });
 
     searchClear.addEventListener("click", () => {
+      searchDismissed = false;
+      window.clearTimeout(searchTimer);
       searchInput.value = "";
-      runSearch();
+      void runSearch();
       searchInput.focus();
     });
 
