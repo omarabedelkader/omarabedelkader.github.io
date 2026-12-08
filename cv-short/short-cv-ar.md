@@ -7,7 +7,7 @@ date: ""
 \cvheader{Omar AbedelKader}{}{\icon{\faBirthdayCake}~العمر \textenglish{25} سنة\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-\icon{\faSync}~آخر تحديث: \textenglish{2026-12-04}}
+\icon{\faSync}~آخر تحديث: \textenglish{2026-12-08}}
 ```
 
 ```{=latex}

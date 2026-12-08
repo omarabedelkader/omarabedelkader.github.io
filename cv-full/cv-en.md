@@ -38,16 +38,16 @@ University of Lille / University of Bordeaux\\
 
 ### Rank A
 
-- Kier, K., Giagnorio, A., Abedelkader, O., Zaitsev, O., Peharz, R., Robbes, R., Bavota, G., & Ducasse, S. (2026). Teaching LLMs a Low-Resource Language: Enhancing Code Completion in Pharo. *International Conference on Software Maintenance and Evolution (ICSME)*. [DOI](https://doi.org/10.48550/arXiv.2607.04939).
+- Kier, K., Giagnorio, A., Abedelkader, O., Zaitsev, O., Peharz, R., Robbes, R., Bavota, G., & Ducasse, S. (2026). [Teaching LLMs a Low-Resource Language: Enhancing Code Completion in Pharo]{.publication-title}. *International Conference on Software Maintenance and Evolution (ICSME)*. [DOI](https://doi.org/10.48550/arXiv.2607.04939).
 
 ### Rank C
 
-- AbedelKader, O., Ducasse, S., Zaitsev, O., Robbes, R., & Polito, G. (2025). Package-Aware Approach for Repository-Level Code Completion in Pharo. *International Workshop on Smalltalk Technologies (IWST)*. [DOI](https://doi.org/10.48550/arXiv.2601.05617).
-- Elkolei, M., AbedelKader, O., Ducasse, S., & Zaitsev (2026). Alternative UX Extensions and Their Trade-offs for Code Completion in Pharo. *International Workshop on Smalltalk Technologies (IWST)*. [DOI](https://doi.org/10.48550/arXiv.2607.24253).
+- AbedelKader, O., Ducasse, S., Zaitsev, O., Robbes, R., & Polito, G. (2025). [Package-Aware Approach for Repository-Level Code Completion in Pharo]{.publication-title}. *International Workshop on Smalltalk Technologies (IWST)*. [DOI](https://doi.org/10.48550/arXiv.2601.05617).
+- Elkolei, M., AbedelKader, O., Ducasse, S., & Zaitsev (2026). [Alternative UX Extensions and Their Trade-offs for Code Completion in Pharo]{.publication-title}. *International Workshop on Smalltalk Technologies (IWST)*. [DOI](https://doi.org/10.48550/arXiv.2607.24253).
 
 ### Q2 Journals
 
-- AbedelKader, O., Ducasse, S., Zaitsev, O., Robbes, R., & Polito, G. (2026). Evaluating Package-Level Scoping Strategies for Repository-Level Code Completion in Pharo. *Journal of Computer Languages (COLA)*. [DOI](https://doi.org/10.1016/j.cola.2026.101412).
+- AbedelKader, O., Ducasse, S., Zaitsev, O., Robbes, R., & Polito, G. (2026). [Evaluating Package-Level Scoping Strategies for Repository-Level Code Completion in Pharo]{.publication-title}. *Journal of Computer Languages (COLA)*. [DOI](https://doi.org/10.1016/j.cola.2026.101412).
 
 
 ---

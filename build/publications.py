@@ -152,7 +152,7 @@ def _format_publication(
     if year:
         segments.append(f"({year}).")
     if title:
-        segments.append(f"{title}.")
+        segments.append(f"[{title}]{{.publication-title}}.")
     if venue:
         segments.append(f"*{venue}*.")
     if doi:

@@ -856,6 +856,10 @@ a.tab:hover {
   margin-bottom: 0;
 }
 
+.publication-title {
+  color: var(--brand-2);
+}
+
 .publication-filter {
   display: flex;
   align-items: center;
