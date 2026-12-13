@@ -27,6 +27,36 @@ function Inlines(inlines)
     end
   end
   local result, run = pandoc.List(), pandoc.List()
+  -- Sentence punctuation at the edges of a Latin phrase belongs to the Arabic
+  -- sentence: inside \textenglish it would land on the wrong side ("Pharo." shown
+  -- as ".Pharo" read right to left). A bracket stays inside when it is matched there.
+  local function split_edges()
+    local text = ""
+    for _, inline in ipairs(run) do
+      if inline.t == "Str" then text = text .. inline.text end
+    end
+    local opens = select(2, text:gsub("%(", ""))
+    local closes = select(2, text:gsub("%)", ""))
+    local after = ""
+    local last = run[#run].text
+    while true do
+      local char = last:sub(-1)
+      if char:match("[%.,:;!%?]") or (char == ")" and closes > opens) then
+        if char == ")" then closes = closes - 1 end
+        after, last = char .. after, last:sub(1, -2)
+      else
+        break
+      end
+    end
+    run[#run] = pandoc.Str(last)
+    local before = ""
+    local first = run[1].text
+    while first:sub(1, 1) == "(" and opens > closes do
+      before, first, opens = before .. "(", first:sub(2), opens - 1
+    end
+    run[1] = pandoc.Str(first)
+    return before, after
+  end
   local function flush()
     if #run == 0 then return end
     local trailing = nil
@@ -35,8 +65,11 @@ function Inlines(inlines)
       run:remove(#run)
     end
     if #run > 0 then
+      local before, after = split_edges()
+      if before ~= "" then result:insert(pandoc.Str(before)) end
       local latex = pandoc.write(pandoc.Pandoc({pandoc.Plain(run)}), "latex")
       result:insert(pandoc.RawInline("latex", "\\textenglish{" .. latex .. "}"))
+      if after ~= "" then result:insert(pandoc.Str(after)) end
     end
     if trailing then result:insert(trailing) end
     run = pandoc.List()
@@ -62,7 +95,9 @@ function BulletList(list)
   local first = list.content[1] and list.content[1][1]
   if first and first.content[1] and first.content[1].t == "Span" then return nil end
   if text:match("[A-Za-z]") and not has_arabic(text) then
-    return {pandoc.RawBlock("latex", "\\begin{otherlanguage}{english}"), list,
+    -- The heading indent is on the right in RTL, so left-to-right bullets would
+    -- hang past the left margin: give this list its own left indent.
+    return {pandoc.RawBlock("latex", "\\begin{otherlanguage}{english}\\setlist[itemize,1]{leftmargin=1.3em}"), list,
       pandoc.RawBlock("latex", "\\end{otherlanguage}")}
   end
 end

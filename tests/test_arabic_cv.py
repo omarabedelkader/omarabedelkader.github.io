@@ -51,6 +51,26 @@ class ArabicCVTests(unittest.TestCase):
         self.assertEqual(latex_text("سبتمبر 2023 - 2024", lambda s: s),
                          r"سبتمبر \textenglish{2023 - 2024}")
 
+    def test_sentence_punctuation_stays_outside_latin_runs(self):
+        def convert(markdown):
+            latex = pypandoc.convert_text(markdown, "latex", format="md",
+                extra_args=[f"--lua-filter={ROOT / 'resources/cv-ar.lua'}"])
+            return re.sub(r"\s+", " ", latex).strip()
+        self.assertEqual(convert("مباشرة من بيئة Pharo."), r"مباشرة من بيئة \textenglish{Pharo}.")
+        self.assertEqual(convert("ESUG 2026: Pharo-LLM: بناء"), r"\textenglish{ESUG 2026: Pharo-LLM}: بناء")
+        self.assertIn(r"مشاريع (\textenglish{ChatPharo}", convert("مشاريع (ChatPharo و"))
+        # A bracket matched inside the Latin phrase stays with it; a rank keeps its star.
+        self.assertIn(r"\textenglish{(L1--L3)}.", convert("المتطلبات (L1--L3)."))
+        self.assertIn(r"\textenglish{1 CORE A*}", convert("1 CORE A* — ICSE"))
+
+    def test_short_cv_uses_arabic_commas_and_roles(self):
+        en = "## Services\n### 2027\n- Shadow PC Member at ICSE'27\n## Students\n### 2026\n- A, Bachelor Internship\n"
+        ar = "## الأنشطة المهنية\n### 2027\n- عضو لجنة البرنامج الموازية في ICSE'27\n## الإشراف على الطلاب\n### 2026\n- أ، تدريب بكالوريوس\n"
+        short = short_cv.shorten(ar, reference=en, language="ar")
+        self.assertIn("ICSE 2027، عضو لجنة البرنامج الموازية", short)
+        self.assertNotIn("shadow PC", short)
+        self.assertNotIn("**, ", short)
+
 
 if __name__ == "__main__":
     unittest.main()

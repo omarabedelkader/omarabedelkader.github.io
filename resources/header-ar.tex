@@ -12,7 +12,13 @@
 \newfontfamily\arabicfonttt[Script=Arabic,Extension=.ttf,UprightFont=*-Regular]{Amiri}
 \renewfontfamily\cvsubheadingfont[Script=Arabic,Extension=.ttf,
   UprightFont=*-Regular,ItalicFont=*-Italic]{Amiri}
-\linespread{0.98}
+% Amiri's tall marks (hamza, madda) overshoot a tight baseline, and TeX then adds
+% \lineskip to some lines only, which spaces list items unevenly. A slightly
+% larger baseline, plus letting a line come up to 5pt closer before \lineskip
+% applies, keeps every line on the same grid; tables and other tall boxes
+% overshoot by far more than 5pt, so they keep their normal spacing.
+\linespread{1.1}
+\setlength{\lineskiplimit}{-5pt}
 \renewcommand{\cvsectionicon}[1]{%
   \texorpdfstring{{\normalfont\small\icon{\faIcon{#1}}}\nobreak\hspace{0.5em}}{}%
 }

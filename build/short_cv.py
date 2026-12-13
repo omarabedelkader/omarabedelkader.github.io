@@ -94,6 +94,11 @@ RANK_LABELS = {
            "q3": "Revue Q3", "q4": "Revue Q4", "unranked": "Autre"},
 }
 RANK_ORDER = ("a", "b", "c", "q1", "q2", "q3", "q4", "unranked")
+# English and French keep the field's "shadow PC" jargon; Arabic uses the full CV's wording.
+SERVICE_ROLES_AR = {
+    "shadow": "عضو لجنة البرنامج الموازية", "junior": "عضو مبتدئ في لجنة البرنامج",
+    "artifact": "عضو لجنة تقييم المخرجات", "": "عضو لجنة البرنامج",
+}
 
 # Research interests added after those of the full CV, on the short CV only.
 EXTRA_INTERESTS = {
@@ -233,6 +238,11 @@ def plural(count: int, singular: str, plural_form: str) -> str:
     return f"{count} {singular if count == 1 else plural_form}"
 
 
+def comma(language: str) -> str:
+    """Arabic text takes the Arabic comma, which also reads in the right direction."""
+    return "، " if language == "ar" else ", "
+
+
 def total_hours() -> Decimal:
     return sum((Decimal(item["hours"]) for item in teaching_rows()), Decimal(0))
 
@@ -270,11 +280,12 @@ def month_span(text: str) -> str:
     return "-".join(values)
 
 
-def entry_rows(body: list[str], with_detail: bool, with_months: bool = False) -> list[str]:
+def entry_rows(body: list[str], with_detail: bool, with_months: bool = False,
+               language: str = "en") -> list[str]:
     rows = []
     for match in ENTRY_RE.finditer("\n".join(body)):
         organization = match["organization"].split(" · ")[0].strip()
-        text = f"**{match['role'].strip()}**, {organization}"
+        text = f"**{match['role'].strip()}**{comma(language)}{organization}"
         details = DETAIL_RE.findall(match["details"])
         if with_detail and details:
             text += f" — {details[0].strip()}"
@@ -297,7 +308,7 @@ def reference_rows(language: str) -> list[str]:
         return []
     rows = []
     for person in json.loads(REFERENCES.read_text(encoding="utf-8")):
-        parts = [f"**{person['name']}**, {person['position'].get(language, person['position']['en'])}"]
+        parts = [f"**{person['name']}**{comma(language)}{person['position'].get(language, person['position']['en'])}"]
         email = person.get("email", "").strip()
         if email:
             parts.append(f"[{email}](mailto:{email})")
@@ -331,8 +342,8 @@ def supervision_summary(english: dict[str, list[str]], language: str) -> str:
         "ar": [("متدرب بكالوريوس", "طلاب تدريب بكالوريوس"), ("طالب GSoC", "طلاب GSoC"), ("طالب آخر", "طلاب آخرون")],
     }[language]
     categories = ["bachelor_internship", "gsoc", "other_students"]
-    return ", ".join(plural(counts[key], *label)
-                     for key, label in zip(categories, labels) if counts[key])
+    return comma(language).join(plural(counts[key], *label)
+                                for key, label in zip(categories, labels) if counts[key])
 
 
 def service_summary(english: dict[str, list[str]], language: str) -> list[str]:
@@ -349,13 +360,15 @@ def service_summary(english: dict[str, list[str]], language: str) -> list[str]:
                 continue
             venue = re.search(r"\bat\s+([\w]+)", item)
             name = venue[1] if venue else ""
-            role = "shadow PC" if "Shadow" in item else "junior PC" if "Junior" in item else "artifact PC" if "Artifact" in item else "PC"
+            kind = "shadow" if "Shadow" in item else "junior" if "Junior" in item else "artifact" if "Artifact" in item else ""
+            role = (SERVICE_ROLES_AR[kind] if language == "ar"
+                    else f"{kind} PC" if kind else "PC")
             rank = ranks.get(name, {}).get("rank")
             label = f"CORE {rank}" if rank else {"en": "Other", "fr": "Autres", "ar": "أخرى"}[language]
-            grouped.setdefault(label, []).append(f"{name} {year}, {role}")
+            grouped.setdefault(label, []).append(f"{name} {year}{comma(language)}{role}")
     rank_order = ("CORE A*", "CORE A", "CORE B", "CORE C")
     ordered = sorted(grouped, key=lambda label: rank_order.index(label) if label in rank_order else len(rank_order))
-    parts = [f"{len(grouped[label])} {label} — {'; '.join(grouped[label])}" if language == "ar"
+    parts = [f"{len(grouped[label])} {label} — {'؛ '.join(grouped[label])}" if language == "ar"
              else f"{len(grouped[label])} {label} ({'; '.join(grouped[label])})" for label in ordered]
     if organizing:
         parts.append({"en": f"{organizing} organizing committees", "fr": f"{organizing} comités d’organisation", "ar": f"{organizing} لجان تنظيم"}[language])
@@ -470,9 +483,10 @@ def shorten(markdown: str, reference: str | None = None, *, language: str = "en"
         english[slug] = english_body
 
     blocks = [
-        ("education", entry_rows(local.get("education", []), with_detail=False)),
+        ("education", entry_rows(local.get("education", []), with_detail=False, language=language)),
         # Years, role and place only: what was done is in the full CV.
-        ("experience", entry_rows(local.get("professional-experience", []), with_detail=False, with_months=True)),
+        ("experience", entry_rows(local.get("professional-experience", []), with_detail=False, with_months=True,
+                                  language=language)),
         ("awards", award_rows(local.get("about-me", []), english.get("about-me", []))),
         ("funding", funding_rows(language)),
         ("publications", publication_summary(language)),
