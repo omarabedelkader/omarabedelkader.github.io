@@ -1,13 +1,14 @@
-name: Monthly update
+name: Update every 48 hours
 
-# Checks Google Scholar and conf.researchr.org on the last day of each month,
+# Checks Google Scholar and conf.researchr.org every 48 hours,
 # imports what is new, rebuilds the site and CVs, and pushes the result.
 # Items already recorded in resources/sync-state.json are never looked at again.
 
 on:
   schedule:
-    # Cron has no "last day of month": run on days 28-31 and let the first step decide.
-    - cron: "0 6 28-31 * *"
+    # Cron has no "every 48 hours" ("*/2" on days runs on the 31st and again on the 1st):
+    # run daily and let the first step continue on every other day only.
+    - cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       rebuild:
@@ -19,7 +20,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: monthly-update
+  group: scheduled-update
   cancel-in-progress: false
 
 env:
@@ -29,12 +30,13 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - name: Continue only on the last day of the month
+      - name: Continue only every other day (48 hours)
         id: gate
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u -d tomorrow +%d)" != "01" ]; then
+          # Days since 1970-01-01 (UTC): even days run, odd days skip.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( $(date -u +%s) / 86400 % 2 )) -ne 0 ]; then
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Not the last day of the month: nothing to do."
+            echo "Not a 48-hour run day: nothing to do."
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
@@ -99,7 +101,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           {
-            echo "Monthly update $(date -u +%Y-%m)"
+            echo "Scheduled update $(date -u +%Y-%m-%d)"
             echo
             cat "$RUNNER_TEMP/sync-report.md"
           } > "$RUNNER_TEMP/commit-message.txt"
