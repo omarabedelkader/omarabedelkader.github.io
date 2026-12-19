@@ -34,6 +34,7 @@
     "Service:2027:https://2027.msrconf.org/committee/msr-2027-junior-pc-technical-papers---junior-program-committee",
     "Service:2027:https://cafeia.org",
     "Service:2027:https://conf.researchr.org/committee/TechDebt-2027/TechDebt-2027-junior-program-committee-junior-program-committee",
+    "Service:2027:https://conf.researchr.org/committee/issta-2027/issta-2027-research-papers-program-committee",
     "Service:2027:https://conf.researchr.org/track/icse-2027/icse-2027-shadow-research-track-program-committee",
     "Service:2027:https://gdr-scilog.cnrs.fr/uncategorized/omar-abedelkader/",
     "Service:2027:https://github.com/pharo-ai",
@@ -93,6 +94,13 @@
       "first_seen": "2026-10-28",
       "status": "added-to-services",
       "text": "Junior PC Member in Junior Program Committee within the Junior Program Committee-track",
+      "year": 2027
+    },
+    "Member of Committee|https://conf.researchr.org/committee/issta-2027/issta-2027-research-papers-program-committee": {
+      "conference": "ISSTA",
+      "first_seen": "2026-12-19",
+      "status": "added-to-services",
+      "text": "Committee Member in Program Committee within the Research Papers-track",
       "year": 2027
     }
   },

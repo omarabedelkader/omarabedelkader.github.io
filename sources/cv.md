@@ -52,6 +52,7 @@ University of Lille / University of Bordeaux\\
 - Member of the Pharo-AI organization [\icon{\faGithub}](https://github.com/pharo-ai).
 
 ### 2027
+- PC Member at ISSTA'27 [\icon{\faLink}](https://conf.researchr.org/committee/issta-2027/issta-2027-research-papers-program-committee)
 - Junior PC Member at TechDebt'27 [\icon{\faLink}](https://conf.researchr.org/committee/TechDebt-2027/TechDebt-2027-junior-program-committee-junior-program-committee)
 - Junior PC Member at MSR'27 [\icon{\faLink}](https://2027.msrconf.org/committee/msr-2027-junior-pc-technical-papers---junior-program-committee)
 - PC Member in the Artifact Track at FormaliSE'27 [\icon{\faLink}](https://2027.formalise.org/committee/Formalise-2027-artifact-track-artifact-evaluation-committee-members)

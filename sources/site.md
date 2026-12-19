@@ -49,6 +49,7 @@ Interests: Artificial Intelligence · Software Engineering · LLMs · AI4SE
 - Member of the [Pharo-AI](https://github.com/pharo-ai) organization.
 
 ### 2027
+- PC Member at [ISSTA'27](https://conf.researchr.org/committee/issta-2027/issta-2027-research-papers-program-committee)
 - Junior PC Member at [TechDebt'27](https://conf.researchr.org/committee/TechDebt-2027/TechDebt-2027-junior-program-committee-junior-program-committee)
 - Junior PC Member at [MSR'27](https://2027.msrconf.org/committee/msr-2027-junior-pc-technical-papers---junior-program-committee)
 - Committee Member in the Artifact Track at [FormaliSE'27](https://2027.formalise.org/committee/Formalise-2027-artifact-track-artifact-evaluation-committee-members)

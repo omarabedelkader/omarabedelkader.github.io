@@ -1,3 +1,4 @@
+- **2027** — Service : Membre du PC à [ISSTA'27](https://conf.researchr.org/committee/issta-2027/issta-2027-research-papers-program-committee)
 - **2027** — Service : Membre du PC junior à [TechDebt'27](https://conf.researchr.org/committee/TechDebt-2027/TechDebt-2027-junior-program-committee-junior-program-committee)
 - **2027** — Service : Membre du PC junior à [MSR'27](https://2027.msrconf.org/committee/msr-2027-junior-pc-technical-papers---junior-program-committee)
 - **2027** — Service : Membre du comité d'évaluation des artefacts à [FormaliSE'27](https://2027.formalise.org/committee/Formalise-2027-artifact-track-artifact-evaluation-committee-members)

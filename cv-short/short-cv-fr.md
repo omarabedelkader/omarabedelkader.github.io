@@ -7,7 +7,7 @@ date: ""
 \cvheader{Omar AbedelKader}{}{\icon{\faBirthdayCake}~25 ans\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-\icon{\faSync}~MàJ: 2026-12-08}
+\icon{\faSync}~MàJ: 2026-12-19}
 ```
 
 ```{=latex}
@@ -52,7 +52,7 @@ Liste complète des publications: [www.omarabedelkader.com/publications.html](ht
 
 ## Activités professionnelles
 
-1 CORE A* (ICSE 2027, shadow PC) · 1 CORE A (MSR 2027, junior PC) · 1 CORE B (TechDebt 2027, junior PC) · 1 Autres (FormaliSE 2027, artifact PC) · 3 comités d’organisation.\
+1 CORE A* (ICSE 2027, shadow PC) · 2 CORE A (ISSTA 2027, PC; MSR 2027, junior PC) · 1 CORE B (TechDebt 2027, junior PC) · 1 Autres (FormaliSE 2027, artifact PC) · 3 comités d’organisation.\
 [Liste complète des activités](https://www.omarabedelkader.com/services.html).
 
 ## Encadrement

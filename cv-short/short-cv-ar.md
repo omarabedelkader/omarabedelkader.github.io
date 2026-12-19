@@ -7,7 +7,7 @@ date: ""
 \cvheader{Omar AbedelKader}{}{\icon{\faBirthdayCake}~العمر \textenglish{25} سنة\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-\icon{\faSync}~آخر تحديث: \textenglish{2026-12-12}}
+\icon{\faSync}~آخر تحديث: \textenglish{2026-12-19}}
 ```
 
 ```{=latex}
@@ -52,7 +52,7 @@ date: ""
 
 ## الأنشطة المهنية
 
-1 CORE A* — ICSE 2027، عضو لجنة البرنامج الموازية · 1 CORE A — MSR 2027، عضو مبتدئ في لجنة البرنامج · 1 CORE B — TechDebt 2027، عضو مبتدئ في لجنة البرنامج · 1 أخرى — FormaliSE 2027، عضو لجنة تقييم المخرجات · 3 لجان تنظيم.\
+1 CORE A* — ICSE 2027، عضو لجنة البرنامج الموازية · 2 CORE A — ISSTA 2027، عضو لجنة البرنامج؛ MSR 2027، عضو مبتدئ في لجنة البرنامج · 1 CORE B — TechDebt 2027، عضو مبتدئ في لجنة البرنامج · 1 أخرى — FormaliSE 2027، عضو لجنة تقييم المخرجات · 3 لجان تنظيم.\
 [قائمة الأنشطة الكاملة](https://www.omarabedelkader.com/services.html).
 
 ## الإشراف على الطلاب
