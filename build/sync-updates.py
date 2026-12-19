@@ -340,9 +340,10 @@ def service_description(item: ResearchrItem) -> str:
     role, track = split_track(item.text)
     # researchr repeats the committee name after "in": "Committee Member in Artifact Evaluation Committee Members".
     role = role.split(" in ", 1)[0]
-    if PC_RE.search(role) or PC_RE.search(track):
+    # The committee name, dropped from the role above, can be the only mention of the PC.
+    if PC_RE.search(item.text):
         if not PC_RE.search(role):
-            junior = "Junior " if "junior" in f"{role} {track}".lower() else ""
+            junior = "Junior " if "junior" in item.text.lower() else ""
             role = f"{junior}PC Member"
         return role
     if track and not track.lower().endswith("track"):

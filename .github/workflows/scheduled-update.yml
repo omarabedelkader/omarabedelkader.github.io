@@ -12,12 +12,13 @@ on:
   workflow_dispatch:
     inputs:
       rebuild:
-        description: "Rebuild the site and CVs even if nothing new was found"
+        description: "Publish the rebuilt site and CVs even if nothing new was found"
         type: boolean
         default: false
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: scheduled-update
@@ -56,18 +57,8 @@ jobs:
           python build/sync-updates.py --report "$RUNNER_TEMP/sync-report.md"
           python build/research_metrics.py
 
-      - name: See what changed
-        if: steps.gate.outputs.run == 'true'
-        id: changes
-        run: |
-          if [ -n "$(git status --porcelain -- sources resources)" ] || [ "${{ inputs.rebuild }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "build=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "build=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Install Pandoc, XeLaTeX and fonts
-        if: steps.changes.outputs.build == 'true'
+        if: steps.gate.outputs.run == 'true'
         run: |
           curl -fsSL -o "$RUNNER_TEMP/pandoc.deb" \
             "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb"
@@ -77,11 +68,16 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             texlive-xetex texlive-latex-recommended texlive-latex-extra \
             texlive-fonts-recommended texlive-fonts-extra texlive-lang-arabic \
-            lmodern ttf-mscorefonts-installer
+            lmodern fonts-texgyre fonts-hosny-amiri ttf-mscorefonts-installer
           sudo fc-cache -f
+          sudo mktexlsr
+          # Stop here, with a clear message, if a font the CVs load by file name is missing.
+          for font in texgyrepagella-{regular,bold,italic,bolditalic}.otf Amiri-{Regular,Bold,Italic,BoldItalic}.ttf; do
+            kpsewhich --format="opentype fonts" "$font" || { echo "::error::Missing font: $font"; exit 1; }
+          done
 
       - name: Rebuild the site and CVs
-        if: steps.changes.outputs.build == 'true'
+        if: steps.gate.outputs.run == 'true'
         # The check above already ran; run.sh would only repeat it.
         # The CV signing key comes from the repository secrets (see build/cv_signing.py);
         # without them the PDFs are built unsigned and do not claim to be signed.
@@ -92,7 +88,14 @@ jobs:
 
       - name: Commit and push
         if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # The PDFs and HTML differ on every build (dates, signatures): only new content counts.
+          if [ -z "$(git status --porcelain -- sources resources)" ] && [ "${{ inputs.rebuild }}" != "true" ]; then
+            echo "Nothing new: the build passed and there is nothing to publish."
+            exit 0
+          fi
           git add -A
           if git diff --cached --quiet; then
             echo "Nothing to commit."
@@ -107,3 +110,5 @@ jobs:
           } > "$RUNNER_TEMP/commit-message.txt"
           git commit -q -F "$RUNNER_TEMP/commit-message.txt"
           git push
+          # A push made with GITHUB_TOKEN does not trigger a GitHub Pages build: ask for one.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
