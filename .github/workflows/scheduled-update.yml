@@ -73,7 +73,7 @@ jobs:
           sudo mktexlsr
           # Stop here, with a clear message, if a font the CVs load by file name is missing.
           for font in texgyrepagella-{regular,bold,italic,bolditalic}.otf Amiri-{Regular,Bold,Italic,BoldItalic}.ttf; do
-            kpsewhich --format="opentype fonts" "$font" || { echo "::error::Missing font: $font"; exit 1; }
+            kpsewhich "$font" || { echo "::error::Missing font: $font"; exit 1; }
           done
 
       - name: Rebuild the site and CVs
