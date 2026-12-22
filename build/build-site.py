@@ -991,6 +991,8 @@ def convert_blog_markdown(
 
     html = pypandoc.convert_text(markdown, to="html5", format="md", extra_args=extra_args)
     html = normalize_mobile_viewport(html)
+    # Relative image paths also work when the page is opened directly from disk.
+    html = html.replace('src="/assets/', f'src="{relative_url(html_path, ASSETS_DST)}/')
     html = html.replace("</head>", f"  {head_html}\n</head>", 1)
     if header_actions:
         html = html.replace("</header>", f"{header_actions}\n</header>", 1)

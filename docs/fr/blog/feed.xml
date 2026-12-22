@@ -5,7 +5,14 @@
   <link>https://www.omarabedelkader.com/fr/blog/</link>
   <description>Billets sur l&#x27;IA, le génie logiciel, Pharo et la pratique de la recherche.</description>
   <language>fr</language>
-  <lastBuildDate>Mon, 12 Oct 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>Sommes-nous en train de réinventer les langages de programmation ?</title>
+    <link>https://www.omarabedelkader.com/fr/blog/003/</link>
+    <guid isPermaLink="true">https://www.omarabedelkader.com/fr/blog/003/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <description>Nous écrivons des instructions pour les agents IA comme si c&#x27;étaient des programmes. Les agents les exécutent-ils ainsi ?</description>
+  </item>
   <item>
     <title>Qui dirige votre modèle ? Indépendance et rôle de pharo-infer</title>
     <link>https://www.omarabedelkader.com/fr/blog/002/</link>

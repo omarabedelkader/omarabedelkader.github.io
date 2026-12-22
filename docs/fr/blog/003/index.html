@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="keywords" content="Omar AbedelKader,Omar Abdelkader,Omar
+Abedelkader,AI engineer,machine learning,software
+engineering,Pharo,blog" />
+  <meta name="description" content="Nous écrivons des instructions pour les agents IA comme si c'étaient des programmes. Les agents les exécutent-ils ainsi ?" />
+  <title>Sommes-nous en train de réinventer les langages de
+programmation ? | Omar AbedelKader</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../../style.css" />
+  <link rel="canonical" href="https://www.omarabedelkader.com/fr/blog/003/" />
+  <link rel="icon" href="../../../favicon.ico" />
+  <link rel="alternate" hreflang="en" href="https://www.omarabedelkader.com/blog/003/" />
+  <link rel="alternate" hreflang="fr" href="https://www.omarabedelkader.com/fr/blog/003/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.omarabedelkader.com/blog/003/" />
+  <link rel="alternate" type="application/rss+xml" title="Omar AbedelKader — Blog" href="https://www.omarabedelkader.com/fr/blog/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Sommes-nous en train de réinventer les langages de programmation ?" />
+  <meta property="og:description" content="Nous écrivons des instructions pour les agents IA comme si c&#x27;étaient des programmes. Les agents les exécutent-ils ainsi ?" />
+  <meta property="og:url" content="https://www.omarabedelkader.com/fr/blog/003/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sommes-nous en train de réinventer les langages de programmation ?" />
+  <meta name="twitter:description" content="Nous écrivons des instructions pour les agents IA comme si c&#x27;étaient des programmes. Les agents les exécutent-ils ainsi ?" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:tag" content="LLM" />
+  <meta property="article:tag" content="Agents" />
+  <meta property="article:tag" content="Programming Languages" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sommes-nous en train de réinventer les langages de programmation ?","description":"Nous écrivons des instructions pour les agents IA comme si c'étaient des programmes. Les agents les exécutent-ils ainsi ?","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Person","name":"Omar AbedelKader","url":"https://www.omarabedelkader.com/"},"mainEntityOfPage":"https://www.omarabedelkader.com/fr/blog/003/","inLanguage":"fr","keywords":["LLM","Agents","Programming Languages"]}</script>
+</head>
+<body><main class='cv blog-page' id='blog-post'>
+<p class="blog-back"><a href="../">← Tous les billets</a></p>
+<header id="title-block-header">
+<h1 class="title">Sommes-nous en train de réinventer les langages de
+programmation ?</h1>
+<nav class="blog-header-actions" aria-label="Langue"><a class="topbar-btn blog-language-switch" href="../../../blog/003/" aria-label="Voir en anglais" title="Voir en anglais">🇬🇧</a></nav>
+</header>
+<div class="blog-post-meta"><time datetime="2026-12-22">22 décembre 2026</time><span class="blog-tags"><span class="blog-tag">LLM</span><span class="blog-tag">Agents</span><span class="blog-tag">Programming Languages</span></span></div>
+<p>Ouvrez un fichier qui explique à un agent IA comment travailler,
+comme <code>AGENTS.md</code>, <code>CLAUDE.md</code> ou
+<code>SKILL.md</code>. Au premier regard, on dirait de la documentation.
+Puis on lit une ligne comme celle-ci :</p>
+<blockquote>
+<p>Si les tests échouent, arrête-toi et demande à l’utilisateur.</p>
+</blockquote>
+<p>C’est un <code>if</code>. Personne ne l’appelle ainsi, et il n’y a
+pas de compilateur derrière, mais la personne qui a écrit cette ligne
+était en train de programmer. Plus je regarde ces fichiers, plus je
+pense que <strong>nous construisons à nouveau des langages de
+programmation, avec tout ce qui va avec, sans vraiment le
+dire</strong>.</p>
+<h2 id="les-mêmes-idées-reviennent">Les mêmes idées reviennent</h2>
+<p>Dès qu’on commence à chercher, on les trouve partout. Un skill écrit
+une fois et utilisé dans plusieurs projets joue le rôle d’une fonction.
+« Lis d’abord cet autre fichier » est un import. « Le rapport doit avoir
+un titre et un résumé » est un contrat. « Si tu es bloqué, demande » est
+une exception, avec son traitement.</p>
+<figure>
+<img src="../../../assets/blog/003/constructs-fr.svg"
+alt="La même tâche sous forme de programme et de skill. Les couleurs relient les parties qui jouent le même rôle. Les deux fichiers sont des exemples écrits pour ce billet." />
+<figcaption aria-hidden="true">La même tâche sous forme de programme et
+de skill. Les couleurs relient les parties qui jouent le même rôle. Les
+deux fichiers sont des exemples écrits pour ce billet.</figcaption>
+</figure>
+<p>Tout cela va vite. Anthropic a présenté le format des skills en
+octobre 2025. Neuf mois plus tard, les auteurs du jeu de données <a
+href="https://arxiv.org/abs/2608.10906">GitSkills</a> ont compté presque
+3,8 millions de fichiers <code>SKILL.md</code> sur GitHub, dans plus de
+282 000 dépôts publics. Ils notent aussi que les skills n’ont ni
+registre central ni gestionnaire de paquets : les développeurs copient
+donc des dossiers d’un dépôt à l’autre. Les programmeurs ont déjà connu
+cela.</p>
+<p>Je ne suis pas le premier à voir ce lien. Les auteurs de <a
+href="https://arxiv.org/abs/2604.03088">SkVM</a> traitent les skills
+comme du code et les modèles de langage comme des processeurs, et ils
+construisent pour eux un compilateur et un environnement
+d’exécution.</p>
+<h2 id="il-manque-une-chose">Il manque une chose</h2>
+<p>Dans un langage de programmation, <code>if</code> a un sens. Je peux
+écrire une mauvaise condition, et cela m’arrive souvent, mais je ne me
+demande jamais si le langage va la respecter.</p>
+<p>Je travaille avec Pharo, où <code>if</code> n’est même pas un
+mot-clé. C’est un message, <code>ifTrue:</code>, que l’on envoie à un
+booléen. On peut ouvrir la méthode et lire ce qu’elle fait. Le sens de
+la condition est là, dans le système, sous nos yeux.</p>
+<p>Prenons maintenant la même condition dans un fichier d’instructions.
+L’agent la lit, avec tout le reste de son contexte, puis il décide quoi
+faire. Il peut s’arrêter et demander. Il peut aussi modifier le test
+jusqu’à ce qu’il passe, ou oublier la règle après une longue
+session.</p>
+<figure>
+<img src="../../../assets/blog/003/if-fr.svg"
+alt="La même condition dans deux mondes. Les trois issues pour l’agent sont des exemples, pas des mesures." />
+<figcaption aria-hidden="true">La même condition dans deux mondes. Les
+trois issues pour l’agent sont des exemples, pas des
+mesures.</figcaption>
+</figure>
+<p>Nous avons donc les mots d’un langage de programmation sans ses
+garanties. Nous écrivons <code>if</code>, <code>import</code> et
+<code>except</code> en langue naturelle, et nous leur faisons confiance
+parce qu’ils ressemblent à des choses qui ont toujours marché.</p>
+<h2 id="les-agents-respectent-ils-ce-que-nous-écrivons">Les agents
+respectent-ils ce que nous écrivons ?</h2>
+<p>C’est la question qui m’intéresse. Nous savons déjà que le problème
+est réel : les auteurs de <a
+href="https://arxiv.org/abs/2603.00822">ContextCov</a> ont transformé
+les règles de ces fichiers en vérifications exécutables. Dans leurs
+expériences, les agents qui avaient seulement les règles dans leur
+prompt en respectaient 67 %. Avec les vérifications, ils atteignaient 88
+%.</p>
+<p>Ce que je voudrais savoir est plus précis. <strong>À quelles
+constructions pouvons-nous faire confiance, et lesquelles donnent
+seulement l’impression de marcher ?</strong> Peut-être qu’une condition
+simple est presque toujours respectée, et qu’une condition dans une
+autre ne l’est pas. Peut-être que « lis d’abord ce fichier » marche
+bien, et que « ne fais jamais cela » se perd après une heure de travail.
+Je n’ai pas encore la réponse, et je préfère le dire.</p>
+<p>La réponse serait utile à tous ceux qui écrivent ces fichiers. Si une
+construction est fiable, on peut la garder en langue naturelle. Sinon,
+elle ne doit pas rester une phrase. Elle doit devenir un test, une
+permission ou un hook, quelque chose que l’agent ne peut pas
+ignorer.</p>
+<h2 id="ce-que-le-passé-peut-nous-apprendre">Ce que le passé peut nous
+apprendre</h2>
+<p>Il serait facile de conclure qu’il suffit de refaire ce que les
+langages de programmation ont fait. Je n’en suis pas sûr. Un agent peut
+comprendre une instruction vague, et c’est justement pour cela que nous
+l’aimons. Si nos instructions deviennent aussi strictes que du code,
+nous risquons de perdre ce qui les rendait utiles.</p>
+<p>Mais nous ne devrions pas non plus repartir de zéro. Notre domaine a
+passé des décennies à apprendre à nommer les choses, à les réutiliser, à
+les combiner et à gérer les échecs. Ces questions sont de retour, dans
+des fichiers que beaucoup voient encore comme de simples notes.</p>
+<p>La prochaine fois que vous écrirez « si les tests échouent,
+arrête-toi », posez-vous une question : <strong>qui s’assure que cela
+arrive ?</strong> Si la réponse est « personne », vous avez écrit un
+vœu. Il se réalisera peut-être la plupart du temps, mais je
+n’appellerais pas encore cela un programme.</p>
+
+</main><footer class='site-footer'>Si vous pensez qu'il y a un problème avec ce billet, veuillez <a href="https://github.com/omarabedelkader/omarabedelkader.github.io/issues/new?title=Probl%C3%A8me+avec+le+billet+%3A+Sommes-nous+en+train+de+r%C3%A9inventer+les+langages+de+programmation+%3F&amp;body=J%27ai+trouv%C3%A9+un+probl%C3%A8me+sur+ce+billet+%3A%0A%0Ahttps%3A%2F%2Fwww.omarabedelkader.com%2Ffr%2Fblog%2F003%2F%0A%0AProbl%C3%A8me+%3A%0A">ouvrir une issue</a>.<br>Dernière MàJ: December 2026<br>Copyright © 2024 Omar AbedelKader</footer></body>
+</html>

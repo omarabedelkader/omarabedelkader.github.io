@@ -1956,6 +1956,21 @@ mark.search-hit {
   color: var(--text);
 }
 
+.blog-page figure {
+  margin: 24px 0;
+}
+
+.blog-page figure img {
+  display: block;
+  width: 100%;
+}
+
+.blog-page figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
 .blog-page table {
   display: block;
   width: 100%;

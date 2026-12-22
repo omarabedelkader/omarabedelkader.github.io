@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="keywords" content="Omar AbedelKader,Omar Abdelkader,Omar
+Abedelkader,AI engineer,machine learning,software
+engineering,Pharo,blog" />
+  <meta name="description" content="We write instructions for AI agents as if they were programs. Do the agents run them that way?" />
+  <title>Are We Reinventing Programming Languages? | Omar
+AbedelKader</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="canonical" href="https://www.omarabedelkader.com/blog/003/" />
+  <link rel="icon" href="../../favicon.ico" />
+  <link rel="alternate" hreflang="en" href="https://www.omarabedelkader.com/blog/003/" />
+  <link rel="alternate" hreflang="fr" href="https://www.omarabedelkader.com/fr/blog/003/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.omarabedelkader.com/blog/003/" />
+  <link rel="alternate" type="application/rss+xml" title="Omar AbedelKader — Blog" href="https://www.omarabedelkader.com/blog/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Are We Reinventing Programming Languages?" />
+  <meta property="og:description" content="We write instructions for AI agents as if they were programs. Do the agents run them that way?" />
+  <meta property="og:url" content="https://www.omarabedelkader.com/blog/003/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Are We Reinventing Programming Languages?" />
+  <meta name="twitter:description" content="We write instructions for AI agents as if they were programs. Do the agents run them that way?" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:tag" content="LLM" />
+  <meta property="article:tag" content="Agents" />
+  <meta property="article:tag" content="Programming Languages" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Are We Reinventing Programming Languages?","description":"We write instructions for AI agents as if they were programs. Do the agents run them that way?","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Person","name":"Omar AbedelKader","url":"https://www.omarabedelkader.com/"},"mainEntityOfPage":"https://www.omarabedelkader.com/blog/003/","inLanguage":"en","keywords":["LLM","Agents","Programming Languages"]}</script>
+</head>
+<body><main class='cv blog-page' id='blog-post'>
+<p class="blog-back"><a href="../">← All posts</a></p>
+<header id="title-block-header">
+<h1 class="title">Are We Reinventing Programming Languages?</h1>
+<nav class="blog-header-actions" aria-label="Language"><a class="topbar-btn blog-language-switch" href="../../fr/blog/003/" aria-label="Voir en français" title="Voir en français">🇫🇷</a></nav>
+</header>
+<div class="blog-post-meta"><time datetime="2026-12-22">December 22, 2026</time><span class="blog-tags"><span class="blog-tag">LLM</span><span class="blog-tag">Agents</span><span class="blog-tag">Programming Languages</span></span></div>
+<p>Open a file that tells an AI agent how to work, such as
+<code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>SKILL.md</code>.
+At first it looks like documentation. Then you read a line like this
+one:</p>
+<blockquote>
+<p>If the tests fail, stop and ask the user.</p>
+</blockquote>
+<p>This is an <code>if</code>. Nobody calls it that, and there is no
+compiler behind it, but whoever wrote this line was programming. The
+more I look at these files, the more I think that <strong>we are
+building programming languages again, with everything that comes with
+them, and without really saying so</strong>.</p>
+<h2 id="the-same-ideas-are-coming-back">The same ideas are coming
+back</h2>
+<p>Once you start looking, you find them everywhere. A skill that you
+write once and use in many projects plays the role of a function. “First
+read this other file” is an import. “The report must have a title and a
+summary” is a contract. “If you are blocked, ask” is an exception with
+its handler.</p>
+<figure>
+<img src="../../assets/blog/003/constructs-en.svg"
+alt="The same task as a program and as a skill. The colours link the parts that play the same role. Both files are examples I wrote for this post." />
+<figcaption aria-hidden="true">The same task as a program and as a
+skill. The colours link the parts that play the same role. Both files
+are examples I wrote for this post.</figcaption>
+</figure>
+<p>This is happening fast. Anthropic introduced the skill format in
+October 2025. Nine months later, the authors of the <a
+href="https://arxiv.org/abs/2608.10906">GitSkills</a> dataset counted
+almost 3.8 million <code>SKILL.md</code> files on GitHub, in more than
+282,000 public repositories. They also note that skills have no central
+registry or package manager, so developers copy folders from one
+repository to another. Programmers have been there before.</p>
+<p>I am not the first to see the link. The authors of <a
+href="https://arxiv.org/abs/2604.03088">SkVM</a> treat skills as code
+and language models as processors, and they build a compiler and a
+runtime for them.</p>
+<h2 id="one-thing-is-missing">One thing is missing</h2>
+<p>In a programming language, <code>if</code> has a meaning. I can write
+a wrong condition, and I often do, but I never wonder whether the
+language will respect it.</p>
+<p>I work with Pharo, where <code>if</code> is not even a keyword. It is
+a message, <code>ifTrue:</code>, that we send to a boolean. You can open
+the method and read what it does. The meaning of the condition is there,
+in the system, in front of you.</p>
+<p>Now take the same condition in an instruction file. The agent reads
+it, together with everything else in its context, and then it decides
+what to do. It may stop and ask. It may also change the test until it
+passes, or forget the rule after a long session.</p>
+<figure>
+<img src="../../assets/blog/003/if-en.svg"
+alt="The same condition in two worlds. The three outcomes for the agent are examples, not measurements." />
+<figcaption aria-hidden="true">The same condition in two worlds. The
+three outcomes for the agent are examples, not
+measurements.</figcaption>
+</figure>
+<p>So we have the words of a programming language without its
+guarantees. We write <code>if</code>, <code>import</code> and
+<code>except</code> in English, and we trust them because they look like
+things that have always worked.</p>
+<h2 id="do-agents-respect-what-we-write">Do agents respect what we
+write?</h2>
+<p>This is the question that interests me. We already know that it is a
+real problem: the authors of <a
+href="https://arxiv.org/abs/2603.00822">ContextCov</a> turned the rules
+of these files into checks that run. In their experiments, agents that
+only had the rules in their prompt respected 67% of them. With the
+checks, they reached 88%.</p>
+<p>What I would like to know is more precise. <strong>Which constructs
+can we trust, and which ones only look like they work?</strong> Maybe a
+simple condition is almost always respected, and a condition inside
+another one is not. Maybe “read this file first” works well, and “never
+do this” gets lost after an hour of work. I do not have the answer yet,
+and I prefer to say so.</p>
+<p>The answer would be useful to anyone who writes these files. If a
+construct is reliable, we can keep it in English. If it is not, it
+should not stay a sentence. It should become a test, a permission or a
+hook, something that the agent cannot ignore.</p>
+<h2 id="what-the-past-can-teach-us">What the past can teach us</h2>
+<p>It would be easy to conclude that we only need to repeat what
+programming languages did. I am not sure. An agent can understand a
+vague instruction, and this is exactly why we like it. If we make our
+instructions as strict as code, we may lose what made them useful.</p>
+<p>But we should not start from zero either. Our field spent decades
+learning how to name things, reuse them, combine them and handle
+failure. These questions are back, in files that many people still see
+as simple notes.</p>
+<p>The next time you write “if the tests fail, stop”, ask yourself one
+question: <strong>who makes sure that it happens?</strong> If the answer
+is “nobody”, you have written a wish. It may come true most of the time,
+but I would not call it a program yet.</p>
+
+</main><footer class='site-footer'>If you think there is a problem with this post, please <a href="https://github.com/omarabedelkader/omarabedelkader.github.io/issues/new?title=Problem+with+blog+post%3A+Are+We+Reinventing+Programming+Languages%3F&amp;body=I+found+a+problem+on+this+blog+post%3A%0A%0Ahttps%3A%2F%2Fwww.omarabedelkader.com%2Fblog%2F003%2F%0A%0AProblem%3A%0A">create an issue</a>.<br>Last updated: December 2026<br>Copyright © 2024 Omar AbedelKader</footer></body>
+</html>
