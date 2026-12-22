@@ -381,7 +381,7 @@ def research_metrics(language: str) -> str:
         return ""
     metrics = json.loads(METRICS.read_text(encoding="utf-8"))
     labels = {"en": ("citations", "checked"), "fr": ("citations", "vérifié le"), "ar": ("استشهادات", "تم التحقق في")}[language]
-    return (f"[Google Scholar]({metrics['source']}): **h-index {metrics['h_index']}** · "
+    return (f"[{metrics.get('source_name', 'Google Scholar')}]({metrics['source']}): **h-index {metrics['h_index']}** · "
             f"{metrics['citations']} {labels[0]} · i10-index {metrics['i10_index']} "
             f"· {labels[1]} {metrics['checked_on']}.")
 

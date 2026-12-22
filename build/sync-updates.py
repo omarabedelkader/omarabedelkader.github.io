@@ -1,7 +1,7 @@
 """Pull new items from Google Scholar and conf.researchr.org into the sources.
 
-Run by the monthly CI workflow (`.github/workflows/monthly-update.yml`); it is
-deliberately not part of `run.sh`.
+Run by the CI workflow (`.github/workflows/scheduled-update.yml`) and by
+`run.sh`, unless SKIP_SYNC=1.
 
 What it does:
 - conf.researchr.org profile: a new committee role becomes a bullet in the
@@ -10,6 +10,9 @@ What it does:
   are read from the paper's details page).
 - Google Scholar profile: a new paper becomes an entry in
   `resources/publications.bib`.
+- OpenAlex and HAL: read only when Google Scholar refuses the request, which it
+  often does from CI. A new paper is imported in the same way (see
+  `open_sources.py`).
 
 The news lines and the French files are not written here: `run.sh` derives
 them from the sources afterwards.
@@ -33,6 +36,7 @@ import unicodedata
 
 import requests
 
+from open_sources import OpenPaper, OpenSourceUnavailable, hal_papers, openalex_papers
 from publications import _parse_bib_entries
 from sync_state import load_state, save_state
 
@@ -90,6 +94,7 @@ class Report:
     added: list[str] = field(default_factory=list)
     pending: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    checked: list[str] = field(default_factory=list)
     recorded: int = 0
 
     def markdown(self) -> str:
@@ -98,7 +103,9 @@ class Report:
             lines.append("Added:")
             lines.extend(f"- {item}" for item in self.added)
         else:
-            lines.append("Nothing to change: no new paper or role on Google Scholar or conf.researchr.org.")
+            lines.append("Nothing to change: no new paper or role found.")
+        lines.append("")
+        lines.append(f"Checked: {', '.join(self.checked) or 'nothing, no source could be read'}.")
         if self.pending:
             lines.append("")
             lines.append("Needs a manual entry (not enough data to import):")
@@ -549,6 +556,57 @@ def sync_scholar(state: dict, texts: dict[Path, str], report: Report) -> None:
 
 
 # ======================================================
+# OpenAlex and HAL, when Google Scholar cannot be read
+# ======================================================
+
+def open_bib_entry(paper: OpenPaper, name: str, existing_keys: set[str]) -> tuple[str, str]:
+    key = new_bib_key(list(paper.authors), paper.year, paper.title, existing_keys)
+    venue_field = {"article": "journal", "inproceedings": "booktitle"}.get(paper.entry_type, "howpublished")
+    fields = {
+        "author": " and ".join(bib_author(author) for author in paper.authors),
+        "title": paper.title,
+        venue_field: paper.venue,
+        "year": paper.year,
+        "doi": paper.doi,
+        "url": "" if paper.doi else paper.url,
+        "source": paper.source,
+    }
+    return key, render_bib_entry(paper.entry_type, key, fields, origin=f"{name} ({paper.source_id})")
+
+
+def import_open_papers(name: str, papers: list[OpenPaper], state: dict, texts: dict[Path, str], report: Report) -> None:
+    seen: dict = state.setdefault(name.lower(), {})
+    today = date.today().isoformat()
+    for paper in papers:
+        if paper.source_id in seen:
+            continue
+        entries = _parse_bib_entries(texts[BIB_FILE])
+        match = next((entry for entry in entries if same_title(entry["title"], paper.title)), None)
+        if match:
+            seen[paper.source_id] = {"first_seen": today, "title": paper.title, "status": "already-in-bib", "bibkey": match["key"]}
+            report.recorded += 1
+            continue
+        if not paper.year:
+            report.pending.append(f"{name}: {paper.title} (no year)")
+            continue
+        key, entry = open_bib_entry(paper, name, {item["key"] for item in entries})
+        texts[BIB_FILE] = append_bib_entry(texts[BIB_FILE], entry)
+        seen[paper.source_id] = {"first_seen": today, "title": paper.title, "status": "added-to-bib", "bibkey": key}
+        report.added.append(f"Publication `{key}` from {name}: {paper.title} ({paper.venue or 'no venue'})")
+
+
+def sync_open_sources(state: dict, texts: dict[Path, str], report: Report) -> None:
+    for name, read in (("OpenAlex", openalex_papers), ("HAL", hal_papers)):
+        try:
+            papers = read()
+        except OpenSourceUnavailable as exc:
+            report.warnings.append(f"{name} was not checked this time: {exc}")
+            continue
+        import_open_papers(name, papers, state, texts, report)
+        report.checked.append(name)
+
+
+# ======================================================
 # Entry point
 # ======================================================
 
@@ -558,6 +616,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--report", type=Path, default=None, help="Also write the Markdown report to this file.")
     parser.add_argument("--skip-scholar", action="store_true")
     parser.add_argument("--skip-researchr", action="store_true")
+    parser.add_argument("--open-sources", action="store_true", help="Read OpenAlex and HAL even if Google Scholar answers.")
     return parser.parse_args()
 
 
@@ -575,11 +634,17 @@ def main() -> int:
     if not args.skip_scholar:
         sources.append(("Google Scholar", sync_scholar))
 
+    scholar_failed = False
     for name, sync in sources:
         try:
             sync(state, texts, report)
+            report.checked.append(name)
         except SourceUnavailable as exc:
             report.warnings.append(f"{name} was not checked this time: {exc}")
+            scholar_failed = scholar_failed or sync is sync_scholar
+
+    if scholar_failed or args.open_sources:
+        sync_open_sources(state, texts, report)
 
     summary = report.markdown()
     print(summary, end="")
@@ -591,7 +656,7 @@ def main() -> int:
     step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if step_summary:
         with open(step_summary, "a", encoding="utf-8") as handle:
-            handle.write("## Monthly sync\n\n" + summary)
+            handle.write("## Publication and service sync\n\n" + summary)
 
     if args.dry_run:
         print("Dry run: nothing was written.")

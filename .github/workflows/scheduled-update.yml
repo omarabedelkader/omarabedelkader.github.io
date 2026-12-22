@@ -1,14 +1,13 @@
-name: Update every 48 hours
+name: Update every 12 hours
 
-# Checks Google Scholar and conf.researchr.org every 48 hours,
+# Checks Google Scholar (or OpenAlex and HAL when it refuses) and conf.researchr.org every 12 hours,
 # imports what is new, rebuilds the site and CVs, and pushes the result.
 # Items already recorded in resources/sync-state.json are never looked at again.
 
 on:
   schedule:
-    # Cron has no "every 48 hours" ("*/2" on days runs on the 31st and again on the 1st):
-    # run daily and let the first step continue on every other day only.
-    - cron: "0 6 * * *"
+    # 06:17 and 18:17 UTC. GitHub delays or drops scheduled runs most often at the start of an hour.
+    - cron: "17 6,18 * * *"
   workflow_dispatch:
     inputs:
       rebuild:
@@ -31,34 +30,22 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - name: Continue only every other day (48 hours)
-        id: gate
-        run: |
-          # Days since 1970-01-01 (UTC): even days run, odd days skip.
-          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( $(date -u +%s) / 86400 % 2 )) -ne 0 ]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Not a 48-hour run day: nothing to do."
-          else
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/checkout@v4
-        if: steps.gate.outputs.run == 'true'
 
       - uses: actions/setup-python@v5
-        if: steps.gate.outputs.run == 'true'
         with:
           python-version: "3.13"
 
       - name: Check Google Scholar and conf.researchr.org
-        if: steps.gate.outputs.run == 'true'
+        # Optional: a free personal OpenAlex key. Empty when the secret does not exist.
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
           python -m pip install -q -r requirements.txt
           python build/sync-updates.py --report "$RUNNER_TEMP/sync-report.md"
           python build/research_metrics.py
 
       - name: Install Pandoc, XeLaTeX and fonts
-        if: steps.gate.outputs.run == 'true'
         run: |
           curl -fsSL -o "$RUNNER_TEMP/pandoc.deb" \
             "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb"
@@ -77,7 +64,6 @@ jobs:
           done
 
       - name: Rebuild the site and CVs
-        if: steps.gate.outputs.run == 'true'
         # The check above already ran; run.sh would only repeat it.
         # The CV signing key comes from the repository secrets (see build/cv_signing.py);
         # without them the PDFs are built unsigned and do not claim to be signed.
@@ -87,7 +73,6 @@ jobs:
         run: SKIP_SYNC=1 VERBOSE=1 bash run.sh
 
       - name: Commit and push
-        if: steps.gate.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
