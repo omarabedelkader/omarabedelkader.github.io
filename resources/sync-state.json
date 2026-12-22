@@ -1,4 +1,18 @@
 {
+  "hal": {
+    "hal-05669775": {
+      "bibkey": "icsme26",
+      "first_seen": "2026-12-22",
+      "status": "already-in-bib",
+      "title": "Teaching LLMs a Low-Resource Language: Enhancing Code Completion in Pharo"
+    },
+    "hal-05706661": {
+      "bibkey": "cola",
+      "first_seen": "2026-12-22",
+      "status": "already-in-bib",
+      "title": "Evaluating Package-Level Scoping Strategies for Repository-Level Code Completion in Pharo"
+    }
+  },
   "news": [
     "Public talk:2025:gtglchatpharotalkinglivetollmsfrompharolillefrance",
     "Public talk:2025:https://archive.esug.org/ESUG2025/day4/407-abed-chatpharo.pdf",
@@ -50,6 +64,38 @@
     "publication:iwst1",
     "publication:iwst2"
   ],
+  "openalex": {
+    "W7123279660": {
+      "bibkey": "iwst1",
+      "first_seen": "2026-12-22",
+      "status": "already-in-bib",
+      "title": "Package-Aware Approach for Repository-Level Code Completion in Pharo"
+    },
+    "W7167633333": {
+      "bibkey": "icsme26",
+      "first_seen": "2026-12-22",
+      "status": "already-in-bib",
+      "title": "Teaching LLMs a Low-Resource Language: Enhancing Code Completion in Pharo"
+    },
+    "W7172501154": {
+      "bibkey": "cola",
+      "first_seen": "2026-12-22",
+      "status": "already-in-bib",
+      "title": "Evaluating package-level scoping strategies for repository-level code completion in Pharo"
+    },
+    "W7214624403": {
+      "bibkey": "iwst2",
+      "first_seen": "2026-12-22",
+      "status": "already-in-bib",
+      "title": "Alternative UX Extensions and Their Trade-offs for Code Completion in Pharo"
+    },
+    "W7239525450": {
+      "bibkey": "iwst1",
+      "first_seen": "2026-12-22",
+      "status": "already-in-bib",
+      "title": "Package-Aware Approach for Repository-Level Code Completion in Pharo"
+    }
+  },
   "researchr": {
     "Contributed Item|https://arxiv.org/abs/2601.05617": {
       "bibkey": "iwst1",
