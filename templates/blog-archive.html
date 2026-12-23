@@ -1,0 +1,107 @@
+<script>
+(() => {
+  const archive = document.querySelector("[data-blog-archive]");
+  if (!archive) return;
+
+  const page = archive.closest(".blog-index");
+  const yearSelect = page.querySelector("[data-blog-year-filter]");
+  const tagSelect = page.querySelector("[data-blog-tag-filter]");
+  const viewButtons = Array.from(page.querySelectorAll("[data-blog-view]"));
+  const search = page.querySelector("[data-blog-search]");
+  const sections = Array.from(archive.querySelectorAll("[data-blog-year-section]"));
+  const cards = Array.from(archive.querySelectorAll("[data-blog-card]"));
+  const count = archive.querySelector("[data-blog-count]");
+  const empty = archive.querySelector("[data-blog-empty]");
+  const singular = archive.dataset.singular || "post";
+  const plural = archive.dataset.plural || "posts";
+  const resultLabel = archive.dataset.resultLabel || "Showing";
+  const yearLabel = archive.dataset.yearLabel || "Year";
+  const tagLabel = archive.dataset.tagLabel || "Topic";
+  const noMatches = archive.dataset.noMatches || "No matching posts.";
+
+  const state = {
+    year: "all",
+    tag: "all",
+    query: "",
+    view: "grid"
+  };
+
+  const countLabel = (value) => `${value} ${value === 1 ? singular : plural}`;
+  const setPressed = (buttons, key, value) => {
+    buttons.forEach((button) => {
+      const active = button.dataset[key] === value;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  };
+
+  const apply = () => {
+    let visibleCount = 0;
+    const query = state.query.trim().toLowerCase();
+
+    cards.forEach((card) => {
+      const yearMatches = state.year === "all" || card.dataset.year === state.year;
+      const tagMatches = state.tag === "all" || (card.dataset.tags || "").split(" ").includes(state.tag);
+      const queryMatches = !query || (card.dataset.search || "").includes(query);
+      const visible = yearMatches && tagMatches && queryMatches;
+      card.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    sections.forEach((section) => {
+      section.hidden = !section.querySelector("[data-blog-card]:not([hidden])");
+    });
+
+    setPressed(viewButtons, "blogView", state.view);
+    archive.classList.toggle("is-list", state.view === "list");
+    archive.classList.toggle("is-grid", state.view !== "list");
+
+    if (count) {
+      const filters = [];
+      if (state.year !== "all") filters.push(`${yearLabel} ${state.year}`);
+      if (state.tag !== "all") {
+        const tagOption = tagSelect && tagSelect.selectedOptions[0];
+        filters.push(`${tagLabel} ${(tagOption && tagOption.dataset.label) || state.tag}`);
+      }
+      count.textContent = filters.length
+        ? `${resultLabel} ${countLabel(visibleCount)} · ${filters.join(" · ")}`
+        : `${resultLabel} ${countLabel(visibleCount)}`;
+    }
+
+    if (empty) {
+      empty.hidden = visibleCount !== 0;
+      empty.textContent = noMatches;
+    }
+  };
+
+  if (yearSelect) {
+    yearSelect.addEventListener("change", () => {
+      state.year = yearSelect.value;
+      apply();
+    });
+  }
+
+  if (tagSelect) {
+    tagSelect.addEventListener("change", () => {
+      state.tag = tagSelect.value;
+      apply();
+    });
+  }
+
+  viewButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.view = button.dataset.blogView || "grid";
+      apply();
+    });
+  });
+
+  if (search) {
+    search.addEventListener("input", () => {
+      state.query = search.value || "";
+      apply();
+    });
+  }
+
+  apply();
+})();
+</script>

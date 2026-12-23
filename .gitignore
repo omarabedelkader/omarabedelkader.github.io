@@ -338,3 +338,6 @@ TSWLatexianTemp*
 # generated if using elsarticle.cls
 *.spl
 
+
+# Node
+node_modules/
