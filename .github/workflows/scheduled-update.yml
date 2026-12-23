@@ -32,18 +32,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.13"
+          node-version: "24"
+          cache: npm
 
       - name: Check Google Scholar and conf.researchr.org
         # Optional: a free personal OpenAlex key. Empty when the secret does not exist.
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
-          python -m pip install -q -r requirements.txt
-          python build/sync-updates.py --report "$RUNNER_TEMP/sync-report.md"
-          python build/research_metrics.py
+          npm ci
+          node build/sync-updates.mjs --report "$RUNNER_TEMP/sync-report.md"
+          node build/research-metrics.mjs
 
       - name: Install Pandoc, XeLaTeX and fonts
         run: |
@@ -64,13 +65,13 @@ jobs:
           done
 
       - name: Rebuild the site and CVs
-        # The check above already ran; run.sh would only repeat it.
-        # The CV signing key comes from the repository secrets (see build/cv_signing.py);
+        # The check above already ran; the pipeline would only repeat it.
+        # The CV signing key comes from the repository secrets (see build/cv-signing.mjs);
         # without them the PDFs are built unsigned and do not claim to be signed.
         env:
           CV_SIGNING_KEY: ${{ secrets.CV_SIGNING_KEY }}
           CV_SIGNING_CERT: ${{ secrets.CV_SIGNING_CERT }}
-        run: SKIP_SYNC=1 VERBOSE=1 bash run.sh
+        run: SKIP_SYNC=1 VERBOSE=1 npm run build
 
       - name: Commit and push
         env:

@@ -11,54 +11,13 @@ Icon?
 .fseventsd
 
 # ======================================================
-# Python: bytecode / caches
+# Node
 # ======================================================
-__pycache__/
-*.py[cod]
-*$py.class
+node_modules/
 
-# C extensions
-*.so
-
-# ======================================================
-# Python: packaging / build
-# ======================================================
-dist/
-*.egg-info/
-.eggs/
-pip-wheel-metadata/
-wheels/
-sdist/
-develop-eggs/
-.installed.cfg
-
-# ======================================================
-# Virtual environments
-# (keep one if you standardize; leaving all is fine)
-# ======================================================
+# Left over from the former Python build
 .venv/
-venv/
-ENV/
-env/
-
-# ======================================================
-# Test / coverage
-# ======================================================
-.pytest_cache/
-.coverage
-.coverage.*
-htmlcov/
-.tox/
-.nox/
-.cover/
-
-# ======================================================
-# Type checking / linting tools
-# ======================================================
-.mypy_cache/
-.pyre/
-.pytype/
-.ruff_cache/
+__pycache__/
 
 # ======================================================
 # IDEs / editors (optional but common)
@@ -66,11 +25,6 @@ htmlcov/
 .vscode/
 .idea/
 *.swp
-
-# ======================================================
-# Jupyter / notebooks
-# ======================================================
-.ipynb_checkpoints/
 
 # ======================================================
 # Logs / local data
@@ -339,5 +293,3 @@ TSWLatexianTemp*
 *.spl
 
 
-# Node
-node_modules/

@@ -19,7 +19,7 @@ export function splitFrontmatter(markdown, sourcePath = "") {
 }
 
 export function joinFrontmatter(metadata, body) {
-  const text = yaml.dump(metadata, { ...OPTIONS, lineWidth: -1 }).trim();
+  const text = yaml.dump(metadata, { ...OPTIONS, lineWidth: -1, seqNoIndent: true }).trim();
   return `---\n${text}\n---\n\n${body.trim()}\n`;
 }
 
