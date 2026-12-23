@@ -23,6 +23,7 @@ import { appendFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { decodeHTML } from "entities";
+import { conferenceRank } from "./conference-ranks.mjs";
 import { OpenSourceUnavailable, halPapers, openalexPapers } from "./open-sources.mjs";
 import { parseBibEntries } from "./publications.mjs";
 import { similarity } from "./similarity.mjs";
@@ -35,6 +36,8 @@ export const BIB_FILE = path.join(RESOURCES, "publications.bib");
 export const SITE_MD = path.join(SOURCES, "site.md");
 export const CV_MD = path.join(SOURCES, "cv.md");
 
+const RESEARCHR = "conf.researchr.org";
+const SCHOLAR = "Google Scholar";
 const SCHOLAR_USER = "Wl01zhQAAAAJ";
 const SCHOLAR_LIST_URL = "https://scholar.google.com/citations"
   + `?user=${SCHOLAR_USER}&hl=en&cstart=0&pagesize=100&sortby=pubdate`;
@@ -71,9 +74,16 @@ export class SourceUnavailable extends Error {}
 export class Report {
   added = [];
   pending = [];
+  // The same items as { source, title, note }, kept in the ledger for `attention.mjs`.
+  missing = [];
   warnings = [];
   checked = [];
   recorded = 0;
+
+  needsEntry(source, title, note, label = source) {
+    this.pending.push(`${label}: ${title} (${note})`);
+    this.missing.push({ source, title, note });
+  }
 
   markdown() {
     const list = (items) => items.map((item) => `- ${item}`);
@@ -149,8 +159,8 @@ function newBibKey(authors, year, title, entries) {
 function renderBibEntry(entryType, key, fields, origin) {
   const body = [
     ...Object.entries(fields).filter(([, value]) => value).map(([name, value]) => `  ${name} = {${bibValue(value)}}`),
-    // Empty on purpose: optional links to fill in by hand (see EXTRA_LINK_LABELS in publications.mjs).
-    ...["preprint", "artifact", "code", "slides"].map((name) => `  ${name} = {}`),
+    // Empty on purpose: optional links to fill in by hand (see EXTRA_LINK_LABELS in publications.mjs), and the rank.
+    ...["preprint", "artifact", "code", "slides", ...(fields.keywords ? [] : ["keywords"])].map((name) => `  ${name} = {}`),
   ];
   return [
     `% Imported from ${origin} on ${today()}. Review and edit freely: it will not be re-imported.`,
@@ -318,13 +328,13 @@ async function syncResearchr(state, texts, report) {
     }
     if (!item.href.includes("conf.researchr.org/details/")) {
       // Without a details page there is no author list; leave it for Scholar or a manual entry.
-      report.pending.push(`${edition(item)}: ${title} (${item.href || "no link"})`);
+      report.needsEntry(RESEARCHR, title, item.href || "no link", edition(item));
       continue;
     }
     const details = await readDetails(item.href, parseResearchrDetails);
     const authors = (details.Who ?? "").split("; ").filter(Boolean);
     if (!authors.length) {
-      report.pending.push(`${edition(item)}: ${title} (no author list on ${item.href})`);
+      report.needsEntry(RESEARCHR, title, `no author list on ${item.href}`, edition(item));
       continue;
     }
 
@@ -334,6 +344,7 @@ async function syncResearchr(state, texts, report) {
     const key = newBibKey(authors, String(item.year), title, entries);
     const entry = renderBibEntry("inproceedings", key, {
       author: bibAuthors(authors), title, booktitle, year: String(item.year), url: item.href, source: item.href,
+      keywords: conferenceRank(item.conference, track),
     }, "conf.researchr.org");
     texts.set(BIB_FILE, appendBibEntry(texts.get(BIB_FILE), entry));
     seen[id] = { ...record, status: "added-to-bib", bibkey: key, details };
@@ -398,7 +409,7 @@ export function scholarBibEntry(row, details, entries) {
   }
   const fields = {
     author: bibAuthors(authors), title: row.title, ...venue, year, doi, url: doi ? "" : link,
-    source: scholarDetailUrl(row.citationId),
+    source: scholarDetailUrl(row.citationId), keywords: conferenceRank(conference),
   };
   return [key, renderBibEntry(entryType, key, fields, `Google Scholar (${row.citationId})`)];
 }
@@ -423,7 +434,7 @@ async function syncScholar(state, texts, report) {
     }
     const details = await readDetails(scholarDetailUrl(row.citationId), parseScholarDetail);
     if (!details.Authors) {
-      report.pending.push(`Google Scholar: ${row.title} (details page could not be read)`);
+      report.needsEntry(SCHOLAR, row.title, "details page could not be read");
       continue;
     }
     const [key, entry] = scholarBibEntry(row, details, entries);
@@ -443,6 +454,7 @@ function openBibEntry(paper, name, entries) {
   const fields = {
     author: bibAuthors(paper.authors), title: paper.title, [venueField]: paper.venue, year: paper.year,
     doi: paper.doi, url: paper.doi ? "" : paper.url, source: paper.source,
+    keywords: paper.entryType === "inproceedings" ? conferenceRank(paper.venue) : "",
   };
   return [key, renderBibEntry(paper.entryType, key, fields, `${name} (${paper.sourceId})`)];
 }
@@ -460,7 +472,7 @@ export function importOpenPapers(name, papers, state, texts, report) {
       continue;
     }
     if (!paper.year) {
-      report.pending.push(`${name}: ${paper.title} (no year)`);
+      report.needsEntry(name, paper.title, "no year");
       continue;
     }
     const [key, entry] = openBibEntry(paper, name, entries);
@@ -491,6 +503,18 @@ export async function syncOpenSources(state, texts, report, sources = OPEN_SOURC
 // Entry point
 // ======================================================
 
+/** Keep the incomplete items in the ledger. A source that could not be read keeps its earlier ones. */
+export function rememberMissing(state, report) {
+  const pending = { ...state.pending };
+  for (const name of report.checked) {
+    const items = report.missing.filter(({ source }) => source === name).map(({ title, note }) => ({ title, note }));
+    if (items.length) pending[name] = items;
+    else delete pending[name];
+  }
+  if (Object.keys(pending).length) state.pending = pending;
+  else delete state.pending;
+}
+
 export async function syncUpdates({
   dryRun = false, reportFile, skipScholar = false, skipResearchr = false, openSources = false,
 } = {}) {
@@ -501,8 +525,8 @@ export async function syncUpdates({
 
   // researchr first: it knows the conference and track, so its entries are the better ones.
   const sources = [
-    ...(skipResearchr ? [] : [["conf.researchr.org", syncResearchr]]),
-    ...(skipScholar ? [] : [["Google Scholar", syncScholar]]),
+    ...(skipResearchr ? [] : [[RESEARCHR, syncResearchr]]),
+    ...(skipScholar ? [] : [[SCHOLAR, syncScholar]]),
   ];
   for (const [name, sync] of sources) {
     try {
@@ -515,6 +539,8 @@ export async function syncUpdates({
     }
   }
   if (openSources) await syncOpenSources(state, texts, report);
+
+  rememberMissing(state, report);
 
   const summary = report.markdown();
   process.stdout.write(summary);

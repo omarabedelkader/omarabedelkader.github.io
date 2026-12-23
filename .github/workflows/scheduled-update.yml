@@ -1,13 +1,25 @@
-name: Update every 12 hours
+name: Update the website
 
-# Checks Google Scholar (or OpenAlex and HAL when it refuses) and conf.researchr.org every 12 hours,
-# imports what is new, rebuilds the site and CVs, and pushes the result.
-# Items already recorded in resources/sync-state.json are never looked at again.
+# Every 12 hours: checks Google Scholar (or OpenAlex and HAL when it refuses) and conf.researchr.org,
+# and imports what is new. Items already recorded in resources/sync-state.json are never looked at again.
+# After a push that changes the content or the build: rebuilds without looking for new items.
+# Both then translate, rebuild the site and CVs, and push the result.
+# When a paper needs details or a rank, a GitHub issue says so (see build/attention.mjs).
 
 on:
   schedule:
     # 06:17 and 18:17 UTC. GitHub delays or drops scheduled runs most often at the start of an hour.
     - cron: "17 6,18 * * *"
+  # The push this workflow makes itself does not start it again.
+  push:
+    branches: [main]
+    paths:
+      - "sources/**"
+      - "resources/**"
+      - "templates/**"
+      - "build/**"
+      - "package*.json"
+      - ".github/workflows/scheduled-update.yml"
   workflow_dispatch:
     inputs:
       rebuild:
@@ -18,6 +30,8 @@ on:
 permissions:
   contents: write
   pages: write
+  issues: write
+  actions: write
 
 concurrency:
   group: scheduled-update
@@ -31,18 +45,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The latest commit, even if this run waited for another one; the history
+          # tells what changed since the last published build.
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: npm
 
+      - name: Install the npm packages
+        run: npm ci
+
       - name: Check Google Scholar and conf.researchr.org
+        if: github.event_name != 'push'
         # Optional: a free personal OpenAlex key. Empty when the secret does not exist.
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
-          npm ci
           node build/sync-updates.mjs --report "$RUNNER_TEMP/sync-report.md"
           node build/research-metrics.mjs
 
@@ -76,12 +99,30 @@ jobs:
       - name: Commit and push
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REBUILD: ${{ inputs.rebuild }}
         run: |
-          # The PDFs and HTML differ on every build (dates, signatures): only new content counts.
-          if [ -z "$(git status --porcelain -- sources resources)" ] && [ "${{ inputs.rebuild }}" != "true" ]; then
+          # The PDFs and HTML differ on every build (dates, signatures): only new content counts,
+          # found by this run or pushed since the last build made here.
+          inputs=(sources resources templates build package.json package-lock.json)
+          last_build="$(git log -1 --format=%H --author='github-actions\[bot\]')"
+          if [ "$REBUILD" != "true" ] && [ -z "$(git status --porcelain -- sources resources)" ] \
+            && [ -n "$last_build" ] && git diff --quiet "$last_build" HEAD -- "${inputs[@]}"; then
             echo "Nothing new: the build passed and there is nothing to publish."
             exit 0
           fi
+          {
+            if [ -f "$RUNNER_TEMP/sync-report.md" ]; then
+              echo "Scheduled update $(date -u +%Y-%m-%d)"
+              echo
+              cat "$RUNNER_TEMP/sync-report.md"
+            else
+              echo "Rebuild after $(git log -1 --format='%h')"
+              echo
+              git log -1 --format=%s
+            fi
+          } > "$RUNNER_TEMP/commit-message.txt"
           git add -A
           if git diff --cached --quiet; then
             echo "Nothing to commit."
@@ -89,12 +130,20 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          {
-            echo "Scheduled update $(date -u +%Y-%m-%d)"
-            echo
-            cat "$RUNNER_TEMP/sync-report.md"
-          } > "$RUNNER_TEMP/commit-message.txt"
           git commit -q -F "$RUNNER_TEMP/commit-message.txt"
-          git push
+          if ! git push; then
+            git fetch -q origin "$BRANCH"
+            if [ "$(git rev-parse HEAD~1)" = "$(git rev-parse FETCH_HEAD)" ]; then exit 1; fi
+            echo "::notice::$BRANCH changed during the build: starting again from the latest commit."
+            gh workflow run scheduled-update.yml --ref "$BRANCH" -f rebuild=true
+            exit 0
+          fi
           # A push made with GITHUB_TOKEN does not trigger a GitHub Pages build: ask for one.
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          if [ "$BRANCH" = "$DEFAULT_BRANCH" ]; then
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          fi
+
+      - name: Report what needs details
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node build/attention.mjs --issue

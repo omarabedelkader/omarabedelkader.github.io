@@ -1,6 +1,7 @@
 {
-  "ICSE": {"rank": "A*", "source": "https://portal.core.edu.au/conf-ranks/1209/", "edition": "ICORE2026"},
-  "ISSTA": {"rank": "A", "source": "https://portal.core.edu.au/conf-ranks/1412/", "edition": "ICORE2026"},
-  "MSR": {"rank": "A", "source": "https://portal.core.edu.au/conf-ranks/711/", "edition": "ICORE2026"},
-  "TechDebt": {"rank": "B", "source": "https://portal.core.edu.au/conf-ranks/2288/", "edition": "ICORE2026"}
+  "ICSE": {"rank": "A*", "name": "International Conference on Software Engineering", "source": "https://portal.core.edu.au/conf-ranks/1209/", "edition": "ICORE2026"},
+  "ICSME": {"rank": "A", "name": "International Conference on Software Maintenance and Evolution", "source": "https://portal.core.edu.au/conf-ranks/676/", "edition": "ICORE2026"},
+  "ISSTA": {"rank": "A", "name": "International Symposium on Software Testing and Analysis", "source": "https://portal.core.edu.au/conf-ranks/1412/", "edition": "ICORE2026"},
+  "MSR": {"rank": "A", "name": "International Conference on Mining Software Repositories", "source": "https://portal.core.edu.au/conf-ranks/711/", "edition": "ICORE2026"},
+  "TechDebt": {"rank": "B", "name": "International Conference on Technical Debt", "source": "https://portal.core.edu.au/conf-ranks/2288/", "edition": "ICORE2026"}
 }

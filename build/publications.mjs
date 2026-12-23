@@ -115,13 +115,13 @@ function formatInlineCitation(entry, language = "en") {
   return removePrefix(formatPublication(entry, language, { extras: false }), "- ");
 }
 
-export const RANK_ORDER = ["a", "b", "c", "q1", "q2", "q3", "q4", "unranked"];
+export const RANK_ORDER = ["a*", "a", "b", "c", "q1", "q2", "q3", "q4", "unranked"];
 
 export function publicationRank(entry) {
   const keywords = (entry.keywords ?? "").split(/[,;]\s*|\s+/).map((keyword) => keyword.trim().toLowerCase());
   for (const candidate of [(entry.rank ?? "").trim().toLowerCase(), ...keywords]) {
     const normalized = removePrefix(removePrefix(candidate, "rank-"), "rank");
-    if (/^(?:[abc]|q[1-4])$/.test(normalized)) return normalized;
+    if (/^(?:a\*|[abc]|q[1-4])$/.test(normalized)) return normalized;
   }
   return "unranked";
 }
@@ -134,15 +134,15 @@ const VENUE_HEADINGS = {
 
 const RANK_HEADINGS = {
   ar: {
-    a: "الفئة A", b: "الفئة B", c: "الفئة C", q1: "مجلات Q1", q2: "مجلات Q2", q3: "مجلات Q3", q4: "مجلات Q4",
+    "a*": "الفئة A\\*", a: "الفئة A", b: "الفئة B", c: "الفئة C", q1: "مجلات Q1", q2: "مجلات Q2", q3: "مجلات Q3", q4: "مجلات Q4",
     unranked: "منشورات غير مصنفة",
   },
   fr: {
-    a: "Rang A", b: "Rang B", c: "Rang C", q1: "Revues Q1", q2: "Revues Q2", q3: "Revues Q3", q4: "Revues Q4",
+    "a*": "Rang A\\*", a: "Rang A", b: "Rang B", c: "Rang C", q1: "Revues Q1", q2: "Revues Q2", q3: "Revues Q3", q4: "Revues Q4",
     unranked: "Publications non classées",
   },
   en: {
-    a: "Rank A", b: "Rank B", c: "Rank C", q1: "Q1 Journals", q2: "Q2 Journals", q3: "Q3 Journals", q4: "Q4 Journals",
+    "a*": "Rank A\\*", a: "Rank A", b: "Rank B", c: "Rank C", q1: "Q1 Journals", q2: "Q2 Journals", q3: "Q3 Journals", q4: "Q4 Journals",
     unranked: "Unranked Publications",
   },
 };

@@ -297,7 +297,8 @@ export function publicationSummary(language) {
 
 function rankLabel(rank, count, language) {
   if (rank === "unranked") return UNRANKED_LABELS[language];
-  const name = rank.toUpperCase();
+  // Escaped: the label is written inside bold text.
+  const name = rank.toUpperCase().replace("*", "\\*");
   if (!rank.startsWith("q")) return `CORE ${name}`;
   const s = count > 1 ? "s" : "";
   return { ar: `مجلة ${name}`, fr: `revue${s} ${name}`, en: `${name} journal${s}` }[language];
