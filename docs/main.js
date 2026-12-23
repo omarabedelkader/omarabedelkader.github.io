@@ -411,14 +411,14 @@
     );
   }
 
-  const PUBLICATION_RANK_ORDER = ["a", "b", "c", "q1", "q2", "q3", "q4", "unranked"];
+  const PUBLICATION_RANK_ORDER = ["a*", "a", "b", "c", "q1", "q2", "q3", "q4", "unranked"];
 
   function publicationRankLabel(rank, isFrench) {
     if (rank === "unranked") return isFrench ? "Non classées" : "Unranked";
     return rank.toUpperCase();
   }
 
-  // Settings button (gear) opening a small panel of rank chips: CORE A/B/C for
+  // Settings button (gear) opening a small panel of rank chips: CORE A*/A/B/C for
   // conferences, Q1–Q4 for journals. Every rank starts shown; `onChange` gets the
   // set of ranks left on.
   function createPublicationRankSettings(ranks, isFrench, onChange) {
@@ -444,7 +444,7 @@
     menu.hidden = true;
 
     const chipGroups = [
-      { title: isFrench ? "Conférences (CORE)" : "Conferences (CORE)", ranks: ["a", "b", "c"] },
+      { title: isFrench ? "Conférences (CORE)" : "Conferences (CORE)", ranks: ["a*", "a", "b", "c"] },
       { title: isFrench ? "Revues" : "Journals", ranks: ["q1", "q2", "q3", "q4"] },
       { title: isFrench ? "Autres" : "Other", ranks: ["unranked"] }
     ];
