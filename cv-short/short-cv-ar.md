@@ -7,7 +7,7 @@ date: ""
 \cvheader{Omar AbedelKader}{}{\icon{\faBirthdayCake}~العمر \textenglish{25} سنة\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-\icon{\faSync}~آخر تحديث: \textenglish{2026-12-23}}
+\icon{\faSync}~آخر تحديث: \textenglish{2026-12-24}}
 ```
 
 ```{=latex}
@@ -22,7 +22,7 @@ date: ""
 \small\raggedleft
 ```
 
-[Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 استشهادات · i10-index 0 · تم التحقق في 2026-12-04.\
+[Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 استشهادات · i10-index 0 · تم التحقق في 2026-12-24.\
 1 جائزة أفضل ورقة بحثية · 107 ساعة تدريس (بما في ذلك التدريس المقرر) · الإشراف على 2 من الطلاب.
 
 ## التعليم

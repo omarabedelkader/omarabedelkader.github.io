@@ -7,7 +7,7 @@ date: ""
 \cvheader{Omar AbedelKader}{}{\icon{\faBirthdayCake}~25 ans\\
 \icon{\faEnvelope}~\href{mailto:omar.abedelkader@inria.fr}{omar.abedelkader@inria.fr}\\
 \href{https://www.omarabedelkader.com}{\cvwebsiteicon~www.omarabedelkader.com}\\
-\icon{\faSync}~MàJ: 2026-12-23}
+\icon{\faSync}~MàJ: 2026-12-24}
 ```
 
 ```{=latex}
@@ -22,7 +22,7 @@ date: ""
 \small\raggedright
 ```
 
-[Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 citations · i10-index 0 · vérifié le 2026-12-04.\
+[Google Scholar](https://scholar.google.com/citations?user=Wl01zhQAAAAJ&hl=en): **h-index 2** · 6 citations · i10-index 0 · vérifié le 2026-12-24.\
 1 prix du meilleur article · 107 h d’enseignement · 2 étudiants encadrés.
 
 ## Formation
